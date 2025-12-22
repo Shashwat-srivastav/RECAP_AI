@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Bollywood Poster Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #f0e6d2;
+            --paint-red: #d32f2f;
+            --paint-yellow: #ffca28;
+            --paint-blue: #1976d2;
+            --ink-black: #1a1a1a;
+            --border-color: #4e342e;
+            --font-display: 'Rozha One', serif;
+            --font-western: 'Rye', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #222;
+            background-image: radial-gradient(#333 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--ink-black);
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--paint-red) #333;
+            align-items: center;
+        }
+
+        /* Vintage Texture Overlay */
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background-color: var(--bg-paper);
+            /* Grainy texture simulation */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            border: 8px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+
+        /* Corner Decorations */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--paint-yellow);
+            pointer-events: none;
+            z-index: 2;
+            box-sizing: border-box;
+            margin: 4px;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styling - Hand Painted Sign Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 3px double var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .year-tag {
+            font-family: var(--font-western);
+            font-size: 0.9rem;
+            color: var(--paint-red);
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0px var(--paint-yellow);
+        }
+
+        .slide-number {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--ink-black);
+            background: var(--paint-yellow);
+            padding: 2px 8px;
+            border-radius: 50%;
+            border: 2px solid var(--ink-black);
+        }
+
+        /* Image Frame - Cinema Poster Style */
+        .image-frame {
+            width: 100%;
+            height: 180px;
+            background: #333;
+            border: 4px solid var(--ink-black);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 5px 5px 0px var(--paint-red);
+        }
+
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(255,0,0,0.2), rgba(255,255,0,0.2));
+        }
+
+        .image-frame-icon {
+            position: absolute;
+            font-size: 3.5rem;
+            color: var(--paint-yellow);
+            text-shadow: 2px 2px 0 #000;
+            z-index: 1;
+        }
+
+        .title-section {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .month-title {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: var(--paint-red);
+            text-shadow: 2px 2px 0px var(--paint-yellow), 3px 3px 0px var(--ink-black);
+            transform: rotate(-2deg);
+        }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--ink-black);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--paint-yellow);
+            display: inline-block;
+            padding: 2px 10px;
+            transform: rotate(1deg);
+            border: 1px solid var(--ink-black);
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink-black);
+            align-items: center;
+            padding: 8px;
+            border-bottom: 2px dashed var(--border-color);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .icon {
+            color: var(--paint-red);
+            font-size: 1.1rem;
+        }
+
+        /* Cover Slide - Movie Poster Style */
+        .slide.cover {
+            background: radial-gradient(circle, var(--paint-yellow) 0%, var(--paint-red) 100%);
+            border-color: var(--ink-black);
+        }
+        
+        .slide.cover::before {
+            border-color: #fff;
+        }
+
+        .cover .big-title {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            line-height: 0.9;
+            margin-bottom: 10px;
+            color: var(--paint-yellow);
+            text-shadow: 4px 4px 0px var(--paint-red), 6px 6px 0px var(--ink-black);
+            transform: rotate(-3deg);
+        }
+
+        .cover .highlight {
+            color: #fff;
+            display: block;
+            font-family: var(--font-western);
+            font-size: 3rem;
+            text-shadow: 3px 3px 0px var(--ink-black);
+            transform: rotate(2deg);
+            margin-top: 10px;
+        }
+
+        .cover .sub {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            color: var(--ink-black);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 30px;
+            background: #fff;
+            padding: 5px 20px;
+            border: 3px solid var(--ink-black);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        .slide-footer {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .username {
+            font-family: var(--font-western);
+            font-size: 0.8rem;
+            color: var(--ink-black);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--ink-black);
+            border-bottom: 1px solid var(--ink-black);
+            padding: 2px 10px;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            background: #fff;
+            padding: 15px;
+            border: 3px solid var(--ink-black);
+            margin-bottom: 15px;
+            box-shadow: 5px 5px 0px var(--paint-blue);
+        }
+        
+        .comparison-label {
+            font-family: var(--font-western);
+            font-size: 0.8rem;
+            color: var(--paint-red);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        
+        .comparison-val {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--ink-black);
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .stat-name { width: 100px; color: var(--ink-black); font-weight: 700; font-family: var(--font-western); }
+        .stat-bar { flex-grow: 1; height: 12px; background: #fff; margin: 0 10px; border: 2px solid var(--ink-black); }
+        .stat-fill { height: 100%; background: var(--paint-red); }
+        .stat-num { width: 30px; text-align: right; color: var(--ink-black); font-weight: 800; }
+
+        /* Quotes */
+        .quote-large {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            line-height: 1.3;
+            text-align: center;
+            color: var(--ink-black);
+            margin: auto 0;
+            text-shadow: 1px 1px 0px #fff;
+        }
+        
+        .highlight-red { color: var(--paint-red); text-decoration: underline; text-decoration-style: wavy; }
+        .highlight-blue { color: var(--paint-blue); }
+
+        /* Special Highlights */
+        .haki-border { border-bottom-color: var(--paint-red); }
+        .haki-text { color: var(--paint-red); }
+
+        /* Starburst for special items */
+        .starburst {
+            background: var(--paint-yellow);
+            color: var(--ink-black);
+            padding: 2px 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            transform: rotate(15deg);
+            border: 1px solid black;
+            box-shadow: 2px 2px 0 black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center;">
+                <div class="year-tag" style="color: #fff; text-shadow: 2px 2px 0 #000;">Yearly Review</div>
+                <div class="big-title">2025<span class="highlight">WRAPPED</span></div>
+                <div class="sub">The Journey</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Character Arc -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Growth Arc</span>
+                    <span class="slide-number">01</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🧬</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Evolution</h2>
+                    <div class="subtitle">Mindset Shift</div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="comparison-box">
+                        <div class="comparison-label">January</div>
+                        <div class="comparison-val">Scattered ambition, self-doubt spikes, chaos.</div>
+                    </div>
+                    <div style="text-align: center; font-size: 1.5rem; color: var(--paint-red); margin: 5px 0; font-weight:bold;">⬇</div>
+                    <div class="comparison-box" style="box-shadow: 5px 5px 0px var(--paint-red);">
+                        <div class="comparison-label">December</div>
+                        <div class="comparison-val">Structured obsession, quant-level thinking, ruthless clarity.</div>
+                    </div>
+                </div>
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter One</span>
+                    <span class="slide-number">02</span>
+                </div>
+                
+                <div class="image-frame">
+                    <div class="image-frame-icon">📷</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Jan - Feb</h2>
+                    <div class="subtitle">Foundations</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">⚔️</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="item"><span class="icon">📜</span> 30-Class Fruit Classification</div>
+                    <div class="item"><span class="icon">👁️</span> Documented Mahakumbh</div>
+                    <div class="item"><span class="icon">🛡️</span> Job: Software Engineer</div>
+                    <div class="item"><span class="icon">⚒️</span> SaaS Resume Portal</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Two</span>
+                    <span class="slide-number">03</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🏔️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Mar - Apr</h2>
+                    <div class="subtitle">Expansion</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border" style="background: #fffbe6;"><span class="icon haki-text">☠️</span> OWASP Contribution <span style="font-size:0.7em; color:red;">[SPONSORED]</span></div>
+                    <div class="item"><span class="icon">⚡</span> Seedhe Maut Concert</div>
+                    <div class="item"><span class="icon">🏔️</span> Raid: Shojha Mountains</div>
+                    <div class="item"><span class="icon">✨</span> Skill: Stargazing</div>
+                    <div class="item"><span class="icon">🤖</span> Instagram Automation</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Boss Fights -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Reflections</span>
+                    <span class="slide-number">04</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">⚔️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Challenges</h2>
+                    <div class="subtitle">Inner Work</div>
+                </div>
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">⚔️</span> Fighting the "IIT bias" noise</div>
+                    <div class="item"><span class="icon">⏳</span> Grappling with delayed discipline</div>
+                    <div class="item"><span class="icon">🎭</span> Imposter syndrome vs. Vision</div>
+                    <div class="item"><span class="icon">⚡</span> Fear of wasting time</div>
+                    <div class="item"><span class="icon">🧠</span> Overthinking vs. Execution</div>
+                </div>
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Three</span>
+                    <span class="slide-number">05</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🎓</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">May - Jun</h2>
+                    <div class="subtitle">Milestones</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">🎓</span> Graduation: College [DONE]</div>
+                    <div class="item"><span class="icon">🎉</span> Event: College Fest</div>
+                    <div class="item"><span class="icon">💼</span> Internship Experience</div>
+                    <div class="item"><span class="icon">🎮</span> Downtime: PS5 & Uno</div>
+                    <div class="item"><span class="icon">🏏</span> Sports: Turf Cricket</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Four</span>
+                    <span class="slide-number">06</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🏎️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Jul - Aug</h2>
+                    <div class="subtitle">Breakthroughs</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">🏎️</span> McLaren Recognition</div>
+                    <div class="item"><span class="icon">📈</span> Global Quant Arena</div>
+                    <div class="item"><span class="icon">🔓</span> Exploit: Telegram Vuln</div>
+                    <div class="item"><span class="icon">🚀</span> Launched SaaS [YC App]</div>
+                    <div class="item"><span class="icon" style="color: var(--paint-red);">🩸</span> Status Effect: Head Injury</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Metrics</span>
+                    <span class="slide-number">07</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">⚡</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Attributes</h2>
+                    <div class="subtitle">Personal Growth</div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div class="stat-row"><div class="stat-name">Ambition</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                    <div class="stat-row"><div class="stat-name">Intensity</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                    <div class="stat-row"><div class="stat-name">Curiosity</div><div class="stat-bar"><div class="stat-fill" style="width: 95%"></div></div><div class="stat-num">95</div></div>
+                    <div class="stat-row"><div class="stat-name">Self-Aware</div><div class="stat-bar"><div class="stat-fill" style="width: 88%"></div></div><div class="stat-num">88</div></div>
+                    <div class="stat-row"><div class="stat-name">Risk-Taking</div><div class="stat-bar"><div class="stat-fill" style="width: 80%"></div></div><div class="stat-num">80</div></div>
+                    <div class="stat-row"><div class="stat-name">Emotional</div><div class="stat-bar"><div class="stat-fill" style="width: 72%; background: var(--paint-blue);"></div></div><div class="stat-num" style="color:var(--paint-blue)">72</div></div>
+                </div>
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Five</span>
+                    <span class="slide-number">08</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">⛩️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Sep - Oct</h2>
+                    <div class="subtitle">Building</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">⛩️</span> Pilgrimage: Ayodhya</div>
+                    <div class="item"><span class="icon">💹</span> Skill: Live Trading Algo</div>
+                    <div class="item"><span class="icon">🎨</span> Crafted: Resume & Cold mail SaaS</div>
+                    <div class="item"><span class="icon">💼</span> Upgrade: Full-Time Role</div>
+                    <div class="item"><span class="icon">⚒️</span> Tool: Resume-to-Portfolio</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 10: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Six</span>
+                    <span class="slide-number">09</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">👑</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">November</h2>
+                    <div class="subtitle">Peak Performance</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">👑</span> Rank: Top 10 Global</div>
+                    <div class="item haki-border"><span class="icon haki-text">🌏</span> Gate Open: HKU Invitation</div>
+                    <div class="item"><span class="icon">🎵</span> Skill: Flute</div>
+                    <div class="item"><span class="icon">🏎️</span> Leisure: Go-Karting</div>
+                    <div class="item"><span class="icon">🃏</span> Social: Cards & Biryani</div>
+                </div>
+                
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Deep Dive</span>
+                    <span class="slide-number">10</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">👁️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Obsessions</h2>
+                    <div class="subtitle">Reality Checks</div>
+                </div>
+                <div class="comparison-box" style="margin-top: 20px; border: 3px solid var(--paint-red); background: #fff5f5; transform: rotate(-1deg);">
+                    <div style="font-family: var(--font-display); font-size: 1.3rem; color: var(--paint-red); margin-bottom: 15px; font-weight: 400; text-shadow: 1px 1px 0 #000;">
+                        “Weaponised restlessness, architecting himself into something inevitable.”
+                    </div>
+                    <div class="comparison-val" style="font-family: var(--font-body); font-size: 0.9rem; line-height: 1.6; color: var(--ink-black); font-style: normal;">
+                        "A mind that refuses to sit still — always tearing itself down and rebuilding stronger, chasing the next peak before the current one is even reached. A strategist wired for domination, hungry for mastery, addicted to evolution, and unwilling to accept any version of himself that isn’t inevitable."
+                    </div>
+                </div>
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Analysis</span>
+                    <span class="slide-number">11</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🎭</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Traits</h2>
+                    <div class="subtitle">Strengths & Weaknesses</div>
+                </div>
+                <div class="list">
+                    <div class="item"><span class="icon">🔭</span> Strength: Extreme clarity in direction</div>
+                    <div class="item"><span class="icon">⚡</span> Strength: Ability to absorb fast</div>
+                    <div class="item"><span class="icon">🛡️</span> Strength: High resilience under pressure</div>
+                    <div class="item haki-border"><span class="icon haki-text">🕸️</span> Weakness: Overthinking as planning</div>
+                    <div class="item"><span class="icon">📉</span> Weakness: Emotional Spikes</div>
+                    <div class="item"><span class="icon">🏆</span> Weakness: Needing "Top-Tier" validation</div>
+                </div>
+                <div class="slide-footer"><span class="username">@shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Signature -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+                <div class="year-tag" style="margin-bottom: 20px; color: #fff; text-shadow: 2px 2px 0 #000;">Final Note</div>
+                <div class="quote-large" style="color: var(--paint-yellow); text-shadow: 3px 3px 0 var(--paint-red), 5px 5px 0 #000;">
+                    "The <span class="highlight-blue" style="color: #fff;">Relentless Architect</span> — building himself as aggressively as he builds his future."
+                </div>
+                <div class="sub" style="border-color: var(--paint-red); color: var(--paint-red);">2025</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Swiss Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e5e5e5;
+            --card-bg: #ffffff;
+            --text-main: #000000;
+            --accent-red: #ff3b30;
+            --accent-blue: #0055ff;
+            --accent-yellow: #ffcc00;
+            --border-color: #000000;
+            --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 10px 10px 0px var(--text-main);
+            transition: transform 0.2s ease;
+            overflow: hidden;
+        }
+
+        .slide:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0px var(--text-main);
+        }
+
+        /* Swiss Grid Lines */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .slide-content {
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .header {
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background: var(--card-bg);
+        }
+
+        .year-tag {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .slide-number {
+            font-weight: 900;
+            font-size: 1.2rem;
+            background: var(--text-main);
+            color: var(--card-bg);
+            padding: 2px 8px;
+        }
+
+        /* Main Content Area */
+        .content-body {
+            padding: 30px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-frame {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--text-main);
+        }
+
+        .image-frame-icon {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .title-section {
+            margin-bottom: 30px;
+        }
+
+        .month-title {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--accent-yellow);
+            display: inline-block;
+            padding: 2px 8px;
+            border: 2px solid var(--text-main);
+            transform: rotate(-2deg);
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 0; /* Removed gap for border style */
+            border-top: 3px solid var(--text-main);
+        }
+
+        .item {
+            display: flex;
+            gap: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.4;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 3px solid var(--text-main);
+        }
+
+        .icon {
+            font-size: 1rem;
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            background: var(--accent-red);
+            color: white;
+            border-color: var(--text-main);
+        }
+        
+        .slide.cover::before {
+            background: white;
+        }
+
+        .cover .header {
+            background: transparent;
+        }
+        
+        .cover .slide-number {
+            background: white;
+            color: var(--accent-red);
+        }
+
+        .cover .content-body {
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .cover .big-title {
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -4px;
+            margin-bottom: 20px;
+        }
+
+        .cover .highlight {
+            display: block;
+            color: var(--text-main); /* Black on Red */
+        }
+
+        .cover .sub {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 4px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* Footer */
+        .slide-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            border: 3px solid var(--text-main);
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f4f4f4;
+        }
+        
+        .comparison-label {
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: var(--accent-blue);
+        }
+        
+        .comparison-val {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Stats */
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .stat-name { width: 90px; text-transform: uppercase; font-size: 0.75rem; }
+        .stat-bar { flex-grow: 1; height: 12px; background: white; border: 2px solid var(--text-main); margin: 0 10px; }
+        .stat-fill { height: 100%; background: var(--text-main); }
+        .stat-num { width: 30px; text-align: right; }
+
+        /* Quotes */
+        .quote-large {
+            font-size: 2rem;
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+        
+        .highlight-blue { 
+            color: var(--accent-blue); 
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+        }
+
+        /* Special Highlights */
+        .haki-border { 
+            background-color: #fff0f0;
+        }
+        .haki-text { color: var(--accent-red); }
+
+        /* Specific Slide Tweaks */
+        .slide:nth-child(even) .image-frame { background: var(--accent-yellow); }
+        .slide:nth-child(3n) .image-frame { background: var(--accent-red); }
+
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Yearly Review</span>
+                    <span class="slide-number">2025</span>
+                </div>
+                <div class="content-body">
+                    <div class="big-title">2025<br><span class="highlight">WRAP</span><br>PED.</div>
+                    <div class="sub">The Journey</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Character Arc -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Growth Arc</span>
+                    <span class="slide-number">01</span>
+                </div>
+                <div class="content-body">
+                    <div class="image-frame">
+                        <div class="image-frame-icon">🧬</div>
+                    </div>
+                    <div class="title-section">
+                        <h2 class="month-title">evolution</h2>
+                        <div class="subtitle">Mindset Shift</div>
+                    </div>
+                    <div>
+                        <div class="comparison-box">
+                            <div class="comparison-label">January</div>
+                            <div class="comparison-val">Scattered ambition, self-doubt spikes, chaos.</div>
+                        </div>
+                        <div class="comparison-box" style="background: var(--accent-blue); color: white; border-color: black;">
+                            <div class="comparison-label" style="color: white;">December</div>
+                            <div class="comparison-val">Structured obsession, quant-level thinking.</div>
+                        </div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter One</span>
+                    <span class="slide-number">02</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">jan-feb</h2>
+                        <div class="subtitle">Foundations</div>
+                    </div>
+                    <div class="list">
+                        <div class="item"><span class="icon">⚔️</span> Flipkart Grid 6.0 Finals</div>
+                        <div class="item"><span class="icon">📜</span> 30-Class Fruit Classification</div>
+                        <div class="item"><span class="icon">👁️</span> Documented Mahakumbh</div>
+                        <div class="item"><span class="icon">🛡️</span> Job: Software Engineer</div>
+                        <div class="item"><span class="icon">⚒️</span> SaaS Resume Portal</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Two</span>
+                    <span class="slide-number">03</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">mar-apr</h2>
+                        <div class="subtitle">Expansion</div>
+                    </div>
+                    <div class="list">
+                        <div class="item haki-border"><span class="icon haki-text">☠️</span> OWASP Contribution</div>
+                        <div class="item"><span class="icon">⚡</span> Seedhe Maut Concert</div>
+                        <div class="item"><span class="icon">🏔️</span> Raid: Shojha Mountains</div>
+                        <div class="item"><span class="icon">✨</span> Skill: Stargazing</div>
+                        <div class="item"><span class="icon">🤖</span> Instagram Automation</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Boss Fights -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Reflections</span>
+                    <span class="slide-number">04</span>
+                </div>
+                <div class="content-body">
+                    <div class="image-frame">
+                        <div class="image-frame-icon">⚔️</div>
+                    </div>
+                    <div class="title-section">
+                        <h2 class="month-title">challenges</h2>
+                        <div class="subtitle">Inner Work</div>
+                    </div>
+                    <div class="list">
+                        <div class="item haki-border"><span class="icon haki-text">⚔️</span> Fighting "IIT bias" noise</div>
+                        <div class="item"><span class="icon">⏳</span> Delayed discipline</div>
+                        <div class="item"><span class="icon">🎭</span> Imposter syndrome</div>
+                        <div class="item"><span class="icon">⚡</span> Fear of wasting time</div>
+                        <div class="item"><span class="icon">🧠</span> Overthinking vs. Execution</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Three</span>
+                    <span class="slide-number">05</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">may-jun</h2>
+                        <div class="subtitle">Milestones</div>
+                    </div>
+                    <div class="list">
+                        <div class="item"><span class="icon">🎓</span> Graduation: College [DONE]</div>
+                        <div class="item"><span class="icon">🎉</span> Event: College Fest</div>
+                        <div class="item"><span class="icon">💼</span> Internship Experience</div>
+                        <div class="item"><span class="icon">🎮</span> Downtime: PS5 & Uno</div>
+                        <div class="item"><span class="icon">🏏</span> Sports: Turf Cricket</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Four</span>
+                    <span class="slide-number">06</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">jul-aug</h2>
+                        <div class="subtitle">Breakthroughs</div>
+                    </div>
+                    <div class="list">
+                        <div class="item haki-border"><span class="icon haki-text">🏎️</span> McLaren Recognition</div>
+                        <div class="item"><span class="icon">📈</span> Global Quant Arena</div>
+                        <div class="item"><span class="icon">🔓</span> Exploit: Telegram Vuln</div>
+                        <div class="item"><span class="icon">🚀</span> Launched SaaS [YC App]</div>
+                        <div class="item"><span class="icon" style="color: var(--accent-red);">🩸</span> Status Effect: Head Injury</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Metrics</span>
+                    <span class="slide-number">07</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">attributes</h2>
+                        <div class="subtitle">Personal Growth</div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div class="stat-row"><div class="stat-name">Ambition</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                        <div class="stat-row"><div class="stat-name">Intensity</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                        <div class="stat-row"><div class="stat-name">Curiosity</div><div class="stat-bar"><div class="stat-fill" style="width: 95%"></div></div><div class="stat-num">95</div></div>
+                        <div class="stat-row"><div class="stat-name">Self-Aware</div><div class="stat-bar"><div class="stat-fill" style="width: 88%"></div></div><div class="stat-num">88</div></div>
+                        <div class="stat-row"><div class="stat-name">Risk-Taking</div><div class="stat-bar"><div class="stat-fill" style="width: 80%"></div></div><div class="stat-num">80</div></div>
+                        <div class="stat-row"><div class="stat-name">Emotional</div><div class="stat-bar"><div class="stat-fill" style="width: 72%; background: var(--accent-red);"></div></div><div class="stat-num" style="color:var(--accent-red)">72</div></div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Five</span>
+                    <span class="slide-number">08</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">sep-oct</h2>
+                        <div class="subtitle">Building</div>
+                    </div>
+                    <div class="list">
+                        <div class="item"><span class="icon">⛩️</span> Pilgrimage: Ayodhya</div>
+                        <div class="item"><span class="icon">💹</span> Skill: Live Trading Algo</div>
+                        <div class="item"><span class="icon">🎨</span> Crafted: Resume & Cold mail SaaS</div>
+                        <div class="item"><span class="icon">💼</span> Upgrade: Full-Time Role</div>
+                        <div class="item"><span class="icon">⚒️</span> Tool: Resume-to-Portfolio</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Chapter Six</span>
+                    <span class="slide-number">09</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">november</h2>
+                        <div class="subtitle">Peak Performance</div>
+                    </div>
+                    <div class="list">
+                        <div class="item haki-border"><span class="icon haki-text">👑</span> Rank: Top 10 Global</div>
+                        <div class="item haki-border"><span class="icon haki-text">🌏</span> Gate Open: HKU Invitation</div>
+                        <div class="item"><span class="icon">🎵</span> Skill: Flute</div>
+                        <div class="item"><span class="icon">🏎️</span> Leisure: Go-Karting</div>
+                        <div class="item"><span class="icon">🃏</span> Social: Cards & Biryani</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Deep Dive</span>
+                    <span class="slide-number">10</span>
+                </div>
+                <div class="content-body">
+                    <div class="image-frame">
+                        <div class="image-frame-icon">👁️</div>
+                    </div>
+                    <div class="title-section">
+                        <h2 class="month-title">obsessions</h2>
+                        <div class="subtitle">Reality Checks</div>
+                    </div>
+                    <div class="comparison-box" style="background: var(--accent-yellow); border-color: black;">
+                        <div style="font-size: 1.1rem; margin-bottom: 15px; font-weight: 900; font-style: italic;">
+                            “Weaponised restlessness, architecting himself into something inevitable.”
+                        </div>
+                        <div class="comparison-val" style="font-size: 0.9rem; line-height: 1.6; font-style: normal;">
+                            "A mind that refuses to sit still — always tearing itself down and rebuilding stronger, chasing the next peak before the current one is even reached."
+                        </div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Analysis</span>
+                    <span class="slide-number">11</span>
+                </div>
+                <div class="content-body">
+                    <div class="title-section">
+                        <h2 class="month-title">traits</h2>
+                        <div class="subtitle">Strengths & Weaknesses</div>
+                    </div>
+                    <div class="list">
+                        <div class="item"><span class="icon">🔭</span> Strength: Extreme clarity</div>
+                        <div class="item"><span class="icon">⚡</span> Strength: Fast absorption</div>
+                        <div class="item"><span class="icon">🛡️</span> Strength: High resilience</div>
+                        <div class="item haki-border"><span class="icon haki-text">🕸️</span> Weakness: Overthinking</div>
+                        <div class="item"><span class="icon">📉</span> Weakness: Emotional Spikes</div>
+                        <div class="item"><span class="icon">🏆</span> Weakness: Validation seeking</div>
+                    </div>
+                    <div class="slide-footer">@shashwat</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Signature -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Final Note</span>
+                    <span class="slide-number">2025</span>
+                </div>
+                <div class="content-body" style="justify-content: center; text-align: center;">
+                    <div class="quote-large">
+                        "The <span class="highlight-blue">Relentless Architect</span> — building himself as aggressively as he builds his future."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

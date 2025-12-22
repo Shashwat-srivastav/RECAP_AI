@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Suits Theme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --suits-navy: #1a1f36;
+            --suits-gold: #c9a227;
+            --suits-red: #8b0000;
+            --suits-cream: #f5f0e6;
+            --suits-charcoal: #2c2c2c;
+            --pinstripe: rgba(255,255,255,0.03);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--suits-navy);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Pinstripe Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 29px,
+                var(--pinstripe) 29px,
+                var(--pinstripe) 30px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            border: 1px solid var(--suits-gold);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(201, 162, 39, 0.2);
+        }
+
+        /* Gold Corner Accents */
+        .slide::before,
+        .slide::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--suits-gold);
+            z-index: 10;
+        }
+
+        .slide::before {
+            top: 15px; left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .slide::after {
+            bottom: 15px; right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Legal Document Photo Frame */
+        .legal-frame {
+            background: var(--suits-cream);
+            border: 2px solid var(--suits-charcoal);
+            position: relative;
+            margin: 15px auto;
+            width: 85%;
+            padding: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .legal-frame::before {
+            content: 'EXHIBIT A';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--suits-charcoal);
+            color: var(--suits-gold);
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            letter-spacing: 2px;
+        }
+
+        .legal-photo {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(to bottom, #e8e0d0, #d4ccc0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            border: 1px solid #ccc;
+        }
+
+        .legal-stamp {
+            position: absolute;
+            bottom: -5px;
+            right: 10px;
+            background: var(--suits-red);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.5rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            transform: rotate(-5deg);
+            letter-spacing: 1px;
+        }
+
+        .slide-content {
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        /* Suits Style Header */
+        .suits-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .suits-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .suits-subtitle {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            color: var(--suits-gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--suits-gold);
+            font-weight: 900;
+        }
+
+        /* Case File List Items */
+        .case-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .case-item {
+            display: flex;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #ccc;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--suits-gold);
+            transition: all 0.2s ease;
+            font-weight: 300;
+        }
+
+        .case-item:hover {
+            background: rgba(201, 162, 39, 0.1);
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .case-icon {
+            color: var(--suits-gold);
+            font-size: 1rem;
+        }
+
+        /* Harvey Specter Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.1), rgba(201, 162, 39, 0.05));
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 15px 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '❝';
+            font-size: 2rem;
+            color: var(--suits-gold);
+            position: absolute;
+            top: -5px;
+            left: 10px;
+            opacity: 0.5;
+        }
+
+        .quote-text {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #fff;
+            padding-left: 20px;
+        }
+
+        .quote-author {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--suits-gold);
+            text-align: right;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .suits-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 12px;
+            border-top: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .footer-text {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--suits-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            background: linear-gradient(135deg, var(--suits-navy) 0%, #0d1117 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-color: var(--suits-gold);
+        }
+
+        .cover .firm-name {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            color: var(--suits-gold);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .cover .big-title {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .cover .tagline {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: #888;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .cover .year {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            color: var(--suits-gold);
+            margin-top: 40px;
+            font-weight: 900;
+        }
+
+        .cover .tie-icon {
+            font-size: 3rem;
+            margin-top: 30px;
+        }
+
+        /* Stats Card */
+        .stat-card {
+            background: rgba(201, 162, 39, 0.1);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--suits-gold);
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Win Rate Bar */
+        .win-bar {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .win-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--suits-gold), #e8c547);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="firm-name">Pearson Specter Litt</div>
+                <div class="big-title">SUITS</div>
+                <div class="tagline">Shashwat's Year in Review</div>
+                <div class="year">2025</div>
+                <div class="tie-icon">👔⚖️</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Intro -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">The Associate</div>
+                    <div class="suits-subtitle">Case File #2025</div>
+                </div>
+                <span class="slide-number">01</span>
+
+                <div class="quote-box">
+                    <div class="quote-text">Winners don't make excuses when the other side plays the game.</div>
+                    <div class="quote-author">— Harvey Specter</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">📋</span> Cases Closed: 365</div>
+                    <div class="case-item"><span class="case-icon">⚖️</span> Win Rate: 100%</div>
+                    <div class="case-item"><span class="case-icon">🏆</span> Status: Senior Partner</div>
+                    <div class="case-item"><span class="case-icon">💼</span> Specialty: Tech Law</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Get It Done</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Q1 Cases</div>
+                    <div class="suits-subtitle">January - February</div>
+                </div>
+                <span class="slide-number">02</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">CLOSED</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">📦</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="case-item"><span class="case-icon">🍎</span> Fruit Classification Case</div>
+                    <div class="case-item"><span class="case-icon">📸</span> Mahakumbh Documentation</div>
+                    <div class="case-item"><span class="case-icon">💼</span> Employment Contract: Signed</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Case Closed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Spring Brief</div>
+                    <div class="suits-subtitle">March - April</div>
+                </div>
+                <span class="slide-number">03</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">SETTLED</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">🛡️</span> OWASP Security Brief</div>
+                    <div class="case-item"><span class="case-icon">🎵</span> Concert Entertainment Deal</div>
+                    <div class="case-item"><span class="case-icon">🏔️</span> Mountain Retreat Case</div>
+                    <div class="case-item"><span class="case-icon">🤖</span> Automation IP Filing</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Objection Sustained</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Summer Session</div>
+                    <div class="suits-subtitle">May - June</div>
+                </div>
+                <span class="slide-number">04</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">GRADUATED</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">🎓</span> Bar Exam: Passed</div>
+                    <div class="case-item"><span class="case-icon">🎉</span> Firm Celebration Event</div>
+                    <div class="case-item"><span class="case-icon">💼</span> Internship Review</div>
+                    <div class="case-item"><span class="case-icon">🎮</span> R&R: Gaming Brief</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Motion Granted</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">High Stakes</div>
+                    <div class="suits-subtitle">July - August</div>
+                </div>
+                <span class="slide-number">05</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">WON</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">🏎️</span> McLaren Recognition Deal</div>
+                    <div class="case-item"><span class="case-icon">📈</span> Global Quant Litigation</div>
+                    <div class="case-item"><span class="case-icon">🔓</span> Telegram Security Case</div>
+                    <div class="case-item"><span class="case-icon">🚀</span> SaaS Venture (YC Filing)</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Verdict: Victory</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Challenges -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Opposing Counsel</div>
+                    <div class="suits-subtitle">Challenges Faced</div>
+                </div>
+                <span class="slide-number">06</span>
+
+                <div class="quote-box">
+                    <div class="quote-text">I don't have dreams, I have goals.</div>
+                    <div class="quote-author">— Harvey Specter</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">⚔️</span> vs. "IIT Bias" Arguments</div>
+                    <div class="case-item"><span class="case-icon">⏳</span> vs. Procrastination</div>
+                    <div class="case-item"><span class="case-icon">🎭</span> vs. Imposter Syndrome</div>
+                    <div class="case-item"><span class="case-icon">🧠</span> vs. Analysis Paralysis</div>
+                    <div class="case-item"><span class="case-icon">🤕</span> vs. Health Setback</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">All Cases Won</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Fall Docket</div>
+                    <div class="suits-subtitle">September - October</div>
+                </div>
+                <span class="slide-number">07</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">EXECUTED</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">⛩️</span> Ayodhya Pilgrimage Brief</div>
+                    <div class="case-item"><span class="case-icon">💹</span> Trading Algorithm IP</div>
+                    <div class="case-item"><span class="case-icon">💼</span> Full-Time Contract</div>
+                    <div class="case-item"><span class="case-icon">🎨</span> Resume SaaS Launch</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Precedent Set</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Landmark Case</div>
+                    <div class="suits-subtitle">November</div>
+                </div>
+                <span class="slide-number">08</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="legal-stamp">TOP 10</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">👑</span> Global Rank: Top 10</div>
+                    <div class="case-item"><span class="case-icon">🌏</span> HKU International Brief</div>
+                    <div class="case-item"><span class="case-icon">🎵</span> Flute: New Skill Filed</div>
+                    <div class="case-item"><span class="case-icon">🏎️</span> Go-Karting Deposition</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">History Made</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Performance Review</div>
+                    <div class="suits-subtitle">Partner Evaluation</div>
+                </div>
+                <span class="slide-number">09</span>
+
+                <div class="stat-card">
+                    <div class="stat-label">Billable Excellence</div>
+                    <div class="win-bar">
+                        <div class="win-bar-fill" style="width: 100%;"></div>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">100</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Technical Proficiency</div>
+                    <div class="win-bar">
+                        <div class="win-bar-fill" style="width: 95%;"></div>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">95</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Strategic IQ</div>
+                    <div class="win-bar">
+                        <div class="win-bar-fill" style="width: 88%;"></div>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">88</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Chaos Management</div>
+                    <div class="win-bar">
+                        <div class="win-bar-fill" style="width: 72%; background: var(--suits-red);"></div>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem; color: var(--suits-red);">72</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Grade: Senior Partner</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Closing Brief</div>
+                    <div class="suits-subtitle">Reality Assessment</div>
+                </div>
+                <span class="slide-number">10</span>
+
+                <div class="legal-frame">
+                    <div class="legal-photo">
+                        <span>👁️</span>
+                    </div>
+                    <div class="legal-stamp">FILED</div>
+                </div>
+
+                <div class="quote-box">
+                    <div class="quote-text">Weaponised restlessness, architecting himself into something inevitable.</div>
+                    <div class="quote-author">— Case Notes</div>
+                </div>
+
+                <div class="case-list">
+                    <div class="case-item"><span class="case-icon">🧠</span> Always rebuilding stronger</div>
+                    <div class="case-item"><span class="case-icon">🏔️</span> Chasing the next peak</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Under Review</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT / Traits -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="suits-header">
+                    <div class="suits-title">Character Deposition</div>
+                    <div class="suits-subtitle">Strengths & Weaknesses</div>
+                </div>
+                <span class="slide-number">11</span>
+
+                <div class="case-list">
+                    <div class="case-item" style="border-left-color: #2ecc71;"><span class="case-icon">🔭</span> Asset: Extreme clarity</div>
+                    <div class="case-item" style="border-left-color: #2ecc71;"><span class="case-icon">⚡</span> Asset: Fast absorption</div>
+                    <div class="case-item" style="border-left-color: #2ecc71;"><span class="case-icon">🛡️</span> Asset: High resilience</div>
+                    <div class="case-item" style="border-left-color: var(--suits-red);"><span class="case-icon">🕸️</span> Liability: Overthinking</div>
+                    <div class="case-item" style="border-left-color: var(--suits-red);"><span class="case-icon">📉</span> Liability: Emotional Spikes</div>
+                    <div class="case-item" style="border-left-color: var(--suits-red);"><span class="case-icon">🏆</span> Liability: Validation seeking</div>
+                </div>
+
+                <div class="suits-footer">
+                    <div class="footer-text">Deposition Complete</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Finale -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="firm-name">Year in Review</div>
+                <div class="big-title" style="font-size: 2.5rem; letter-spacing: 8px;">CLOSING<br>ARGUMENT</div>
+
+                <div class="stat-card" style="margin-top: 20px;">
+                    <div class="stat-number">365</div>
+                    <div class="stat-label">Days Won</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="win-bar">
+                        <div class="win-bar-fill" style="width: 100%;"></div>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">100%</div>
+                </div>
+
+                <div class="quote-box">
+                    <div class="quote-text">The Relentless Architect — building himself as aggressively as he builds his future.</div>
+                    <div class="quote-author">— 2026 Loading</div>
+                </div>
+
+                <div class="tie-icon" style="font-size: 2rem; margin-top: 15px;">👔⚖️💼</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - One Piece</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Roboto+Slab:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f4e4bc;
+            --wood: #5d4037;
+            --ink: #2c1810;
+            --wanted-red: #8b0000;
+            --gold: #ffd700;
+            --sea-blue: #3498db;
+            --font-title: 'Rye', serif;
+            --font-body: 'Roboto Slab', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #2c1810;
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--ink);
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233e2723' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: var(--parchment);
+            border: 15px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h30v30H0z' fill='%235d4037'/%3E%3Cpath d='M2 2h26v26H2z' fill='%23f4e4bc'/%3E%3C/svg%3E") 30 stretch;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+        }
+
+        /* Paper Texture Overlay */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-content {
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Wanted Poster Header Style */
+        .wanted-header {
+            text-align: center;
+            border-bottom: 3px solid var(--ink);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+
+        .wanted-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--wood);
+            line-height: 1;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .wanted-sub {
+            font-family: var(--font-title);
+            font-size: 0.8rem;
+            color: var(--ink);
+            margin-top: 5px;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--parchment);
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 180px;
+            background: #ddd;
+            border: 4px solid var(--ink);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Wanted Poster Photo Frame */
+        .wanted-photo-frame {
+            background: #f5e6c8;
+            border: 5px solid var(--ink);
+            position: relative;
+            margin: 0 auto 15px;
+            width: 85%;
+            height: 160px;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .wanted-photo-frame::before {
+            content: 'DEAD OR ALIVE';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--parchment);
+            color: var(--wanted-red);
+            font-family: var(--font-title);
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            letter-spacing: 1px;
+        }
+
+        .wanted-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #e8dcc8, #d4c4a8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--ink);
+            font-family: var(--font-title);
+            font-size: 0.9rem;
+        }
+
+        .wanted-photo-frame::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: var(--ink);
+        }
+
+        .image-frame-icon {
+            font-size: 5rem;
+            color: var(--ink);
+            z-index: 2;
+        }
+
+        .bounty-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            padding: 5px 0;
+            margin-bottom: 20px;
+            font-family: var(--font-title);
+        }
+
+        .bounty-label {
+            font-size: 0.9rem;
+            padding-left: 10px;
+        }
+
+        .bounty-val {
+            font-size: 1.2rem;
+            padding-right: 10px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px dashed var(--wood);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+            color: var(--wanted-red);
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .cover .wanted-big {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            color: var(--wood);
+            line-height: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .cover .dead-alive {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--wanted-red);
+            margin-bottom: 30px;
+            transform: rotate(-2deg);
+        }
+
+        .cover .name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .slide-footer {
+            margin-top: auto;
+            padding-top: 15px;
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 0.8rem;
+            color: var(--wood);
+            border-top: 1px solid var(--wood);
+        }
+
+        /* Compass Decoration */
+        .compass {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 3rem;
+            opacity: 0.2;
+            color: var(--wood);
+        }
+
+        /* Special Highlights */
+        .haki-text { color: var(--wanted-red); }
+        
+        .log-entry {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px;
+            border: 1px solid var(--wood);
+            margin-bottom: 10px;
+            transform: rotate(-1deg);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center;">
+                <div class="wanted-big">WANTED</div>
+                <div class="dead-alive">DEAD OR ALIVE</div>
+                <div class="image-frame" style="height: 250px; width: 250px; border-radius: 0;">
+                    <div class="image-frame-icon">🏴‍☠️</div>
+                </div>
+                <div class="name">SHASHWAT</div>
+                <div class="bounty-val" style="font-size: 2rem;">฿ 2,025,000,000</div>
+                <div style="font-family: var(--font-title); margin-top: 20px;">MARINE HQ</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Character Arc -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">THE VOYAGE</div>
+                    <div class="wanted-sub">LOGBOOK ENTRY #1</div>
+                </div>
+                <span class="slide-number">01</span>
+
+                <div class="log-entry">
+                    <strong>Captain's Log:</strong><br>
+                    "From a small dinghy in the East Blue to commanding a fleet in the New World. The seas were rough, but the course never wavered."
+                </div>
+
+                <div class="bounty-box">
+                    <div class="bounty-label">BOUNTY INCREASE</div>
+                    <div class="bounty-val">+ ฿ 500M</div>
+                </div>
+
+                <div class="list">
+                    <div class="item"><span class="icon">⚓</span> Role: Captain / Architect</div>
+                    <div class="item"><span class="icon">🌊</span> Sea: The Grand Line</div>
+                    <div class="item"><span class="icon">⚔️</span> Style: Three-Sword Style</div>
+                </div>
+                
+                <div class="slide-footer"><span>TO BE CONTINUED...</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">EAST BLUE</div>
+                    <div class="wanted-sub">JAN - FEB</div>
+                </div>
+                <span class="slide-number">02</span>
+                
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item"><span class="icon">📦</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="item"><span class="icon">🍎</span> 30-Class Fruit Classification</div>
+                    <div class="item"><span class="icon">📸</span> Documented Mahakumbh</div>
+                    <div class="item"><span class="icon">💼</span> Job: Software Engineer</div>
+                    <div class="item"><span class="icon">📄</span> SaaS Resume Portal</div>
+                </div>
+                
+                <div class="compass">🧭</div>
+                <div class="slide-footer"><span>SETTING SAIL</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">GRAND LINE</div>
+                    <div class="wanted-sub">MAR - APR</div>
+                </div>
+                <span class="slide-number">03</span>
+
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item haki-text"><span class="icon">🛡️</span> OWASP Contribution</div>
+                    <div class="item"><span class="icon">🎵</span> Seedhe Maut Concert</div>
+                    <div class="item"><span class="icon">🏔️</span> Raid: Shojha Mountains</div>
+                    <div class="item"><span class="icon">⭐</span> Skill: Stargazing</div>
+                    <div class="item"><span class="icon">🤖</span> Instagram Automation</div>
+                </div>
+                
+                <div class="slide-footer"><span>NAVIGATING STORMS</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Boss Fights -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">SEA KINGS</div>
+                    <div class="wanted-sub">CHALLENGES</div>
+                </div>
+                <span class="slide-number">04</span>
+
+                <div class="image-frame" style="height: 120px;">
+                    <div class="image-frame-icon">🦑</div>
+                </div>
+
+                <div class="list">
+                    <div class="item haki-text"><span class="icon">⚔️</span> Fighting "IIT bias" noise</div>
+                    <div class="item"><span class="icon">⏳</span> Delayed discipline</div>
+                    <div class="item"><span class="icon">🎭</span> Imposter syndrome</div>
+                    <div class="item"><span class="icon">⚡</span> Fear of wasting time</div>
+                    <div class="item"><span class="icon">🧠</span> Overthinking vs. Execution</div>
+                </div>
+                
+                <div class="slide-footer"><span>MONSTERS DEFEATED</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">SKYPIEA</div>
+                    <div class="wanted-sub">MAY - JUN</div>
+                </div>
+                <span class="slide-number">05</span>
+                
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item"><span class="icon">🎓</span> Graduation: College [DONE]</div>
+                    <div class="item"><span class="icon">🎉</span> Event: College Fest</div>
+                    <div class="item"><span class="icon">💼</span> Internship Experience</div>
+                    <div class="item"><span class="icon">🎮</span> Downtime: PS5 & Uno</div>
+                    <div class="item"><span class="icon">🏏</span> Sports: Turf Cricket</div>
+                </div>
+                
+                <div class="slide-footer"><span>RING THE BELL</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">ENIES LOBBY</div>
+                    <div class="wanted-sub">JUL - AUG</div>
+                </div>
+                <span class="slide-number">06</span>
+                
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item haki-text"><span class="icon">🏎️</span> McLaren Recognition</div>
+                    <div class="item"><span class="icon">📈</span> Global Quant Arena</div>
+                    <div class="item"><span class="icon">🔓</span> Exploit: Telegram Vuln</div>
+                    <div class="item"><span class="icon">🚀</span> Launched SaaS [YC App]</div>
+                    <div class="item" style="color: var(--wanted-red);"><span class="icon">🤕</span> Status Effect: Head Injury</div>
+                </div>
+                
+                <div class="slide-footer"><span>I WANT TO LIVE!</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">HAKI</div>
+                    <div class="wanted-sub">POWER LEVELS</div>
+                </div>
+                <span class="slide-number">07</span>
+
+                <div style="margin-top: 10px;">
+                    <div class="item">
+                        <div style="flex:1;">Conqueror's Haki</div>
+                        <div style="font-weight:900;">MAX</div>
+                    </div>
+                    <div class="item">
+                        <div style="flex:1;">Armament Haki</div>
+                        <div style="font-weight:900;">High</div>
+                    </div>
+                    <div class="item">
+                        <div style="flex:1;">Observation Haki</div>
+                        <div style="font-weight:900;">Advanced</div>
+                    </div>
+                    <div class="item">
+                        <div style="flex:1;">Devil Fruit</div>
+                        <div style="font-weight:900;">Build-Build</div>
+                    </div>
+                </div>
+                
+                <div class="bounty-box" style="margin-top: 20px;">
+                    <div class="bounty-label">CREW SIZE</div>
+                    <div class="bounty-val">SOLO</div>
+                </div>
+
+                <div class="slide-footer"><span>POWER UP</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">NEW WORLD</div>
+                    <div class="wanted-sub">SEP - OCT</div>
+                </div>
+                <span class="slide-number">08</span>
+                
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item"><span class="icon">⛩️</span> Pilgrimage: Ayodhya</div>
+                    <div class="item"><span class="icon">💹</span> Skill: Live Trading Algo</div>
+                    <div class="item"><span class="icon">🎨</span> Crafted: Resume & Cold mail SaaS</div>
+                    <div class="item"><span class="icon">💼</span> Upgrade: Full-Time Role</div>
+                    <div class="item"><span class="icon">⚒️</span> Tool: Resume-to-Portfolio</div>
+                </div>
+                
+                <div class="slide-footer"><span>THE NEW ERA</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 10: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">LAUGH TALE</div>
+                    <div class="wanted-sub">NOVEMBER</div>
+                </div>
+                <span class="slide-number">09</span>
+                
+                <div class="wanted-photo-frame">
+                    <div class="wanted-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <div class="item haki-text"><span class="icon">👑</span> Rank: Top 10 Global</div>
+                    <div class="item haki-text"><span class="icon">🌏</span> Gate Open: HKU Invitation</div>
+                    <div class="item"><span class="icon">🎵</span> Skill: Flute</div>
+                    <div class="item"><span class="icon">🏎️</span> Leisure: Go-Karting</div>
+                    <div class="item"><span class="icon">🃏</span> Social: Cards & Biryani</div>
+                </div>
+                
+                <div class="slide-footer"><span>HE LAUGHED</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">THE DREAM</div>
+                    <div class="wanted-sub">ANALYSIS</div>
+                </div>
+                <span class="slide-number">10</span>
+
+                <div class="log-entry" style="transform: rotate(1deg); background: #fff;">
+                    <div style="font-family: var(--font-title); color: var(--wanted-red); margin-bottom: 10px;">
+                        "Weaponised restlessness."
+                    </div>
+                    <div style="font-size: 0.9rem; line-height: 1.6;">
+                        "A mind that refuses to sit still — always tearing itself down and rebuilding stronger, chasing the next peak before the current one is even reached."
+                    </div>
+                </div>
+                
+                <div class="slide-footer"><span>THE ONE PIECE IS REAL</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="wanted-header">
+                    <div class="wanted-title">ALLIES</div>
+                    <div class="wanted-sub">TRAITS</div>
+                </div>
+                <span class="slide-number">11</span>
+
+                <div class="list">
+                    <div class="item"><span class="icon">💪</span> Strength: Extreme clarity</div>
+                    <div class="item"><span class="icon">🧠</span> Strength: Fast absorption</div>
+                    <div class="item"><span class="icon">🛡️</span> Strength: High resilience</div>
+                    <div class="item haki-text"><span class="icon">⚓</span> Weakness: Overthinking</div>
+                    <div class="item"><span class="icon">🌊</span> Weakness: Emotional Spikes</div>
+                    <div class="item"><span class="icon">🏆</span> Weakness: Validation seeking</div>
+                </div>
+                <div class="slide-footer"><span>FLEET COMMANDER</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Signature -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+                <div class="wanted-big" style="font-size: 3rem;">THE END</div>
+                <div class="quote-large" style="font-size: 1.2rem; line-height: 1.5; color: var(--ink); font-weight: 700; margin: 20px 0;">
+                    "The <span style="color: var(--wanted-red); font-family: var(--font-title);">Relentless Architect</span> — building himself as aggressively as he builds his future."
+                </div>
+                <div class="bounty-val" style="margin-top: 20px;">SEE YOU IN 2026</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

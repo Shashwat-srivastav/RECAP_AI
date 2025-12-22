@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Jujutsu Kaisen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rock+Salt&family=Shojumaru&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #121212;
+            --text-main: #e0e0e0;
+            --cursed-blue: #00aaff;
+            --cursed-purple: #8a2be2;
+            --sukuna-red: #ff0033;
+            --font-title: 'Shojumaru', cursive;
+            --font-hand: 'Rock Salt', cursive;
+            --font-body: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 51, 0.1) 0%, transparent 40%);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Cursed Energy Noise Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PHZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+');
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: var(--card-bg);
+            border: 2px solid #333;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .slide:hover {
+            transform: scale(1.02);
+            border-color: var(--cursed-purple);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Cursed Energy Border Effect */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid transparent;
+            background: linear-gradient(45deg, var(--cursed-purple), transparent, var(--cursed-blue)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .slide-content {
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        /* New Styles for JJK Update */
+        .cursed-text {
+            font-family: var(--font-title);
+            text-shadow: 0 0 5px var(--cursed-purple);
+            animation: curse-pulse 3s infinite alternate;
+        }
+
+        @keyframes curse-pulse {
+            0% { text-shadow: 0 0 5px var(--cursed-purple); }
+            100% { text-shadow: 0 0 15px var(--cursed-purple), 0 0 5px var(--sukuna-red); }
+        }
+
+        .sealed-frame {
+            position: relative;
+            background: #f0f0f0;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            transition: transform 0.3s ease;
+        }
+        
+        .sealed-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+        }
+
+        .sealed-img-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-family: var(--font-hand);
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+        
+        .sealed-img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .talisman-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(3deg);
+            background: #f5e0dc;
+            color: #8b0000;
+            font-family: var(--font-title);
+            padding: 4px 20px;
+            border: 1px solid #8b0000;
+            font-size: 0.7rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .year-tag {
+            font-family: var(--font-title);
+            color: var(--sukuna-red);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transform: rotate(-2deg);
+        }
+
+        .slide-number {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            background: #000;
+            padding: 2px 8px;
+            border: 1px solid var(--text-main);
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 160px;
+            background: #000;
+            border: 1px solid #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Distorted Background in Image Frame */
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(138, 43, 226, 0.1) 10px,
+                rgba(138, 43, 226, 0.1) 20px
+            );
+            animation: shift 20s linear infinite;
+        }
+
+        @keyframes shift {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .image-frame-icon {
+            font-size: 4rem;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px var(--cursed-blue));
+        }
+
+        .title-section {
+            margin-bottom: 25px;
+        }
+
+        .month-title {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            line-height: 0.9;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 2px 2px 0px var(--cursed-purple);
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--cursed-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item {
+            display: flex;
+            gap: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #ccc;
+            align-items: center;
+            padding: 8px;
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid #333;
+        }
+        
+        .item:hover {
+            background: rgba(255,255,255,0.05);
+            border-left-color: var(--cursed-blue);
+        }
+
+        .icon {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            background: #000;
+            border-color: var(--sukuna-red);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover .big-title {
+            font-family: var(--font-title);
+            font-size: 5rem;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 4px 4px 0px var(--sukuna-red);
+        }
+
+        .cover .highlight {
+            display: block;
+            font-size: 3rem;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            letter-spacing: 5px;
+        }
+
+        .cover .sub {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 40px;
+            color: var(--cursed-purple);
+            border: 1px solid var(--cursed-purple);
+            padding: 10px 20px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        .slide-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            border: 1px solid #333;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-label {
+            font-size: 0.7rem;
+            color: var(--cursed-blue);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .comparison-val {
+            font-size: 0.9rem;
+        }
+
+        /* Stats */
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+        }
+        .stat-name { width: 90px; color: #888; }
+        .stat-bar { flex-grow: 1; height: 8px; background: #222; margin: 0 15px; position: relative; overflow: hidden; }
+        .stat-fill { height: 100%; background: var(--cursed-purple); box-shadow: 0 0 10px var(--cursed-purple); }
+        .stat-num { width: 30px; text-align: right; font-weight: 700; color: #fff; }
+
+        /* Special Highlights */
+        .haki-border { border-left-color: var(--sukuna-red) !important; }
+        .haki-text { color: var(--sukuna-red); }
+
+        /* Domain Expansion Text */
+        .domain-text {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 4rem;
+            opacity: 0.05;
+            font-family: var(--font-title);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Hidden SVG for Distortion Filter -->
+    <svg style="display: none;">
+      <defs>
+        <filter id="cursed-distortion">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="carousel-container">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center;">
+                <div class="year-tag" style="margin-bottom: 20px;">JUJUTSU TECH ARCHIVES</div>
+                <div class="big-title">2025<span class="highlight">WRAPPED</span></div>
+                <div class="sub">Special Grade</div>
+            </div>
+            <div class="domain-text">EXPANSION</div>
+        </div>
+
+        <!-- Slide 2: Character Arc -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Cursed Technique</span>
+                    <span class="slide-number">01</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">🧬</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Evolution</h2>
+                    <div class="subtitle">Awakening</div>
+                </div>
+                <div>
+                    <div class="comparison-box">
+                        <div class="comparison-label">January (Grade 4)</div>
+                        <div class="comparison-val">Scattered ambition, weak cursed energy control.</div>
+                    </div>
+                    <div style="text-align: center; color: var(--sukuna-red); margin: 5px 0;">▼</div>
+                    <div class="comparison-box" style="border-color: var(--cursed-blue);">
+                        <div class="comparison-label">December (Special Grade)</div>
+                        <div class="comparison-val">Structured obsession, domain expansion complete.</div>
+                    </div>
+                </div>
+                <div class="slide-footer"><span>Sorcerer: Shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Shibuya Arc</span>
+                    <span class="slide-number">02</span>
+                </div>
+                
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Jan - Feb</h2>
+                    <div class="subtitle">Foundations</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">⚔️</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="item"><span class="icon">📜</span> 30-Class Fruit Classification</div>
+                    <div class="item"><span class="icon">👁️</span> Documented Mahakumbh</div>
+                    <div class="item"><span class="icon">🛡️</span> Job: Software Engineer</div>
+                    <div class="item"><span class="icon">⚒️</span> SaaS Resume Portal</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Active</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Culling Game</span>
+                    <span class="slide-number">03</span>
+                </div>
+
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Mar - Apr</h2>
+                    <div class="subtitle">Expansion</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">☠️</span> OWASP Contribution</div>
+                    <div class="item"><span class="icon">⚡</span> Seedhe Maut Concert</div>
+                    <div class="item"><span class="icon">🏔️</span> Raid: Shojha Mountains</div>
+                    <div class="item"><span class="icon">✨</span> Skill: Stargazing</div>
+                    <div class="item"><span class="icon">🤖</span> Instagram Automation</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Active</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Boss Fights -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Exorcism</span>
+                    <span class="slide-number">04</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">⚔️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Curses</h2>
+                    <div class="subtitle">Inner Demons</div>
+                </div>
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">⚔️</span> Fighting "IIT bias" noise</div>
+                    <div class="item"><span class="icon">⏳</span> Delayed discipline</div>
+                    <div class="item"><span class="icon">🎭</span> Imposter syndrome</div>
+                    <div class="item"><span class="icon">⚡</span> Fear of wasting time</div>
+                    <div class="item"><span class="icon">🧠</span> Overthinking vs. Execution</div>
+                </div>
+                <div class="slide-footer"><span>Status: Purified</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Goodwill Event</span>
+                    <span class="slide-number">05</span>
+                </div>
+
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">May - Jun</h2>
+                    <div class="subtitle">Milestones</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">🎓</span> Graduation: College [DONE]</div>
+                    <div class="item"><span class="icon">🎉</span> Event: College Fest</div>
+                    <div class="item"><span class="icon">💼</span> Internship Experience</div>
+                    <div class="item"><span class="icon">🎮</span> Downtime: PS5 & Uno</div>
+                    <div class="item"><span class="icon">🏏</span> Sports: Turf Cricket</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Complete</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Black Flash</span>
+                    <span class="slide-number">06</span>
+                </div>
+
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Jul - Aug</h2>
+                    <div class="subtitle">Breakthroughs</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">🏎️</span> McLaren Recognition</div>
+                    <div class="item"><span class="icon">📈</span> Global Quant Arena</div>
+                    <div class="item"><span class="icon">🔓</span> Exploit: Telegram Vuln</div>
+                    <div class="item"><span class="icon">🚀</span> Launched SaaS [YC App]</div>
+                    <div class="item"><span class="icon" style="color: var(--sukuna-red);">🩸</span> Status Effect: Head Injury</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Critical</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Power Levels</span>
+                    <span class="slide-number">07</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Stats</h2>
+                    <div class="subtitle">Sorcerer Grade</div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div class="stat-row"><div class="stat-name">Cursed Energy</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                    <div class="stat-row"><div class="stat-name">Physical</div><div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div><div class="stat-num">100</div></div>
+                    <div class="stat-row"><div class="stat-name">Technique</div><div class="stat-bar"><div class="stat-fill" style="width: 95%"></div></div><div class="stat-num">95</div></div>
+                    <div class="stat-row"><div class="stat-name">IQ</div><div class="stat-bar"><div class="stat-fill" style="width: 88%"></div></div><div class="stat-num">88</div></div>
+                    <div class="stat-row"><div class="stat-name">Binding Vow</div><div class="stat-bar"><div class="stat-fill" style="width: 80%"></div></div><div class="stat-num">80</div></div>
+                    <div class="stat-row"><div class="stat-name">Instability</div><div class="stat-bar"><div class="stat-fill" style="width: 72%; background: var(--sukuna-red); box-shadow: 0 0 10px var(--sukuna-red);"></div></div><div class="stat-num" style="color:var(--sukuna-red)">72</div></div>
+                </div>
+                <div class="slide-footer"><span>Grade: Special</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Training Arc</span>
+                    <span class="slide-number">08</span>
+                </div>
+
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Sep - Oct</h2>
+                    <div class="subtitle">Building</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item"><span class="icon">⛩️</span> Pilgrimage: Ayodhya</div>
+                    <div class="item"><span class="icon">💹</span> Skill: Live Trading Algo</div>
+                    <div class="item"><span class="icon">🎨</span> Crafted: Resume & Cold mail SaaS</div>
+                    <div class="item"><span class="icon">💼</span> Upgrade: Full-Time Role</div>
+                    <div class="item"><span class="icon">⚒️</span> Tool: Resume-to-Portfolio</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Active</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 10: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Shinjuku Showdown</span>
+                    <span class="slide-number">09</span>
+                </div>
+
+                <div class="sealed-frame">
+                    <div class="talisman-tape">SEALED</div>
+                    <div class="sealed-img-placeholder">
+                        <span>[INSERT IMAGE]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">November</h2>
+                    <div class="subtitle">Peak Performance</div>
+                </div>
+                
+                <div class="list">
+                    <div class="item haki-border"><span class="icon haki-text">👑</span> Rank: Top 10 Global</div>
+                    <div class="item haki-border"><span class="icon haki-text">🌏</span> Gate Open: HKU Invitation</div>
+                    <div class="item"><span class="icon">🎵</span> Skill: Flute</div>
+                    <div class="item"><span class="icon">🏎️</span> Leisure: Go-Karting</div>
+                    <div class="item"><span class="icon">🃏</span> Social: Cards & Biryani</div>
+                </div>
+                
+                <div class="slide-footer"><span>Status: Peak</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Binding Vow</span>
+                    <span class="slide-number">10</span>
+                </div>
+
+                <div class="image-frame">
+                    <div class="image-frame-icon">👁️</div>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Obsessions</h2>
+                    <div class="subtitle">Reality Checks</div>
+                </div>
+                <div class="comparison-box" style="margin-top: 20px; border-color: var(--sukuna-red);">
+                    <div style="font-size: 1.1rem; color: var(--sukuna-red); margin-bottom: 15px; font-family: var(--font-title);">
+                        “Weaponised restlessness, architecting himself into something inevitable.”
+                    </div>
+                    <div class="comparison-val" style="font-size: 0.9rem; line-height: 1.6; color: #ccc;">
+                        "A mind that refuses to sit still — always tearing itself down and rebuilding stronger, chasing the next peak before the current one is even reached."
+                    </div>
+                </div>
+                <div class="slide-footer"><span>Sorcerer: Shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="year-tag">Analysis</span>
+                    <span class="slide-number">11</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Traits</h2>
+                    <div class="subtitle">Innate Technique</div>
+                </div>
+                <div class="list">
+                    <div class="item"><span class="icon">🔭</span> Strength: Extreme clarity</div>
+                    <div class="item"><span class="icon">⚡</span> Strength: Fast absorption</div>
+                    <div class="item"><span class="icon">🛡️</span> Strength: High resilience</div>
+                    <div class="item haki-border"><span class="icon haki-text">🕸️</span> Weakness: Overthinking</div>
+                    <div class="item"><span class="icon">📉</span> Weakness: Emotional Spikes</div>
+                    <div class="item"><span class="icon">🏆</span> Weakness: Validation seeking</div>
+                </div>
+                <div class="slide-footer"><span>Sorcerer: Shashwat</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Signature -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+                <div class="year-tag" style="margin-bottom: 20px;">Final Note</div>
+                <div class="quote-large" style="font-size: 1.5rem; line-height: 1.5;">
+                    "The <span style="color: var(--cursed-blue); font-family: var(--font-title);">Relentless Architect</span> — building himself as aggressively as he builds his future."
+                </div>
+                <div class="sub">2025</div>
+            </div>
+            <div class="domain-text">VOID</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

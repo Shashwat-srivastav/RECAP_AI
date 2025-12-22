@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Solo Leveling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --system-bg: #0b0c15;
+            --system-blue: #00a8ff;
+            --system-blue-dim: rgba(0, 168, 255, 0.1);
+            --system-text: #ffffff;
+            --system-alert: #ff3333;
+            --shadow-purple: #9b59b6;
+            --rank-gold: #f1c40f;
+            --font-main: 'Exo 2', sans-serif;
+            --font-ui: 'Orbitron', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050505;
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--system-text);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 168, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 168, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: rgba(11, 12, 21, 0.95);
+            border: 2px solid var(--system-blue);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0, 168, 255, 0.2);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .slide:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 168, 255, 0.4);
+            border-color: #fff;
+        }
+
+        /* System Window Header */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--system-blue);
+            box-shadow: 0 0 10px var(--system-blue);
+        }
+
+        .slide-content {
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--system-blue-dim);
+            padding-bottom: 10px;
+        }
+
+        .system-msg {
+            font-family: var(--font-ui);
+            font-size: 0.7rem;
+            color: var(--system-blue);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .slide-number {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--system-blue);
+            border: 1px solid var(--system-blue);
+            padding: 2px 8px;
+        }
+
+        /* System Window Photo Frame */
+        .system-photo-window {
+            background: rgba(0, 168, 255, 0.05);
+            border: 2px solid var(--system-blue);
+            position: relative;
+            padding: 8px;
+            margin: 10px auto 15px;
+            width: 90%;
+            height: 180px;
+            box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+        }
+        
+        .system-photo-window::before {
+            content: '[IMAGE DATA]';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--system-bg);
+            color: var(--system-blue);
+            font-family: var(--font-ui);
+            font-size: 0.6rem;
+            padding: 0 5px;
+            letter-spacing: 1px;
+        }
+
+        .system-photo-window::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            border-left: 15px solid transparent;
+            border-top: 15px solid var(--system-blue);
+        }
+
+        .system-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 168, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--system-blue);
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            border: 1px dashed var(--system-blue);
+        }
+
+        .title-section {
+            margin-bottom: 25px;
+        }
+
+        .month-title {
+            font-family: var(--font-ui);
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--system-blue);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Quest List */
+        .quest-box {
+            background: rgba(0, 168, 255, 0.05);
+            border: 1px solid var(--system-blue-dim);
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .quest-header {
+            font-family: var(--font-ui);
+            color: var(--rank-gold);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #ddd;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-left: 10px;
+            border-left: 2px solid var(--system-blue-dim);
+        }
+        
+        .item:hover {
+            border-left-color: var(--system-blue);
+            color: #fff;
+            background: linear-gradient(90deg, var(--system-blue-dim), transparent);
+        }
+
+        .icon {
+            color: var(--system-blue);
+            font-size: 0.8rem;
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-color: var(--system-blue);
+        }
+
+        .cover .big-title {
+            font-family: var(--font-ui);
+            font-size: 3.5rem;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--system-blue);
+        }
+
+        .cover .highlight {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--system-blue);
+            letter-spacing: 5px;
+            margin-top: 10px;
+        }
+
+        .alert-box {
+            margin-top: 30px;
+            border: 1px solid var(--system-blue);
+            background: rgba(0, 168, 255, 0.1);
+            padding: 15px 30px;
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            color: var(--system-blue);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px var(--system-blue-dim); }
+            50% { box-shadow: 0 0 20px var(--system-blue-dim); }
+            100% { box-shadow: 0 0 5px var(--system-blue-dim); }
+        }
+
+        /* Stats Screen */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-left: 3px solid var(--system-blue);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .stat-val {
+            font-family: var(--font-ui);
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        /* Footer */
+        .slide-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #666;
+            font-family: var(--font-ui);
+        }
+
+        /* Special Highlights */
+        .rank-s { color: var(--rank-gold) !important; text-shadow: 0 0 10px rgba(241, 196, 15, 0.5); }
+        .danger { color: var(--system-alert) !important; border-color: var(--system-alert) !important; }
+        
+        .notification {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #fff;
+            padding: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .notif-title { color: var(--rank-gold); font-weight: bold; font-size: 0.9rem; }
+        .notif-body { font-size: 0.8rem; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center;">
+                <div class="system-msg">[ SYSTEM NOTIFICATION ]</div>
+                <div class="big-title">2025<span class="highlight">WRAPPED</span></div>
+                <div class="alert-box">
+                    PLAYER: SHASHWAT<br>
+                    LEVEL UP PENDING
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Character Arc -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">PLAYER STATUS</span>
+                    <span class="slide-number">01</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Awakening</h2>
+                    <div class="subtitle">Reawakening Arc</div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notif-title">QUEST COMPLETE: "THE SHIFT"</div>
+                    <div class="notif-body">Player has evolved from E-Rank Student to S-Rank Builder.</div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Class</div>
+                        <div class="stat-val">Necromancer</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Title</div>
+                        <div class="stat-val">Architect</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-val">25</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Fatigue</div>
+                        <div class="stat-val danger">99%</div>
+                    </div>
+                </div>
+                
+                <div class="slide-footer"><span>ID: 849201</span><span>ONLINE</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">02</span>
+                </div>
+                
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Jan - Feb</h2>
+                    <div class="subtitle">Tutorial Phase</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">DAILY QUESTS</div>
+                    <div class="item"><span class="icon">▶</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="item"><span class="icon">▶</span> 30-Class Fruit Classification</div>
+                    <div class="item"><span class="icon">▶</span> Documented Mahakumbh</div>
+                    <div class="item"><span class="icon">▶</span> Job: Software Engineer</div>
+                    <div class="item"><span class="icon">▶</span> SaaS Resume Portal</div>
+                </div>
+                
+                <div class="slide-footer"><span>XP GAINED: 1500</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">03</span>
+                </div>
+
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Mar - Apr</h2>
+                    <div class="subtitle">Instant Dungeon</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">HIDDEN QUESTS</div>
+                    <div class="item rank-s"><span class="icon">★</span> OWASP Contribution</div>
+                    <div class="item"><span class="icon">▶</span> Seedhe Maut Concert</div>
+                    <div class="item"><span class="icon">▶</span> Raid: Shojha Mountains</div>
+                    <div class="item"><span class="icon">▶</span> Skill: Stargazing</div>
+                    <div class="item"><span class="icon">▶</span> Instagram Automation</div>
+                </div>
+                
+                <div class="slide-footer"><span>ITEM DROP: RARE</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Boss Fights -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">BOSS RAID</span>
+                    <span class="slide-number">04</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Penalties</h2>
+                    <div class="subtitle">Survival Quest</div>
+                </div>
+                
+                <div class="quest-box" style="border-color: var(--system-alert);">
+                    <div class="quest-header danger">PENALTY ZONE</div>
+                    <div class="item"><span class="icon danger">!</span> Fighting "IIT bias" noise</div>
+                    <div class="item"><span class="icon danger">!</span> Delayed discipline</div>
+                    <div class="item"><span class="icon danger">!</span> Imposter syndrome</div>
+                    <div class="item"><span class="icon danger">!</span> Fear of wasting time</div>
+                    <div class="item"><span class="icon danger">!</span> Overthinking vs. Execution</div>
+                </div>
+                
+                <div class="slide-footer"><span class="danger">HP CRITICAL</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">05</span>
+                </div>
+
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">May - Jun</h2>
+                    <div class="subtitle">Job Change Quest</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">MAIN SCENARIO</div>
+                    <div class="item"><span class="icon">▶</span> Graduation: College [CLEAR]</div>
+                    <div class="item"><span class="icon">▶</span> Event: College Fest</div>
+                    <div class="item"><span class="icon">▶</span> Internship Experience</div>
+                    <div class="item"><span class="icon">▶</span> Downtime: PS5 & Uno</div>
+                    <div class="item"><span class="icon">▶</span> Sports: Turf Cricket</div>
+                </div>
+                
+                <div class="slide-footer"><span>CLASS: MONARCH</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">06</span>
+                </div>
+
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Jul - Aug</h2>
+                    <div class="subtitle">Red Gate</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">HIGH DIFFICULTY</div>
+                    <div class="item rank-s"><span class="icon">★</span> McLaren Recognition</div>
+                    <div class="item"><span class="icon">▶</span> Global Quant Arena</div>
+                    <div class="item"><span class="icon">▶</span> Exploit: Telegram Vuln</div>
+                    <div class="item"><span class="icon">▶</span> Launched SaaS [YC App]</div>
+                    <div class="item danger"><span class="icon">!</span> Status Effect: Head Injury</div>
+                </div>
+                
+                <div class="slide-footer"><span>RANK UP!</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">STATUS WINDOW</span>
+                    <span class="slide-number">07</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Stats</h2>
+                    <div class="subtitle">Ability Points</div>
+                </div>
+                
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Strength</div>
+                        <div class="stat-val">124</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Agility</div>
+                        <div class="stat-val">145</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Sense</div>
+                        <div class="stat-val">189</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Vitality</div>
+                        <div class="stat-val">110</div>
+                    </div>
+                    <div class="stat-item" style="grid-column: span 2; border-color: var(--rank-gold);">
+                        <div class="stat-label">Intelligence</div>
+                        <div class="stat-val rank-s">215 (MAX)</div>
+                    </div>
+                </div>
+                
+                <div class="slide-footer"><span>POINTS AVAILABLE: 0</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">08</span>
+                </div>
+
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">Sep - Oct</h2>
+                    <div class="subtitle">Guild Master</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">GUILD MANAGEMENT</div>
+                    <div class="item"><span class="icon">▶</span> Pilgrimage: Ayodhya</div>
+                    <div class="item"><span class="icon">▶</span> Skill: Live Trading Algo</div>
+                    <div class="item"><span class="icon">▶</span> Crafted: Resume & Cold mail SaaS</div>
+                    <div class="item"><span class="icon">▶</span> Upgrade: Full-Time Role</div>
+                    <div class="item"><span class="icon">▶</span> Tool: Resume-to-Portfolio</div>
+                </div>
+                
+                <div class="slide-footer"><span>GUILD: AHJIN</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 10: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">DUNGEON LOG</span>
+                    <span class="slide-number">09</span>
+                </div>
+
+                <div class="system-photo-window">
+                    <div class="system-photo-placeholder">
+                        <span>[PHOTO]</span>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h2 class="month-title">November</h2>
+                    <div class="subtitle">National Level</div>
+                </div>
+                
+                <div class="quest-box">
+                    <div class="quest-header">S-RANK GATE</div>
+                    <div class="item rank-s"><span class="icon">★</span> Rank: Top 10 Global</div>
+                    <div class="item rank-s"><span class="icon">★</span> Gate Open: HKU Invitation</div>
+                    <div class="item"><span class="icon">▶</span> Skill: Flute</div>
+                    <div class="item"><span class="icon">▶</span> Leisure: Go-Karting</div>
+                    <div class="item"><span class="icon">▶</span> Social: Cards & Biryani</div>
+                </div>
+                
+                <div class="slide-footer"><span>CLEAR REWARD: ???</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">SYSTEM LOG</span>
+                    <span class="slide-number">10</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Analysis</h2>
+                    <div class="subtitle">Player Profile</div>
+                </div>
+                
+                <div class="notification" style="margin-top: 20px; border-color: var(--system-blue);">
+                    <div class="notif-title">"ARISE"</div>
+                    <div class="notif-body" style="margin-top: 10px; line-height: 1.5;">
+                        "Weaponised restlessness, architecting himself into something inevitable. A mind that refuses to sit still — always tearing itself down and rebuilding stronger."
+                    </div>
+                </div>
+                
+                <div class="slide-footer"><span>SHADOWS EXTRACTED</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="header">
+                    <span class="system-msg">SKILL TREE</span>
+                    <span class="slide-number">11</span>
+                </div>
+
+                <div class="title-section">
+                    <h2 class="month-title">Skills</h2>
+                    <div class="subtitle">Passive / Active</div>
+                </div>
+                <div class="quest-box">
+                    <div class="item"><span class="icon">+</span> Passive: Extreme clarity</div>
+                    <div class="item"><span class="icon">+</span> Passive: Fast absorption</div>
+                    <div class="item"><span class="icon">+</span> Passive: High resilience</div>
+                    <div class="item danger"><span class="icon">-</span> Debuff: Overthinking</div>
+                    <div class="item danger"><span class="icon">-</span> Debuff: Emotional Spikes</div>
+                    <div class="item danger"><span class="icon">-</span> Debuff: Validation seeking</div>
+                </div>
+                <div class="slide-footer"><span>SKILL POINTS: 0</span></div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Signature -->
+        <div class="slide cover">
+            <div class="slide-content" style="justify-content: center; align-items: center; text-align: center;">
+                <div class="system-msg" style="margin-bottom: 20px;">[ SYSTEM SHUTDOWN ]</div>
+                <div class="quote-large" style="font-size: 1.5rem; line-height: 1.5; color: #fff; font-weight: 700;">
+                    "The <span style="color: var(--system-blue); font-family: var(--font-ui);">Relentless Architect</span> — building himself as aggressively as he builds his future."
+                </div>
+                <div class="alert-box" style="margin-top: 40px; animation: none;">
+                    SEE YOU IN 2026
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

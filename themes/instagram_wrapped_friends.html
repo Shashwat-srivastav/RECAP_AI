@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Friends Theme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --friends-yellow: #ffdc00;
+            --friends-red: #e23636;
+            --friends-purple: #9b59b6;
+            --friends-blue: #3498db;
+            --coffee-brown: #4a2c2a;
+            --cream: #f5f0e1;
+            --frame-gold: #c9a227;
+            --font-logo: 'Gloria Hallelujah', cursive;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c2a 50%, #2c1810 100%);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Coffee Shop Ambiance */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: none;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: var(--cream);
+            border: 8px solid var(--coffee-brown);
+            border-radius: 5px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(255, 220, 0, 0.2);
+        }
+
+        /* Peephole Frame Effect */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 3px solid var(--frame-gold);
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Polaroid Photo Frame */
+        .polaroid-frame {
+            background: #fff;
+            border: 3px solid #333;
+            padding: 10px 10px 30px 10px;
+            margin: 15px auto;
+            width: 80%;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            position: relative;
+        }
+
+        .polaroid-frame:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid-photo {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #ddd 0%, #eee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            font-size: 0.9rem;
+            border: 1px solid #ccc;
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 5px;
+            left: 15px;
+            font-family: var(--font-logo);
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        .slide-content {
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        /* Friends Logo Style Header */
+        .friends-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .friends-title {
+            font-family: var(--font-logo);
+            font-size: 2rem;
+            color: var(--coffee-brown);
+            text-shadow: 2px 2px 0 var(--friends-yellow);
+            letter-spacing: 2px;
+        }
+
+        .friends-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--friends-red);
+        }
+
+        .dot:nth-child(2) { background: var(--friends-yellow); }
+        .dot:nth-child(3) { background: var(--friends-blue); }
+        .dot:nth-child(4) { background: var(--friends-purple); }
+        .dot:nth-child(5) { background: var(--friends-red); }
+        .dot:nth-child(6) { background: var(--friends-yellow); }
+
+        .month-subtitle {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-family: var(--font-logo);
+            font-size: 1.5rem;
+            color: var(--friends-purple);
+        }
+
+        /* Coffee Cup Bullet Points */
+        .episode-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .episode {
+            display: flex;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #333;
+            align-items: flex-start;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            border-left: 4px solid var(--friends-yellow);
+            transition: all 0.2s ease;
+        }
+
+        .episode:hover {
+            background: var(--friends-yellow);
+            transform: translateX(5px);
+        }
+
+        .episode:nth-child(2n) {
+            border-left-color: var(--friends-red);
+        }
+
+        .episode:nth-child(3n) {
+            border-left-color: var(--friends-blue);
+        }
+
+        .episode:nth-child(4n) {
+            border-left-color: var(--friends-purple);
+        }
+
+        .coffee-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Couch Footer */
+        .couch-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 10px;
+            background: var(--friends-purple);
+            color: #fff;
+            font-family: var(--font-logo);
+            font-size: 0.85rem;
+            border-radius: 5px;
+        }
+
+        /* Cover Slide */
+        .slide.cover {
+            background: var(--friends-purple);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide.cover::before {
+            border-color: var(--friends-yellow);
+        }
+
+        .cover .big-title {
+            font-family: var(--font-logo);
+            font-size: 2.8rem;
+            color: var(--friends-yellow);
+            text-shadow: 3px 3px 0 var(--coffee-brown);
+            margin-bottom: 10px;
+        }
+
+        .cover .tagline {
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cover .year {
+            font-family: var(--font-logo);
+            font-size: 4rem;
+            color: #fff;
+            margin: 20px 0;
+            text-shadow: 2px 2px 0 var(--friends-red);
+        }
+
+        .cover .couch-emoji {
+            font-size: 4rem;
+            margin-top: 20px;
+        }
+
+        /* Stats Slide */
+        .stat-box {
+            background: #fff;
+            border: 3px solid var(--coffee-brown);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-logo);
+            font-size: 2.5rem;
+            color: var(--friends-red);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Quote Style */
+        .quote-box {
+            background: var(--friends-yellow);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-family: var(--font-logo);
+            font-size: 3rem;
+            color: var(--coffee-brown);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .quote-text {
+            font-family: var(--font-logo);
+            font-size: 1rem;
+            color: var(--coffee-brown);
+            padding-left: 25px;
+        }
+
+        /* Central Perk Badge */
+        .central-perk-badge {
+            background: var(--coffee-brown);
+            color: var(--friends-yellow);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: var(--font-logo);
+            font-size: 0.8rem;
+            display: inline-block;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="big-title">The One Where<br>Shashwat</div>
+                <div class="tagline">Wrapped His Year</div>
+                <div class="year">2025</div>
+                <div class="friends-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="couch-emoji">🛋️☕</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Intro -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">S·H·A·S·H·W·A·T</div>
+                    <div class="friends-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <span class="slide-number">01</span>
+
+                <div class="central-perk-badge">☕ Central Perk Regular</div>
+
+                <div class="quote-box">
+                    <div class="quote-text">Could this year BE any more epic?</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">📺</span> Season: 2025</div>
+                    <div class="episode"><span class="coffee-icon">🎬</span> Episodes: 365</div>
+                    <div class="episode"><span class="coffee-icon">⭐</span> Rating: Legendary</div>
+                    <div class="episode"><span class="coffee-icon">🎭</span> Genre: Action-Comedy</div>
+                </div>
+
+                <div class="couch-footer">I'LL BE THERE FOR YOU 🎵</div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Jan - Feb -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">January - February</div>
+                </div>
+                <span class="slide-number">02</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">good times! ☕</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">📦</span> Flipkart Grid 6.0 Finals</div>
+                    <div class="episode"><span class="coffee-icon">🍎</span> Fruit Classification Project</div>
+                    <div class="episode"><span class="coffee-icon">📸</span> Mahakumbh Documentation</div>
+                    <div class="episode"><span class="coffee-icon">💼</span> The Job Episode</div>
+                </div>
+
+                <div class="couch-footer">PIVOT! PIVOT! 🛋️</div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mar - Apr -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One Where</div>
+                    <div class="month-subtitle">March - April</div>
+                </div>
+                <span class="slide-number">03</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">adventures! 🏔️</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">🛡️</span> OWASP Contribution Arc</div>
+                    <div class="episode"><span class="coffee-icon">🎵</span> The Concert Episode</div>
+                    <div class="episode"><span class="coffee-icon">🏔️</span> Mountain Trek Special</div>
+                    <div class="episode"><span class="coffee-icon">⭐</span> Stargazing Night</div>
+                </div>
+
+                <div class="couch-footer">WE WERE ON A BREAK! 😤</div>
+            </div>
+        </div>
+
+        <!-- Slide 5: May - Jun -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">May - June</div>
+                </div>
+                <span class="slide-number">04</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">graduation day! 🎓</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">🎓</span> The Graduation Finale</div>
+                    <div class="episode"><span class="coffee-icon">🎉</span> College Fest Episode</div>
+                    <div class="episode"><span class="coffee-icon">💼</span> Internship Chronicles</div>
+                    <div class="episode"><span class="coffee-icon">🎮</span> Gaming Marathon</div>
+                </div>
+
+                <div class="couch-footer">HOW YOU DOIN'? 😏</div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Jul - Aug -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One Where</div>
+                    <div class="month-subtitle">July - August</div>
+                </div>
+                <span class="slide-number">05</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">winning! 🏆</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">🏎️</span> McLaren Recognition!</div>
+                    <div class="episode"><span class="coffee-icon">📈</span> Global Quant Arena</div>
+                    <div class="episode"><span class="coffee-icon">🔓</span> Telegram Vulnerability</div>
+                    <div class="episode"><span class="coffee-icon">🚀</span> SaaS Launch (YC App)</div>
+                </div>
+
+                <div class="couch-footer">JOEY DOESN'T SHARE FOOD! 🍕</div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Challenges -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">All The Challenges</div>
+                </div>
+                <span class="slide-number">06</span>
+
+                <div class="quote-box">
+                    <div class="quote-text">It's like all my life everyone's told me, 'You're a shoe!'</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">⚔️</span> Fighting "IIT bias"</div>
+                    <div class="episode"><span class="coffee-icon">⏳</span> The Discipline Arc</div>
+                    <div class="episode"><span class="coffee-icon">🎭</span> Imposter Syndrome</div>
+                    <div class="episode"><span class="coffee-icon">🧠</span> Overthinking vs Action</div>
+                    <div class="episode"><span class="coffee-icon">🤕</span> Head Injury Episode</div>
+                </div>
+
+                <div class="couch-footer">UNAGI! 🥋</div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Sep - Oct -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">September - October</div>
+                </div>
+                <span class="slide-number">07</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">blessed! ⛩️</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">⛩️</span> Ayodhya Pilgrimage</div>
+                    <div class="episode"><span class="coffee-icon">💹</span> Trading Algo Launch</div>
+                    <div class="episode"><span class="coffee-icon">💼</span> Full-Time Upgrade</div>
+                    <div class="episode"><span class="coffee-icon">🎨</span> Resume SaaS Creation</div>
+                </div>
+
+                <div class="couch-footer">SMELLY CAT 🐱🎵</div>
+            </div>
+        </div>
+
+        <!-- Slide 9: November -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One Where</div>
+                    <div class="month-subtitle">November</div>
+                </div>
+                <span class="slide-number">08</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span>[PHOTO]</span>
+                    </div>
+                    <div class="polaroid-caption">top 10! 👑</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">👑</span> Top 10 Global Rank!</div>
+                    <div class="episode"><span class="coffee-icon">🌏</span> HKU Invitation</div>
+                    <div class="episode"><span class="coffee-icon">🎵</span> Flute Learning Arc</div>
+                    <div class="episode"><span class="coffee-icon">🏎️</span> Go-Karting Episode</div>
+                </div>
+
+                <div class="couch-footer">MISSISSIPPI-LESSLY! ⏱️</div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Power Stats -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">All The Stats</div>
+                </div>
+                <span class="slide-number">09</span>
+
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Energy Level</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-number">95</div>
+                    <div class="stat-label">Technique Points</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-number">88</div>
+                    <div class="stat-label">IQ Score</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-number">72</div>
+                    <div class="stat-label">Chaos Factor</div>
+                </div>
+
+                <div class="couch-footer">COULD I BE ANY MORE SKILLED? 💪</div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Obsessions -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One Where</div>
+                    <div class="month-subtitle">Reality Checks</div>
+                </div>
+                <span class="slide-number">10</span>
+
+                <div class="polaroid-frame">
+                    <div class="polaroid-photo">
+                        <span style="font-size: 3rem;">👁️‍🗨️</span>
+                    </div>
+                    <div class="polaroid-caption">deep thoughts 💭</div>
+                </div>
+
+                <div class="quote-box">
+                    <div class="quote-text">"Weaponised restlessness, architecting himself into something inevitable."</div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode"><span class="coffee-icon">💭</span> Always rebuilding stronger</div>
+                    <div class="episode"><span class="coffee-icon">⛰️</span> Chasing the next peak</div>
+                </div>
+
+                <div class="couch-footer">DEEP THOUGHTS AT CENTRAL PERK ☕</div>
+            </div>
+        </div>
+
+        <!-- Slide 12: SWOT / Traits -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="friends-header">
+                    <div class="friends-title">The One With</div>
+                    <div class="month-subtitle">Character Traits</div>
+                </div>
+                <span class="slide-number">11</span>
+
+                <div class="episode-list">
+                    <div class="episode" style="border-left-color: #2ecc71;"><span class="coffee-icon">🔭</span> Strength: Extreme clarity</div>
+                    <div class="episode" style="border-left-color: #2ecc71;"><span class="coffee-icon">⚡</span> Strength: Fast absorption</div>
+                    <div class="episode" style="border-left-color: #2ecc71;"><span class="coffee-icon">🛡️</span> Strength: High resilience</div>
+                    <div class="episode" style="border-left-color: #e74c3c;"><span class="coffee-icon">🕸️</span> Weakness: Overthinking</div>
+                    <div class="episode" style="border-left-color: #e74c3c;"><span class="coffee-icon">📉</span> Weakness: Emotional Spikes</div>
+                    <div class="episode" style="border-left-color: #e74c3c;"><span class="coffee-icon">🏆</span> Weakness: Validation seeking</div>
+                </div>
+
+                <div class="couch-footer">I KNOW! 🙋‍♂️</div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Finale -->
+        <div class="slide cover">
+            <div class="slide-content">
+                <div class="big-title">The Last One</div>
+                <div class="tagline">Season Finale</div>
+
+                <div class="stat-box" style="margin-top: 30px;">
+                    <div class="stat-number">365</div>
+                    <div class="stat-label">Episodes Lived</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Memories Made</div>
+                </div>
+
+                <div class="quote-box" style="background: rgba(255,255,255,0.2);">
+                    <div class="quote-text" style="color: #fff;">"The Relentless Architect — building himself as aggressively as he builds his future."</div>
+                </div>
+
+                <div class="central-perk-badge" style="margin-top: 15px;">☕ See you in Season 2026!</div>
+
+                <div class="couch-emoji">🛋️☕❤️</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
