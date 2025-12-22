@@ -1,5 +1,5 @@
 <div align="center">
-<img width="1200" height="475" alt="RECAP_AI Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+<!-- <img width="1200" height="475" alt="RECAP_AI Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" /> -->
 
 # 📅 RECAP_AI
 
@@ -236,7 +236,6 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 🙏 Acknowledgments
 
-- [Google Gemini AI](https://ai.google.dev/) - Powering the intelligence
 - [Tailwind CSS](https://tailwindcss.com/) - Beautiful styling made easy
 - [Lucide](https://lucide.dev/) - Icon system
 - [Vite](https://vitejs.dev/) - Next-gen build tool
