@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CDN-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[Live Demo](https://ai.studio/apps/drive/112cGoykD89GPMd3QPuyUFARC77QCCegb) • [Report Bug](https://github.com/Shashwat-srivastav/RECAP_AI/issues) • [Request Feature](https://github.com/Shashwat-srivastav/RECAP_AI/issues)
+[Live Demo]( https://shashwat-srivastav.github.io/RECAP_AI/) • [Report Bug](https://github.com/Shashwat-srivastav/RECAP_AI/issues) • [Request Feature](https://github.com/Shashwat-srivastav/RECAP_AI/issues)
 
 </div>
 
