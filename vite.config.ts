@@ -19,6 +19,18 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
+      },
+      build: {
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom'],
+              'jspdf': ['jspdf'],
+              'html-to-image': ['html-to-image'],
+              'jszip': ['jszip'],
+            }
+          }
+        }
       }
     };
 });
