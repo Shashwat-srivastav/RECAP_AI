@@ -244,19 +244,19 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   slides.push(
     <div key="evolution" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
         <Header theme={themeId} title="Evolution" number="01" />
-        <div className="mb-6">
+        <div className="mb-6 shrink-0">
             <h2 className="month-title text-3xl">Arc<br/>Shift</h2>
             <div className="subtitle">Character Development</div>
         </div>
-        <div className="flex flex-col gap-6 mt-4">
-            <div className="comparison-box p-4 border rounded">
-                <div className="text-xs uppercase opacity-70 mb-2 font-bold">Start of {CURRENT_YEAR}</div>
-                <p className="text-lg leading-snug font-medium">{data.evolution?.from || 'The Beginning'}</p>
+        <div className="flex flex-col gap-4 mt-4 flex-1 min-h-0">
+            <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col">
+                <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">Start of {CURRENT_YEAR}</div>
+                <p className="text-sm leading-relaxed font-medium break-words overflow-y-auto pr-1">{data.evolution?.from || 'The Beginning'}</p>
             </div>
-            <div className="text-center text-2xl opacity-50">⬇</div>
-            <div className="comparison-box p-4 border rounded">
-                <div className="text-xs uppercase opacity-70 mb-2 font-bold">End of {CURRENT_YEAR}</div>
-                <p className="text-lg leading-snug font-bold">{data.evolution?.to || 'The Transformation'}</p>
+            <div className="text-center text-xl opacity-50 shrink-0">⬇</div>
+            <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col">
+                <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">End of {CURRENT_YEAR}</div>
+                <p className="text-sm leading-relaxed font-bold break-words overflow-y-auto pr-1">{data.evolution?.to || 'The Transformation'}</p>
             </div>
         </div>
     </div>
