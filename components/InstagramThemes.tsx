@@ -120,10 +120,20 @@ const THEME_STYLES = `
 .theme-glassmorphism .slide.cover { background: rgba(255,255,255,0.05); text-align: center; }
 
 /* === THEME: DEMON SLAYER === */
-.theme-demonslayer .slide { background: #fff; border: 8px solid #1e272e; font-family: 'Shippori Mincho', serif; }
+.theme-demonslayer .slide { background: #fff; border: 8px solid #1e272e; font-family: 'Shippori Mincho', serif; color: #1e272e; }
+.theme-demonslayer .header { border-bottom: 2px solid #1e272e; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; }
+.theme-demonslayer .year-tag { font-family: 'Reggae One', system-ui; font-weight: 900; color: #1e272e; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; }
+.theme-demonslayer .slide-number { font-weight: 700; font-size: 1rem; color: #fff; background: #1e272e; padding: 4px 10px; border-radius: 4px; }
+.theme-demonslayer .month-title { font-family: 'Reggae One', system-ui; font-size: 2.5rem; line-height: 1; margin-bottom: 5px; color: #1e272e; border-left: 5px solid #2ecc71; padding-left: 15px; }
+.theme-demonslayer .subtitle { font-size: 0.9rem; color: #3498db; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; padding-left: 20px; }
 .theme-demonslayer .item { background: #f5f5f5; border-bottom: 2px solid #ddd; padding: 10px; display: flex; gap: 12px; align-items: center; font-weight: 700; color: #1e272e; }
+.theme-demonslayer .item:hover { background: #fff; border-bottom-color: #2ecc71; }
 .theme-demonslayer .stat-bar-fill { background: #2ecc71; }
 .theme-demonslayer .slide.cover { background: #1e272e; color: #fff; text-align: center; border-color: #2ecc71; }
+.theme-demonslayer .slide.cover .big-title { font-family: 'Reggae One', system-ui; font-size: 4.5rem; line-height: 0.9; margin-bottom: 20px; color: #fff; text-shadow: 3px 3px 0px #2ecc71; }
+.theme-demonslayer .slide.cover .highlight { display: block; font-size: 2.5rem; color: #2ecc71; letter-spacing: 5px; margin-top: 10px; }
+.theme-demonslayer .comparison-box { background: #f5f5f5; border: 2px solid #1e272e; padding: 15px; margin-bottom: 10px; }
+.theme-demonslayer .comparison-box .text-xs { color: #3498db; }
 `;
 
 // --- ICONS & ASSETS ---
@@ -183,6 +193,15 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
     );
   }
   
+  if (theme === 'demonslayer') {
+    return (
+      <div className="header">
+        <span className="year-tag">{title}</span>
+        <span className="slide-number">{number}</span>
+      </div>
+    );
+  }
+  
   return (
     <div className="header">
       <span className="year-tag">{title}</span>
@@ -231,6 +250,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                <div className="year-tag mb-4">{themeId === 'suits' ? 'PEARSON SPECTER LITT' : `${CURRENT_YEAR} RECAP`}</div>
                <h1 className="big-title mb-4 text-center">
                    {themeId === 'friends' ? `The One Where You Wrapped ${CURRENT_YEAR}` : `${CURRENT_YEAR} WRAPPED`}
+                   {themeId === 'demonslayer' && <span className="highlight">SLAYER</span>}
                </h1>
                <div className="sub mt-8 px-4 py-2 border rounded-full text-xs uppercase tracking-widest text-center">
                    {data.oneLineSummary || "The Journey Continues"}
