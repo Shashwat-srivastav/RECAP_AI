@@ -39,25 +39,71 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     }
   };
 
+  const generateSlideImages = async () => {
+    if (!printRef.current) return [];
+    
+    // Ensure fonts are loaded
+    await document.fonts.ready;
+
+    if (isInstagram) {
+      // OPTIMIZATION: Render the entire container once, then crop.
+      // This avoids re-rendering and re-embedding fonts for every single slide (O(1) vs O(N)).
+      const fullDataUrl = await toPng(printRef.current, { 
+        cacheBust: true, 
+        pixelRatio: 2,
+      });
+      
+      const img = new Image();
+      img.src = fullDataUrl;
+      await new Promise((resolve) => { img.onload = resolve; });
+      
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas context not available');
+      
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0);
+      
+      const slides = Array.from(printRef.current.querySelectorAll('.slide')) as HTMLElement[];
+      const containerRect = printRef.current.getBoundingClientRect();
+      
+      return slides.map(slide => {
+        const rect = slide.getBoundingClientRect();
+        // Calculate relative position accounting for pixelRatio
+        const x = (rect.left - containerRect.left) * 2;
+        const y = (rect.top - containerRect.top) * 2;
+        const w = rect.width * 2;
+        const h = rect.height * 2;
+        
+        const slideCanvas = document.createElement('canvas');
+        slideCanvas.width = w;
+        slideCanvas.height = h;
+        const slideCtx = slideCanvas.getContext('2d');
+        if (!slideCtx) return '';
+        
+        slideCtx.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+        return slideCanvas.toDataURL('image/png');
+      });
+    } else {
+      const dataUrl = await toPng(printRef.current, { cacheBust: true, pixelRatio: 2 });
+      return [dataUrl];
+    }
+  };
+
   const handleDownloadImages = async () => {
     if (!printRef.current) return;
     setGeneratingAction('images');
     try {
       const zip = new JSZip();
+      const images = await generateSlideImages();
       
-      if (isInstagram) {
-        const slides = printRef.current.querySelectorAll('.slide');
-        const promises = Array.from(slides).map(async (slide, i) => {
-          const dataUrl = await toPng(slide as HTMLElement, { cacheBust: true, pixelRatio: 2 });
-          const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
-          zip.file(`slide-${i + 1}.png`, base64Data, { base64: true });
-        });
-        await Promise.all(promises);
-      } else {
-        const dataUrl = await toPng(printRef.current, { cacheBust: true, pixelRatio: 2 });
+      images.forEach((dataUrl, i) => {
+        if (!dataUrl) return;
         const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
-        zip.file(`recap.png`, base64Data, { base64: true });
-      }
+        const fileName = isInstagram ? `slide-${i + 1}.png` : 'recap.png';
+        zip.file(fileName, base64Data, { base64: true });
+      });
 
       const content = await zip.generateAsync({ type: "blob" });
       const url = window.URL.createObjectURL(content);
@@ -78,6 +124,8 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     if (!printRef.current) return;
     setGeneratingAction('pdf');
     try {
+      const images = await generateSlideImages();
+      
       // For Instagram themes, we use the slide dimensions
       // For others, we use A4
       const pdf = new jsPDF({
@@ -86,25 +134,19 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
         format: isInstagram ? [380, 650] : 'a4'
       });
 
-      if (isInstagram) {
-        const slides = Array.from(printRef.current.querySelectorAll('.slide')) as HTMLElement[];
+      images.forEach((dataUrl, i) => {
+        if (!dataUrl) return;
         
-        // Generate all images in parallel to speed up the process
-        const dataUrls = await Promise.all(slides.map(slide => 
-          toPng(slide, { cacheBust: true, pixelRatio: 2 })
-        ));
-
-        dataUrls.forEach((dataUrl, i) => {
+        if (isInstagram) {
           if (i > 0) pdf.addPage([380, 650]);
           pdf.addImage(dataUrl, 'PNG', 0, 0, 380, 650);
-        });
-      } else {
-        const dataUrl = await toPng(printRef.current, { cacheBust: true, pixelRatio: 2 });
-        const imgProps = pdf.getImageProperties(dataUrl);
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
-        pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidth, pdfHeight);
-      }
+        } else {
+          const imgProps = pdf.getImageProperties(dataUrl);
+          const pdfWidth = pdf.internal.pageSize.getWidth();
+          const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+          pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        }
+      });
 
       pdf.save("year-recap.pdf");
     } catch (err) {
