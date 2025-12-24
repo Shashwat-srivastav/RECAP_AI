@@ -5,7 +5,10 @@ import { THEMES } from '../constants';
 import { MinimalTemplate, CyberpunkTemplate, JournalTemplate, CorporateTemplate } from './RecapTemplates';
 import InstagramThemeRenderer from './InstagramThemes';
 import { encodeState } from '../utils/urlState';
-import { RefreshCw, Printer, Check, Link as LinkIcon } from 'lucide-react';
+import { RefreshCw, Printer, Check, Link as LinkIcon, Download, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { toPng } from 'html-to-image';
+import { jsPDF } from 'jspdf';
+import JSZip from 'jszip';
 
 interface Props {
   data: RecapData;
@@ -17,6 +20,7 @@ interface Props {
 const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
   const printRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const [generatingAction, setGeneratingAction] = useState<'images' | 'pdf' | null>(null);
 
   const currentThemeConfig = THEMES.find(t => t.id === theme);
   const isInstagram = currentThemeConfig?.isInstagramStyle;
@@ -35,8 +39,80 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
+  const handleDownloadImages = async () => {
+    if (!printRef.current) return;
+    setGeneratingAction('images');
+    try {
+      const zip = new JSZip();
+      
+      if (isInstagram) {
+        const slides = printRef.current.querySelectorAll('.slide');
+        const promises = Array.from(slides).map(async (slide, i) => {
+          const dataUrl = await toPng(slide as HTMLElement, { cacheBust: true, pixelRatio: 2 });
+          const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
+          zip.file(`slide-${i + 1}.png`, base64Data, { base64: true });
+        });
+        await Promise.all(promises);
+      } else {
+        const dataUrl = await toPng(printRef.current, { cacheBust: true, pixelRatio: 2 });
+        const base64Data = dataUrl.replace(/^data:image\/png;base64,/, "");
+        zip.file(`recap.png`, base64Data, { base64: true });
+      }
+
+      const content = await zip.generateAsync({ type: "blob" });
+      const url = window.URL.createObjectURL(content);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = "year-recap-images.zip";
+      link.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Failed to generate images", err);
+      alert("Failed to generate images. Please try again.");
+    } finally {
+      setGeneratingAction(null);
+    }
+  };
+
+  const handleDownloadPDF = async () => {
+    if (!printRef.current) return;
+    setGeneratingAction('pdf');
+    try {
+      // For Instagram themes, we use the slide dimensions
+      // For others, we use A4
+      const pdf = new jsPDF({
+        orientation: isInstagram ? 'portrait' : 'portrait',
+        unit: 'px',
+        format: isInstagram ? [380, 650] : 'a4'
+      });
+
+      if (isInstagram) {
+        const slides = Array.from(printRef.current.querySelectorAll('.slide')) as HTMLElement[];
+        
+        // Generate all images in parallel to speed up the process
+        const dataUrls = await Promise.all(slides.map(slide => 
+          toPng(slide, { cacheBust: true, pixelRatio: 2 })
+        ));
+
+        dataUrls.forEach((dataUrl, i) => {
+          if (i > 0) pdf.addPage([380, 650]);
+          pdf.addImage(dataUrl, 'PNG', 0, 0, 380, 650);
+        });
+      } else {
+        const dataUrl = await toPng(printRef.current, { cacheBust: true, pixelRatio: 2 });
+        const imgProps = pdf.getImageProperties(dataUrl);
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      }
+
+      pdf.save("year-recap.pdf");
+    } catch (err) {
+      console.error("Failed to generate PDF", err);
+      alert("Failed to generate PDF. Please try again.");
+    } finally {
+      setGeneratingAction(null);
+    }
   };
 
   const handleShare = () => {
@@ -82,10 +158,20 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
              </button>
              
              <button
-              onClick={handlePrint}
-              className="flex items-center gap-2 bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-lg font-medium shadow-md transition-all active:scale-95"
+              onClick={handleDownloadImages}
+              disabled={generatingAction !== null}
+              className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 px-4 py-2 rounded-lg font-medium shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
              >
-               <Printer size={18} />
+               {generatingAction === 'images' ? <Loader2 size={18} className="animate-spin" /> : <ImageIcon size={18} />}
+               Save Images
+             </button>
+
+             <button
+              onClick={handleDownloadPDF}
+              disabled={generatingAction !== null}
+              className="flex items-center gap-2 bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-lg font-medium shadow-md transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+             >
+               {generatingAction === 'pdf' ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
                Save PDF
              </button>
           </div>
