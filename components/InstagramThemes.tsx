@@ -21,6 +21,65 @@ const THEME_STYLES = `
 .stat-bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
 .stat-bar-fill { height: 100%; transition: width 1s ease-out; }
 
+/* === THEME: HARRY POTTER === */
+.theme-harrypotter .slide { 
+    background: #f8e7be url("https://www.transparenttextures.com/patterns/aged-paper.png");
+    color: #2c1810; 
+    font-family: 'Cinzel', serif; 
+    border: 4px double #740001; 
+    outline: 2px solid #d3a625;
+    outline-offset: -6px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.theme-harrypotter .header {
+    border-bottom: 2px solid #740001;
+    margin-bottom: 15px;
+    text-align: center;
+    padding-bottom: 10px;
+    position: relative;
+}
+.theme-harrypotter .header::after {
+    content: '⚡';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f8e7be;
+    padding: 0 10px;
+    color: #d3a625;
+}
+.theme-harrypotter .year-tag {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.2rem;
+    color: #740001;
+    letter-spacing: 2px;
+}
+.theme-harrypotter .item {
+    background: rgba(255,255,255,0.4);
+    border-left: 3px solid #740001;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+.theme-harrypotter .stat-bar-bg {
+    background: #2c1810;
+}
+.theme-harrypotter .stat-bar-fill {
+    background: linear-gradient(90deg, #740001, #d3a625);
+}
+.theme-harrypotter .house-crest {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.8;
+}
+
 /* === THEME: SOLO LEVELING / HUNTER === */
 .theme-sololeveling .slide, .theme-hunter .slide { background: rgba(11,12,21,0.95); border: 2px solid #00a8ff; color: #fff; font-family: 'Exo 2', sans-serif; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0, 168, 255, 0.2); }
 .theme-sololeveling .slide::before, .theme-hunter .slide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: #00a8ff; box-shadow: 0 0 10px #00a8ff; }
@@ -608,6 +667,182 @@ const THEME_STYLES = `
 .theme-bollywood .curtain.left { left: 0; transform: skewX(10deg); }
 .theme-bollywood .curtain.right { right: 0; transform: skewX(-10deg); }
 
+/* === THEME: POKEMON === */
+.theme-pokemon .slide {
+    background: #9ca04c; /* Gameboy screen green/grey */
+    border: 15px solid #dc2626; /* Pokedex Red */
+    border-radius: 10px 10px 40px 10px; /* Pokedex shape */
+    color: #0f380f; /* Gameboy dark green text */
+    font-family: 'Courier New', monospace; /* Fallback for pixel font */
+    position: relative;
+    box-shadow: 5px 5px 0 #8b0000;
+}
+.theme-pokemon .screen-glare {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 20%);
+    pointer-events: none;
+    z-index: 10;
+}
+.theme-pokemon .header {
+    background: #0f380f;
+    color: #9ca04c;
+    padding: 8px;
+    margin: -15px -15px 15px -15px;
+    border-bottom: 4px solid #8b0000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.theme-pokemon .blue-light {
+    width: 16px; height: 16px;
+    background: #3b82f6;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px #3b82f6;
+}
+.theme-pokemon .header-text {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.theme-pokemon .item {
+    background: #8bac0f; /* Lighter gameboy green */
+    border: 2px solid #0f380f;
+    padding: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 2px 2px 0 rgba(15, 56, 15, 0.5);
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.theme-pokemon .stat-bar-bg {
+    background: #8bac0f;
+    border: 2px solid #0f380f;
+    height: 12px;
+}
+.theme-pokemon .stat-bar-fill {
+    background: #0f380f;
+}
+.theme-pokemon .slide.cover {
+    background: #dc2626;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 0;
+}
+.theme-pokemon .pokeball-center {
+    width: 120px; height: 120px;
+    background: #fff;
+    border: 8px solid #2d2d2d;
+    border-radius: 50%;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+.theme-pokemon .pokeball-top {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: #dc2626;
+    border-bottom: 8px solid #2d2d2d;
+}
+.theme-pokemon .pokeball-button {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; height: 30px;
+    background: #fff;
+    border: 4px solid #2d2d2d;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* === THEME: SHINCHAN === */
+.theme-shinchan .slide {
+    background: #fff;
+    background-image: 
+        radial-gradient(#ffd700 20%, transparent 20%), 
+        radial-gradient(#ff6b6b 20%, transparent 20%);
+    background-position: 0 0, 20px 20px;
+    background-size: 40px 40px;
+    border: 8px solid #ff6b6b;
+    border-radius: 20px;
+    color: #333;
+    font-family: 'Chewy', cursive;
+    position: relative;
+    overflow: hidden;
+}
+.theme-shinchan .header {
+    background: #ff6b6b;
+    color: #fff;
+    padding: 10px;
+    margin: -15px -15px 15px -15px;
+    border-bottom: 4px dashed #fff;
+    text-align: center;
+    transform: rotate(-1deg);
+}
+.theme-shinchan .header-title {
+    font-size: 2rem;
+    text-shadow: 2px 2px 0 #333;
+    line-height: 1;
+}
+.theme-shinchan .item {
+    background: #fff;
+    border: 3px solid #333;
+    border-radius: 15px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 4px 4px 0 #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+.theme-shinchan .stat-bar-bg {
+    background: #fff;
+    border: 3px solid #333;
+    height: 15px;
+    border-radius: 10px;
+}
+.theme-shinchan .stat-bar-fill {
+    background: #ff6b6b;
+    border-radius: 8px;
+    border-right: 2px solid #333;
+}
+.theme-shinchan .slide.cover {
+    background: #ffd700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid #ff6b6b;
+}
+.theme-shinchan .chocobi-box {
+    width: 180px;
+    height: 240px;
+    background: #ff69b4;
+    border: 4px solid #333;
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(3deg);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+}
+.theme-shinchan .chocobi-star {
+    position: absolute;
+    color: #ffd700;
+    font-size: 2rem;
+    text-shadow: 2px 2px 0 #333;
+}
+
 /* === THEME: GLASSMORPHISM === */
 .theme-glassmorphism .slide { 
     background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); 
@@ -796,6 +1031,7 @@ const THEME_STYLES = `
     background: #fff;
     border-radius: 50%;
 }
+
 `;
 
 // --- ICONS & ASSETS ---
@@ -812,12 +1048,24 @@ const getIcons = (t: string) => {
   if (t === 'bollywood') return { bullet: '🎬', buff: '✨', debuff: '💔' };
   if (t === 'swiss') return { bullet: '■', buff: '+', debuff: '-' };
   if (t === 'aesthetic') return { bullet: '🌸', buff: '✨', debuff: '☁️' };
+  if (t === 'pokemon') return { bullet: '▶', buff: '▲', debuff: '▼' };
+  if (t === 'shinchan') return { bullet: '⭐', buff: '🐘', debuff: '🥦' };
+  if (t === 'instagram') return { bullet: '❤️', buff: '🔥', debuff: '💔' };
+  if (t === 'harrypotter') return { bullet: '⚡', buff: '✨', debuff: '🐍' };
   return { bullet: '•', buff: '✓', debuff: '✕' };
 };
 
 // --- HELPER COMPONENTS ---
 
 const Header = ({ theme, title, number }: { theme: ThemeId, title: string, number: string }) => {
+  if (theme === 'harrypotter') {
+    return (
+      <div className="header">
+        <div className="year-tag">{title}</div>
+        <div style={{fontSize: '0.8rem', marginTop: '5px', fontFamily: "'Cinzel', serif"}}>Page {number}</div>
+      </div>
+    );
+  }
   if (theme === 'swiss') {
     return (
       <div className="header">
@@ -903,7 +1151,29 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
       </div>
     );
   }
-  
+
+  if (theme === 'pokemon') {
+    return (
+      <div className="header">
+        <div className="blue-light"></div>
+        <div className="header-text">{title}</div>
+        <div style={{marginLeft: 'auto', fontSize: '0.7rem'}}>No. {number}</div>
+      </div>
+    );
+  }
+
+  if (theme === 'shinchan') {
+    return (
+      <div className="header">
+        <div className="header-title">{title}</div>
+        <div style={{fontSize: '0.8rem', fontWeight: 'bold', background: '#fff', color: '#ff6b6b', display: 'inline-block', padding: '2px 8px', borderRadius: '10px', transform: 'rotate(2deg)'}}>
+            Episode {number}
+        </div>
+      </div>
+    );
+  }
+
+
   return (
     <div className="header">
       <span className="year-tag">{title}</span>
@@ -1314,6 +1584,43 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                    <div className="text-xl font-bold text-[#00a8ff]">AWAKENED</div>
                </div>
            </div>
+       ) : themeId === 'harrypotter' ? (
+           /* HARRY POTTER COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="border-4 double border-[#740001] p-8 w-full h-full flex flex-col items-center justify-center relative bg-[#f8e7be] text-[#2c1810]">
+                   <div className="absolute top-4 left-4 w-16 h-16 opacity-20">
+                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+                   </div>
+                   <div className="font-['Cinzel'] text-center mb-6">
+                       <div className="text-xl tracking-widest mb-2">HOGWARTS SCHOOL</div>
+                       <div className="text-xs tracking-[0.2em]">of WITCHCRAFT and WIZARDRY</div>
+                   </div>
+                   
+                   <div className="w-full h-px bg-[#740001] mb-8 relative">
+                       <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#f8e7be] px-2 text-2xl">⚡</div>
+                   </div>
+
+                   <div className="text-center mb-8">
+                       <div className="font-['Cinzel_Decorative'] text-4xl font-bold mb-2 text-[#740001]">
+                           {CURRENT_YEAR}
+                       </div>
+                       <div className="font-['Cinzel'] text-xl italic">Year in Review</div>
+                   </div>
+
+                   <div className="border-2 border-[#d3a625] p-4 w-full text-center relative">
+                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#f8e7be] px-2 text-xs font-bold uppercase tracking-widest text-[#740001]">
+                           Wizard Name
+                       </div>
+                       <div className="font-['Cinzel'] text-2xl font-bold">
+                           {data.username || "The Chosen One"}
+                       </div>
+                   </div>
+                   
+                   <div className="mt-12 text-xs font-bold uppercase tracking-widest opacity-60">
+                       Mischief Managed
+                   </div>
+               </div>
+           </div>
        ) : themeId === 'suits' ? (
            /* SUITS COVER */
            <div className="flex flex-col items-center justify-center h-full">
@@ -1357,6 +1664,51 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                    </div>
                </div>
            </div>
+       ) : themeId === 'pokemon' ? (
+           /* POKEMON COVER */
+           <div className="flex flex-col h-full relative z-10 items-center justify-center">
+               <div className="screen-glare"></div>
+               <div className="pokeball-center">
+                   <div className="pokeball-top"></div>
+                   <div className="pokeball-button"></div>
+               </div>
+               <div className="bg-white border-4 border-[#2d2d2d] p-4 mb-6 shadow-[4px_4px_0_rgba(0,0,0,0.2)] w-full text-center">
+                   <h1 className="text-xl font-bold mb-2 text-[#2d2d2d] uppercase tracking-widest">
+                       {CURRENT_YEAR} Recap
+                   </h1>
+                   <div className="text-xs font-bold text-[#2d2d2d] uppercase">
+                       Trainer: {data.username || "Ash"}
+                   </div>
+               </div>
+               <div className="w-full bg-[#8bac0f] border-4 border-[#0f380f] p-2 text-[#0f380f] text-xs font-bold uppercase text-center shadow-[inset_2px_2px_0_rgba(0,0,0,0.1)]">
+                   Press Start
+               </div>
+           </div>
+       ) : themeId === 'shinchan' ? (
+           /* SHINCHAN COVER */
+           <div className="flex flex-col h-full relative z-10 items-center justify-center">
+               <div className="chocobi-box">
+                   <div className="chocobi-star" style={{top: '10px', left: '10px'}}>⭐</div>
+                   <div className="chocobi-star" style={{bottom: '10px', right: '10px'}}>⭐</div>
+                   {data.userImage ? (
+                       <img src={data.userImage} alt="User" className="w-[80%] h-[80%] object-cover border-4 border-white transform rotate(-2deg)" />
+                   ) : (
+                       <div className="text-6xl">🦖</div>
+                   )}
+               </div>
+               <div className="bg-white border-4 border-[#333] p-4 transform rotate(-2deg) shadow-[8px_8px_0_#ff6b6b] mb-6 text-center">
+                   <h1 className="text-4xl text-[#ff6b6b] mb-2" style={{textShadow: '2px 2px 0 #333'}}>
+                       OI, {data.username || "SHINCHAN"}!
+                   </h1>
+                   <div className="text-xl font-bold text-[#333]">
+                       {CURRENT_YEAR} RECAP
+                   </div>
+               </div>
+               <div className="bg-[#4ecdc4] text-white px-6 py-2 rounded-full border-4 border-[#333] font-bold text-xl shadow-[4px_4px_0_#333]">
+                   To be continued...
+               </div>
+           </div>
+
        ) : (
            /* DEFAULT COVER */
            <div className="flex flex-col items-center justify-center h-full">
@@ -1460,6 +1812,60 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     </div>
                 </div>
             </div>
+        ) : themeId === 'pokemon' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="screen-glare"></div>
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-white border-2 border-[#2d2d2d] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] flex-1 flex flex-col">
+                        <div className="text-[10px] font-bold uppercase mb-1 text-[#2d2d2d]">Basic Stage</div>
+                        <div className="flex items-center gap-2 mb-2">
+                            <div className="w-8 h-8 bg-[#2d2d2d] rounded-full"></div>
+                            <div className="h-2 bg-[#2d2d2d] flex-1 rounded-full"></div>
+                        </div>
+                        <div className="text-xs leading-tight flex-1 overflow-y-auto custom-scrollbar">
+                            "{data.evolution?.from}"
+                        </div>
+                    </div>
+                    
+                    <div className="text-center text-xs font-bold animate-pulse">
+                        What? {data.username || "User"} is evolving!
+                    </div>
+                    
+                    <div className="bg-[#8bac0f] border-2 border-[#0f380f] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] flex-1 flex flex-col">
+                        <div className="text-[10px] font-bold uppercase mb-1 text-[#0f380f]">Stage 2</div>
+                        <div className="flex items-center gap-2 mb-2">
+                            <div className="w-10 h-10 bg-[#0f380f] rounded-full"></div>
+                            <div className="h-3 bg-[#0f380f] flex-1 rounded-full"></div>
+                        </div>
+                        <div className="text-xs font-bold leading-tight flex-1 overflow-y-auto custom-scrollbar text-[#0f380f]">
+                            "{data.evolution?.to}"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'shinchan' ? (
+            <div className="flex flex-col h-full relative z-10 p-2">
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-white border-4 border-[#333] p-4 rounded-[20px] shadow-[6px_6px_0_#4ecdc4] transform rotate-1 flex-1 flex flex-col">
+                        <div className="text-xl text-[#ff6b6b] mb-2 font-bold">Before...</div>
+                        <div className="text-lg leading-tight flex-1 overflow-y-auto custom-scrollbar">
+                            "{data.evolution?.from}"
+                        </div>
+                        <div className="text-right text-2xl">👶</div>
+                    </div>
+                    
+                    <div className="text-center text-4xl animate-bounce">⬇</div>
+                    
+                    <div className="bg-white border-4 border-[#333] p-4 rounded-[20px] shadow-[6px_6px_0_#ff6b6b] transform rotate(-1deg) flex-1 flex flex-col">
+                        <div className="text-xl text-[#4ecdc4] mb-2 font-bold">After!</div>
+                        <div className="text-lg font-bold leading-tight flex-1 overflow-y-auto custom-scrollbar">
+                            "{data.evolution?.to}"
+                        </div>
+                        <div className="text-right text-2xl">😎</div>
+                    </div>
+                </div>
+            </div>
+
         ) : themeId === 'glassmorphism' ? (
             <div className="flex flex-col h-full justify-center items-center relative z-10">
                 <div className="orb w-48 h-48 bg-indigo-600 top-20 right-[-20px]"></div>
@@ -1570,6 +1976,27 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     <div className="w-full bg-[#1a1a1a] border border-[#8a2be2] p-4 relative shadow-[0_0_15px_rgba(138,43,226,0.2)]">
                         <div className="absolute -top-3 -right-2 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold uppercase">Current Grade</div>
                         <p className="font-mono text-sm font-bold mt-2 text-white line-clamp-6">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'harrypotter' ? (
+            <div className="flex flex-col h-full relative z-10 pt-10">
+                <div className="text-center mb-8">
+                    <h2 className="font-['Cinzel_Decorative'] text-2xl text-[#740001]">THE PROPHECY</h2>
+                    <div className="text-[#d3a625] uppercase tracking-widest text-xs font-bold">Character Arc</div>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-[#f8e7be] p-4 border-l-4 border-[#740001] relative shadow-md">
+                        <div className="absolute -top-3 -left-2 bg-[#740001] text-[#f8e7be] text-xs px-2 py-1 font-bold uppercase">Chapter 1</div>
+                        <p className="font-['Cinzel'] text-sm italic opacity-90 mt-2 text-[#2c1810]">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="text-center text-2xl text-[#d3a625]">⚡</div>
+                    
+                    <div className="bg-[#f8e7be] p-4 border-r-4 border-[#d3a625] text-right relative shadow-md">
+                        <div className="absolute -top-3 -right-2 bg-[#d3a625] text-[#2c1810] text-xs px-2 py-1 font-bold uppercase">Epilogue</div>
+                        <p className="font-['Cinzel'] text-sm font-bold mt-2 text-[#2c1810]">"{data.evolution?.to}"</p>
                     </div>
                 </div>
             </div>
@@ -1694,6 +2121,43 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                         ))}
                                     </ul>
                                 </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+            ) : themeId === 'harrypotter' ? (
+                <div className="flex flex-col h-full relative z-10 p-4">
+                    <div className="flex-1 flex flex-col gap-6 relative z-10">
+                        {p1 && (
+                            <div className="item flex-col items-start relative">
+                                <div className="absolute -left-3 top-0 text-2xl">📜</div>
+                                <div className="text-xs font-bold uppercase text-[#740001] mb-1 tracking-widest">{p1.period}</div>
+                                <div className="font-['Cinzel'] text-xl font-bold text-[#2c1810] mb-2 border-b border-[#d3a625] pb-1 w-full">{p1.title}</div>
+                                <ul className="space-y-2 w-full">
+                                    {p1.points.map((point, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 text-sm text-[#2c1810]">
+                                            <span className="text-[#740001] mt-1">✦</span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        
+                        {p2 && (
+                            <div className="item flex-col items-start relative">
+                                <div className="absolute -left-3 top-0 text-2xl">🔮</div>
+                                <div className="text-xs font-bold uppercase text-[#740001] mb-1 tracking-widest">{p2.period}</div>
+                                <div className="font-['Cinzel'] text-xl font-bold text-[#2c1810] mb-2 border-b border-[#d3a625] pb-1 w-full">{p2.title}</div>
+                                <ul className="space-y-2 w-full">
+                                    {p2.points.map((point, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 text-sm text-[#2c1810]">
+                                            <span className="text-[#740001] mt-1">✦</span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                     </div>
@@ -1841,6 +2305,40 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         </div>
                     )}
                 </div>
+            ) : themeId === 'pokemon' ? (
+                <div className="relative z-10 flex flex-col gap-8 h-full justify-center pl-8">
+                    {p1 && (
+                        <div className="bg-white border-2 border-[#2d2d2d] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] relative">
+                            <div className="absolute -left-10 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-[#2d2d2d] rounded-full border-2 border-white z-10"></div>
+                            <div className="text-[10px] font-bold uppercase mb-1 text-[#2d2d2d] bg-[#e5e5e5] inline-block px-1">{p1.period}</div>
+                            <h2 className="text-sm font-bold uppercase mb-2 text-[#0f380f]">{p1.title}</h2>
+                            <ul className="space-y-1">
+                                {p1.points.map((point, idx) => (
+                                    <li key={idx} className="text-xs font-bold flex items-start gap-2">
+                                        <span className="text-[#2d2d2d]">▶</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                    
+                    {p2 && (
+                        <div className="bg-white border-2 border-[#2d2d2d] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] relative">
+                            <div className="absolute -left-10 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-[#2d2d2d] rounded-full border-2 border-white z-10"></div>
+                            <div className="text-[10px] font-bold uppercase mb-1 text-[#2d2d2d] bg-[#e5e5e5] inline-block px-1">{p2.period}</div>
+                            <h2 className="text-sm font-bold uppercase mb-2 text-[#0f380f]">{p2.title}</h2>
+                            <ul className="space-y-1">
+                                {p2.points.map((point, idx) => (
+                                    <li key={idx} className="text-xs font-bold flex items-start gap-2">
+                                        <span className="text-[#2d2d2d]">▶</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
             ) : (
             <div className="relative z-10 flex flex-col gap-8 h-full justify-center">
                 {p1 && (
@@ -1918,6 +2416,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         ))}
                     </div>
                 </div>
+
             ) : themeId === 'aesthetic' ? (
                 <div className="flex flex-col h-full relative z-10">
                     <div className="flex-1 flex flex-col gap-6 relative z-10">
@@ -1982,6 +2481,70 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                 <div className="absolute -bottom-3 -right-2 bg-[#ccff00] border-4 border-black px-2 py-1 font-bold text-xs uppercase">
                                     DEFEATED
                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'pokemon' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="screen-glare"></div>
+                    <div className="text-center mb-6">
+                        <h2 className="text-xl font-bold uppercase text-[#2d2d2d]">Wild Encounters</h2>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-white border-2 border-[#2d2d2d] p-3 relative shadow-[3px_3px_0_rgba(0,0,0,0.2)]">
+                                <div className="flex items-center gap-2 mb-1">
+                                    <div className="text-xs font-bold uppercase text-[#2d2d2d]">Wild {s.split(' ')[0]} appeared!</div>
+                                </div>
+                                <div className="bg-[#2d2d2d] h-px w-full mb-2"></div>
+                                <div className="text-xs font-bold text-[#0f380f] pl-2 border-l-4 border-[#8bac0f]">
+                                    {s}
+                                </div>
+                                <div className="mt-2 flex justify-end gap-2">
+                                    <div className="border-2 border-[#2d2d2d] px-2 py-1 text-[10px] font-bold uppercase hover:bg-[#2d2d2d] hover:text-white cursor-pointer">Fight</div>
+                                    <div className="border-2 border-[#2d2d2d] px-2 py-1 text-[10px] font-bold uppercase hover:bg-[#2d2d2d] hover:text-white cursor-pointer">Run</div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'harrypotter' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="text-center mb-8">
+                        <h2 className="font-['Cinzel_Decorative'] text-2xl text-[#740001]">DARK ARTS</h2>
+                        <div className="text-[#d3a625] uppercase tracking-widest text-xs font-bold">Defeated</div>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-[#f8e7be] border-2 border-[#740001] p-4 relative shadow-md">
+                                <div className="absolute -top-3 -left-3 bg-[#740001] text-[#f8e7be] w-8 h-8 flex items-center justify-center rounded-full font-bold border border-[#d3a625]">
+                                    {i+1}
+                                </div>
+                                <div className="font-['Cinzel'] font-bold text-lg text-center pl-4 text-[#2c1810]">{s}</div>
+                                <div className="absolute bottom-1 right-2 text-[#740001] font-bold text-[10px] uppercase">
+                                    MISCHIEF MANAGED
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'shinchan' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="text-center mb-6">
+                        <h2 className="text-3xl text-[#333] mb-1">Troubles!</h2>
+                        <div className="text-[#ff6b6b] font-bold">Misae is angry! 😠</div>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-white border-4 border-[#333] p-3 relative shadow-[6px_6px_0_rgba(0,0,0,0.1)] rounded-xl transform rotate-1">
+                                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#ff6b6b] border-2 border-[#333] rounded-full flex items-center justify-center text-white font-bold">
+                                    {i+1}
+                                </div>
+                                <div className="font-bold text-lg text-[#333] pl-4">
+                                    {s}
+                                </div>
+                                <div className="absolute -bottom-2 -right-2 text-2xl">🥦</div>
                             </div>
                         ))}
                     </div>
@@ -2092,7 +2655,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">POWER LEVELS</h2>
                 <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Stats</div>
             </div>
-        ) : themeId === 'friends' || themeId === 'aesthetic' || themeId === 'bollywood' ? null : (
+        ) : themeId === 'friends' || themeId === 'aesthetic' || themeId === 'bollywood' || themeId === 'harrypotter' ? null : (
             <div className="mb-2">
                 <h2 className="month-title text-3xl">Power<br/>Levels</h2>
                 <div className="subtitle">Attributes</div>
@@ -2171,6 +2734,75 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                 ></div>
                             </div>
                             <div className="absolute -right-2 -top-2 text-lg transform rotate-12">💖</div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : themeId === 'pokemon' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="screen-glare"></div>
+                <div className="flex-1 flex flex-col gap-4">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="bg-white border-2 border-[#2d2d2d] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)]">
+                            <div className="flex justify-between items-end mb-1">
+                                <span className="text-xs font-bold uppercase text-[#2d2d2d]">{stat.name}</span>
+                                <span className="text-xs font-bold text-[#0f380f]">{stat.value}/100</span>
+                            </div>
+                            <div className="stat-bar-bg">
+                                <div 
+                                    className="stat-bar-fill" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : themeId === 'harrypotter' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="text-center mb-4 shrink-0">
+                    <h2 className="font-['Cinzel_Decorative'] text-xl text-[#740001]">O.W.L.s Results</h2>
+                    <div className="text-[#d3a625] uppercase tracking-widest text-[10px] font-bold">Performance</div>
+                </div>
+                <div className="flex-1 flex flex-col gap-2 min-h-0 overflow-y-auto custom-scrollbar pr-1">
+                    {(data.stats || []).map((s, i) => (
+                        <div key={i} className="bg-[#f8e7be] border border-[#740001] p-2 relative shrink-0">
+                            <div className="flex justify-between items-center mb-1">
+                                <span className="font-['Cinzel'] font-bold text-sm text-[#2c1810]">{s.name}</span>
+                                <span className="font-mono text-[#740001] font-bold text-sm">{s.value}</span>
+                            </div>
+                            <div className="h-1.5 bg-[#2c1810]/20 rounded-full overflow-hidden border border-[#740001]">
+                                <div 
+                                    className="h-full bg-[#740001]" 
+                                    style={{ width: `${Math.min(100, Math.max(20, parseInt(s.value) || 50))}%` }}
+                                />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <div className="mt-4 text-center shrink-0">
+                    <div className="inline-block border-2 border-[#740001] p-1 rotate-[-5deg]">
+                        <div className="border border-[#740001] px-3 py-1 bg-[#740001] text-[#f8e7be] font-['Cinzel'] font-bold text-sm">
+                            OUTSTANDING
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'shinchan' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="flex-1 flex flex-col gap-4">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="bg-white border-3 border-[#333] p-2 shadow-[4px_4px_0_#4ecdc4] rounded-xl mb-2">
+                            <div className="flex justify-between items-end mb-1">
+                                <span className="text-lg font-bold text-[#333]">{stat.name}</span>
+                                <span className="text-lg font-bold text-[#ff6b6b]">{stat.value}</span>
+                            </div>
+                            <div className="stat-bar-bg">
+                                <div 
+                                    className="stat-bar-fill" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
                         </div>
                     ))}
                 </div>
@@ -2264,6 +2896,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     ))}
                 </div>
             </div>
+
         ) : ['sololeveling', 'hunter', 'jjk', 'demonslayer', 'naruto', 'onepiece'].includes(themeId) ? (
             <div className="flex-1 flex items-center justify-center">
                 <RadarChart stats={data.stats || []} color={getThemeColor()} />
@@ -2358,6 +2991,35 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     <div className="absolute -top-4 -left-4 text-3xl transform -rotate-12">✨</div>
                 </div>
             </div>
+        ) : themeId === 'pokemon' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="screen-glare"></div>
+                <div className="bg-white border-2 border-[#2d2d2d] p-6 shadow-[4px_4px_0_rgba(0,0,0,0.2)] relative w-full">
+                    <div className="absolute -top-3 left-4 bg-[#2d2d2d] text-white text-xs px-2 py-1 font-bold uppercase">Trainer Tip</div>
+                    <p className="text-sm font-bold leading-relaxed text-[#0f380f] mb-4 font-mono">
+                        "{data.quote}"
+                    </p>
+                    <div className="text-xs font-bold uppercase text-[#2d2d2d] text-right">
+                        — {data.username || "Trainer"}
+                    </div>
+                    <div className="mt-4 flex justify-center">
+                        <div className="animate-bounce text-xl">▼</div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'shinchan' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="bg-white border-4 border-[#333] p-6 shadow-[8px_8px_0_#ffd700] relative w-full rounded-[30px] transform rotate(-2deg)">
+                    <div className="text-4xl mb-4">🐘</div>
+                    <p className="text-2xl font-bold leading-relaxed text-[#333] mb-4">
+                        "{data.quote}"
+                    </p>
+                    <div className="text-lg font-bold text-[#ff6b6b] text-right">
+                        — {data.username || "Action Kamen"}
+                    </div>
+                    <div className="absolute -bottom-4 -left-4 text-4xl transform rotate-12">✨</div>
+                </div>
+            </div>
         ) : themeId === 'swiss' ? (
             <div className="flex flex-col h-full relative z-10 bg-black text-white">
                 <div className="absolute top-0 left-0 w-full h-full grid grid-cols-2 pointer-events-none opacity-20">
@@ -2392,6 +3054,23 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     <div className="w-12 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full mb-4"></div>
                     <div className="text-sm font-bold uppercase tracking-widest text-blue-200">
                         — {data.username || "Visionary"}
+                    </div>
+                </div>
+            </div>
+
+        ) : themeId === 'harrypotter' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="w-full bg-[#f8e7be] border-4 double border-[#740001] p-8 relative shadow-lg">
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#740001] text-[#f8e7be] px-4 py-1 font-['Cinzel'] border border-[#d3a625]">
+                        DAILY PROPHET
+                    </div>
+                    <div className="text-4xl mb-4 text-[#2c1810]">❝</div>
+                    <p className="font-['Cinzel'] text-xl italic leading-relaxed text-[#2c1810]">
+                        "{data.quote}"
+                    </p>
+                    <div className="mt-6 pt-4 border-t border-[#740001] w-full">
+                        <div className="text-[#740001] text-xs uppercase tracking-widest mb-1">Head Boy/Girl</div>
+                        <div className="font-bold text-lg text-[#2c1810]">{data.username || "The Chosen One"}</div>
                     </div>
                 </div>
             </div>
@@ -2535,6 +3214,96 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                 <li key={i} className="flex gap-2 items-start">
                                     <span>🛋️</span>
                                     <span className="font-bold text-sm">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'pokemon' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="screen-glare"></div>
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-white border-2 border-[#2d2d2d] p-3 shadow-[2px_2px_0_rgba(0,0,0,0.2)] flex-1">
+                        <div className="text-xs font-bold uppercase mb-2 text-[#2d2d2d] border-b-2 border-[#2d2d2d] pb-1">Super Effective</div>
+                        <ul className="space-y-2">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-xs font-bold text-[#0f380f]">
+                                    <span className="text-[#2d2d2d]">●</span>
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    
+                    <div className="bg-white border-2 border-[#2d2d2d] p-3 shadow-[2px_2px_0_rgba(0,0,0,0.2)] flex-1">
+                        <div className="text-xs font-bold uppercase mb-2 text-[#2d2d2d] border-b-2 border-[#2d2d2d] pb-1">Not Very Effective</div>
+                        <ul className="space-y-2">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-xs font-bold text-[#0f380f]">
+                                    <span className="text-[#2d2d2d]">○</span>
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'shinchan' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-white border-4 border-[#333] p-3 shadow-[6px_6px_0_#4ecdc4] flex-1 rounded-xl transform rotate-1">
+                        <div className="text-xl font-bold mb-2 text-[#333] border-b-4 border-[#4ecdc4] pb-1 inline-block">Good Stuff! 👍</div>
+                        <ul className="space-y-2 mt-2">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-lg font-bold text-[#333]">
+                                    <span>⭐</span>
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    
+                    <div className="bg-white border-4 border-[#333] p-3 shadow-[6px_6px_0_#ff6b6b] flex-1 rounded-xl transform rotate(-1deg)">
+                        <div className="text-xl font-bold mb-2 text-[#333] border-b-4 border-[#ff6b6b] pb-1 inline-block">Bad Stuff! 👎</div>
+                        <ul className="space-y-2 mt-2">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-lg font-bold text-[#333]">
+                                    <span>🥦</span>
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        ) : themeId === 'harrypotter' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-[#f8e7be] border-2 border-[#740001] p-3 shadow-md flex-1 relative">
+                        <div className="absolute -top-3 left-4 bg-[#740001] text-[#f8e7be] px-2 py-1 text-xs font-['Cinzel'] border border-[#d3a625]">
+                            CHARMS (Strengths)
+                        </div>
+                        <ul className="space-y-2 mt-4">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-sm font-bold text-[#2c1810]">
+                                    <span className="text-[#740001]">✨</span>
+                                    <span className="font-['Cinzel']">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    
+                    <div className="bg-[#f8e7be] border-2 border-[#740001] p-3 shadow-md flex-1 relative">
+                        <div className="absolute -top-3 left-4 bg-[#2c1810] text-[#f8e7be] px-2 py-1 text-xs font-['Cinzel'] border border-[#d3a625]">
+                            CURSES (Weaknesses)
+                        </div>
+                        <ul className="space-y-2 mt-4">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start text-sm font-bold text-[#2c1810]">
+                                    <span className="text-[#740001]">⚡</span>
+                                    <span className="font-['Cinzel']">{item}</span>
                                 </li>
                             ))}
                         </ul>

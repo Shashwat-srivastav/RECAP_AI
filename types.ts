@@ -48,8 +48,12 @@ export type ThemeId =
   | 'onepiece'
   | 'sololeveling'
   | 'suits'
+  | 'harrypotter'
   | 'swiss'
-  | 'spotify';
+  | 'spotify'
+  | 'pokemon'
+  | 'shinchan'
+  ;
 
 export interface ThemeConfig {
   id: ThemeId;

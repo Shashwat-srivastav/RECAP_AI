@@ -1,6 +1,6 @@
 
 import { ThemeConfig } from './types';
-import { Sparkles, Terminal, BookOpen, Briefcase, Sword, Palette, Film, Skull, Coffee, Layers, Zap, Flame, Box, Anchor, Shield, LayoutGrid, Music } from 'lucide-react';
+import { Sparkles, Terminal, BookOpen, Briefcase, Sword, Palette, Film, Skull, Coffee, Layers, Zap, Flame, Box, Anchor, Shield, LayoutGrid, Music, Wand, Scroll } from 'lucide-react';
 
 export const MASTER_PROMPT = `Analyze my chat history/input from this year. Generate a personalized year recap in strict JSON format.
 Do not include markdown formatting (like \`\`\`json). Just return the raw JSON object.
@@ -46,6 +46,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
     colors: { bg: 'bg-white', text: 'text-gray-900', accent: 'text-black', secondary: 'text-gray-500' },
     icon: Sparkles
   },
+
   {
     id: 'cyberpunk',
     name: 'Neon Future',
@@ -97,6 +98,14 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
     description: 'Dreamy, soft gradients and elegant typography.',
     colors: { bg: 'bg-rose-50', text: 'text-gray-800', accent: 'text-rose-400', secondary: 'text-purple-300' },
     icon: Palette,
+    isInstagramStyle: true
+  },
+  {
+    id: 'pokemon',
+    name: 'Pocket Monster',
+    description: 'Retro gameboy style with pixel art aesthetics.',
+    colors: { bg: 'bg-red-600', text: 'text-white', accent: 'text-yellow-400', secondary: 'text-blue-500' },
+    icon: Zap,
     isInstagramStyle: true
   },
   {
@@ -177,6 +186,22 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
     description: 'Dark mode, green accents, and playlist vibes.',
     colors: { bg: 'bg-[#121212]', text: 'text-white', accent: 'text-[#1DB954]', secondary: 'text-[#B3B3B3]' },
     icon: Music,
+    isInstagramStyle: true
+  },
+  {
+    id: 'harrypotter',
+    name: 'Wizarding World',
+    description: 'Magical parchment, spells, and Hogwarts aesthetics.',
+    colors: { bg: 'bg-[#f8e7be]', text: 'text-[#2c1810]', accent: 'text-[#740001]', secondary: 'text-[#d3a625]' },
+    icon: Scroll,
+    isInstagramStyle: true
+  },
+  {
+    id: 'shinchan',
+    name: 'Naughty Kid',
+    description: 'Playful, colorful style inspired by the mischievous kindergartener.',
+    colors: { bg: 'bg-yellow-400', text: 'text-red-600', accent: 'text-blue-500', secondary: 'text-green-500' },
+    icon: Box,
     isInstagramStyle: true
   }
 ];

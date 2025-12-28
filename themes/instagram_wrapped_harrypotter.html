@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashwat 2025 Wrapped - Wizarding World Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #2c1810;
+            --parchment: #f8e7be;
+            --text-main: #2c1810;
+            --accent-red: #740001;
+            --accent-gold: #d3a625;
+            --font-main: 'Cinzel', serif;
+            --font-decorative: 'Cinzel Decorative', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 1600px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) var(--bg-color);
+            align-items: center;
+        }
+
+        .slide {
+            flex: 0 0 380px;
+            height: 650px;
+            background: var(--parchment);
+            background-image: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+            border: 4px double var(--accent-red);
+            outline: 2px solid var(--accent-gold);
+            outline-offset: -6px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px);
+        }
+
+        .header {
+            border-bottom: 2px solid var(--accent-red);
+            margin-bottom: 15px;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header::after {
+            content: '⚡';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--parchment);
+            padding: 0 10px;
+            color: var(--accent-gold);
+        }
+
+        .year-tag {
+            font-family: var(--font-decorative);
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .item {
+            background: rgba(255,255,255,0.4);
+            border-left: 3px solid var(--accent-red);
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .stat-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+        }
+
+        /* Cover Slide Specifics */
+        .slide.cover {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hogwarts-crest {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .cover-title {
+            font-family: var(--font-decorative);
+            font-size: 3rem;
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .cover-subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .wizard-name-box {
+            border: 2px solid var(--accent-gold);
+            padding: 15px;
+            width: 100%;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .wizard-label {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--parchment);
+            padding: 0 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .wizard-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .mischief-managed {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🏰</div>
+            <div style="font-family: var(--font-main); font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 5px;">HOGWARTS SCHOOL</div>
+            <div style="font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 30px;">of WITCHCRAFT and WIZARDRY</div>
+            
+            <div class="cover-title">2025</div>
+            <div class="cover-subtitle">Year in Review</div>
+
+            <div class="wizard-name-box">
+                <div class="wizard-label">Wizard Name</div>
+                <div class="wizard-name">Shashwat</div>
+            </div>
+
+            <div class="mischief-managed">Mischief Managed</div>
+        </div>
+
+        <!-- Slide 2: Overview -->
+        <div class="slide" style="padding: 20px;">
+            <div class="header">
+                <div class="year-tag">THE PROPHECY</div>
+            </div>
+            <div style="text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 20px;">
+                "A year of great magic and even greater challenges."
+            </div>
+            <div style="border-top: 1px solid var(--accent-gold); border-bottom: 1px solid var(--accent-gold); padding: 20px 0; text-align: center;">
+                <div style="font-size: 3rem; color: var(--accent-red); font-weight: bold;">365</div>
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Days of Magic</div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Stats -->
+        <div class="slide" style="padding: 20px;">
+            <div class="header">
+                <div class="year-tag">O.W.L. RESULTS</div>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; font-weight: bold;">
+                        <span>Charms (Social)</span>
+                        <span>Outstanding</span>
+                    </div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; font-weight: bold;">
+                        <span>Potions (Creativity)</span>
+                        <span>Exceeds Expectations</span>
+                    </div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; font-weight: bold;">
+                        <span>Defense Against Dark Arts</span>
+                        <span>Outstanding</span>
+                    </div>
+                    <div class="stat-bar-bg">
+                        <div class="stat-bar-fill" style="width: 95%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

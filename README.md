@@ -21,12 +21,12 @@
 
 **RECAP_AI** is an AI-powered web application that transforms your annual reflections into stunning, shareable visual recaps. Powered by Google's Gemini AI, it analyzes your thoughts, achievements, and growth to create beautifully designed year-in-review stories.
 
-Whether you're tracking personal growth, professional milestones, or life transitions—RECAP_AI turns raw text into aesthetic, Instagram-ready visuals with **13 unique themes** inspired by popular culture, design trends, and timeless aesthetics.
+Whether you're tracking personal growth, professional milestones, or life transitions—RECAP_AI turns raw text into aesthetic, Instagram-ready visuals with **20+ unique themes** inspired by popular culture, design trends, and timeless aesthetics.
 
 ### ✨ Key Features
 
 - 🤖 **AI-Powered Analysis** - Gemini AI extracts insights, themes, wins, struggles & growth
-- 🎨 **13 Stunning Themes** - From Cyberpunk to Anime, Corporate to Glassmorphism
+- 🎨 **20+ Stunning Themes** - From Cyberpunk to Anime, Corporate to Glassmorphism
 - 📊 **Rich Data Visualization** - Timeline, stats, SWOT analysis, evolution tracking
 - 🔗 **Shareable Links** - Generate compressed URLs to share your recap instantly
 - 📱 **Fully Responsive** - Perfect display on mobile, tablet, and desktop
@@ -41,18 +41,26 @@ Whether you're tracking personal growth, professional milestones, or life transi
 | Theme | Style | Best For |
 |-------|-------|----------|
 | **Minimal** | Clean, Swiss design | Professional portfolios |
+| **Wizarding World** | Magical parchment & spells | Harry Potter fans |
 | **Cyberpunk** | Neon, futuristic glitch | Tech enthusiasts |
 | **Journal** | Handwritten, vintage paper | Personal reflections |
-| **Corporate** | Dark, executive elegance | Business professionals |
+| **Executive** | Dark, corporate elegance | Business professionals |
+| **Legal Eagle** | Sophisticated legal drama | Suits fans |
+| **Central Perk** | 90s sitcom coffee shop | Friends fans |
+| **Spotify Wrapped** | Dark mode & playlists | Music lovers |
+| **System Leveling** | Gamified blue interface | Solo Leveling fans |
+| **Hunter System** | Dark, edgy high-contrast | Hunter x Hunter fans |
+| **Pocket Monster** | Retro pixel art gameboy | Pokemon trainers |
+| **Naughty Kid** | Playful, colorful chaos | Shinchan fans |
 | **Aesthetic** | Soft pastels, dreamy vibes | Instagram creators |
 | **Glassmorphism** | Translucent, modern blur | UI/UX designers |
 | **Neobrutalism** | Bold, raw typography | Designers & artists |
 | **Swiss** | Grid-based precision | Minimalists |
-| **Naruto** | Anime-inspired orange/black | Anime fans |
-| **Demon Slayer** | Japanese aesthetic | Manga lovers |
-| **JJK** | Dark sorcery theme | Jujutsu Kaisen fans |
-| **One Piece** | Adventurous pirate vibes | Shonen fans |
-| **Bollywood** | Cinematic gold | Movie buffs |
+| **Ninja Scroll** | Anime-inspired orange/black | Naruto fans |
+| **Slayer Corps** | Japanese patterns | Demon Slayer fans |
+| **Cursed Energy** | Dark sorcery theme | JJK fans |
+| **Grand Line** | Wanted posters & parchment | One Piece fans |
+| **Cinema Poster** | Cinematic gold | Bollywood buffs |
 
 ---
 
