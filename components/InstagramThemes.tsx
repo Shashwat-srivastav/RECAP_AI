@@ -45,14 +45,105 @@ const THEME_STYLES = `
 .theme-onepiece .stat-bar-fill { background: #8b0000; }
 
 /* === THEME: FRIENDS === */
-.theme-friends .slide { background: #f5f0e1; border: 8px solid #4a2c2a; color: #333; font-family: 'Poppins', sans-serif; position: relative; border-radius: 5px; }
-.theme-friends .header { text-align: center; margin-bottom: 15px; }
-.theme-friends .friends-title { font-family: 'Gloria Hallelujah'; font-size: 1.8rem; color: #4a2c2a; text-shadow: 2px 2px 0 #ffdc00; }
-.theme-friends .episode { background: rgba(255,255,255,0.7); border-radius: 8px; border-left: 4px solid #ffdc00; padding: 8px 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; color: #333; }
-.theme-friends .slide.cover { background: #9b59b6; text-align: center; color: #fff; }
-.theme-friends .slide.cover .big-title { font-family: 'Gloria Hallelujah'; font-size: 2.8rem; color: #ffdc00; text-shadow: 3px 3px 0 #4a2c2a; }
-.theme-friends .stat-bar-fill { background: #ffdc00; }
-.theme-friends .polaroid { background: #fff; padding: 10px 10px 30px 10px; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); transform: rotate(-2deg); margin: 10px 0; text-align: center; font-family: 'Gloria Hallelujah'; font-size: 0.8rem; color: #333; }
+.theme-friends .slide { 
+    background: #f5f0e1; 
+    border: 8px solid #4a2c2a; 
+    color: #333; 
+    font-family: 'Poppins', sans-serif; 
+    position: relative; 
+    border-radius: 5px; 
+}
+.theme-friends .header { 
+    text-align: center; 
+    margin-bottom: 15px; 
+    position: relative;
+    z-index: 10;
+}
+.theme-friends .friends-title { 
+    font-family: 'Gloria Hallelujah', cursive; 
+    font-size: 1.6rem; 
+    color: #000; 
+    letter-spacing: 1px;
+}
+.theme-friends .friends-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: 0 4px;
+}
+.theme-friends .dot-red { background-color: #ff4500; }
+.theme-friends .dot-blue { background-color: #1e90ff; }
+.theme-friends .dot-yellow { background-color: #ffd700; }
+
+.theme-friends .episode { 
+    background: #fff; 
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    padding: 10px 15px; 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    margin-bottom: 10px; 
+    color: #333; 
+    transform: rotate(-1deg);
+    transition: transform 0.2s;
+}
+.theme-friends .episode:nth-child(even) {
+    transform: rotate(1deg);
+}
+.theme-friends .episode:hover {
+    transform: scale(1.02) rotate(0);
+    z-index: 5;
+}
+
+.theme-friends .slide.cover { 
+    background: #9370DB; /* Monica's Door Purple */
+    text-align: center; 
+    color: #fff; 
+    display: flex;
+    flex-col: column;
+    align-items: center;
+    justify-content: center;
+}
+.theme-friends .peephole-frame {
+    width: 180px;
+    height: 220px;
+    border: 12px solid #ffd700;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    position: relative;
+    margin: 0 auto 20px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    background: #f5f0e1;
+}
+.theme-friends .peephole-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.theme-friends .stat-bar-bg {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+    height: 12px;
+}
+.theme-friends .stat-bar-fill { 
+    background: #ffd700; 
+    border-radius: 10px;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 20px);
+}
+.theme-friends .polaroid { 
+    background: #fff; 
+    padding: 10px 10px 25px 10px; 
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.2); 
+    transform: rotate(-2deg); 
+    margin: 5px 0; 
+    text-align: center; 
+    font-family: 'Gloria Hallelujah', cursive; 
+    font-size: 0.85rem; 
+    color: #333; 
+}
 
 /* === THEME: SUITS === */
 .theme-suits .slide { background: linear-gradient(135deg, #2c2c2c, #1a1a1a); border: 1px solid #c9a227; color: #fff; font-family: 'Montserrat', sans-serif; position: relative; }
@@ -283,12 +374,72 @@ const THEME_STYLES = `
 }
 
 /* === THEME: SWISS === */
-.theme-swiss .slide { background: #fff; border: 3px solid #000; box-shadow: 10px 10px 0 #000; color: #000; font-family: 'Inter', sans-serif; position: relative; }
-.theme-swiss .header { height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; border-bottom: 3px solid #000; margin: -25px -25px 20px -25px; }
-.theme-swiss .item { border-bottom: 3px solid #000; padding: 12px 0; display: flex; gap: 15px; align-items: center; font-weight: 600; color: #000; }
-.theme-swiss .stat-bar-bg { border: 2px solid #000; height: 12px; border-radius: 0; background: #fff; }
-.theme-swiss .stat-bar-fill { background: #000; }
-.theme-swiss .slide.cover { background: #ff3b30; color: #fff; border-color: #000; }
+.theme-swiss .slide { 
+    background: #f4f4f4; 
+    color: #000; 
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; 
+    position: relative; 
+    overflow: hidden;
+}
+.theme-swiss .grid-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(#e5e5e5 1px, transparent 1px),
+        linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+}
+.theme-swiss .header { 
+    position: relative;
+    z-index: 1;
+    border-bottom: 4px solid #000; 
+    padding-bottom: 15px; 
+    margin-bottom: 25px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-end;
+}
+.theme-swiss .header-title {
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 0.9;
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+}
+.theme-swiss .header-number {
+    font-weight: 900;
+    font-size: 4rem;
+    line-height: 0.7;
+    letter-spacing: -3px;
+    opacity: 0.1;
+    position: absolute;
+    top: -10px;
+    right: 0;
+}
+.theme-swiss .item { 
+    border-top: 2px solid #000; 
+    padding: 12px 0; 
+    display: flex; 
+    gap: 15px; 
+    align-items: flex-start; 
+    font-weight: 600; 
+    color: #000; 
+    position: relative;
+    z-index: 1;
+}
+.theme-swiss .stat-bar-bg { 
+    border: 2px solid #000; 
+    height: 16px; 
+    background: #fff; 
+}
+.theme-swiss .stat-bar-fill { 
+    background: #ff3b30; 
+}
+.theme-swiss .slide.cover { 
+    background: #ff3b30; 
+    color: #fff; 
+}
 
 /* === THEME: BOLLYWOOD === */
 .theme-bollywood .slide { 
@@ -560,12 +711,21 @@ const getIcons = (t: string) => {
   if (t === 'suits') return { bullet: '📋', buff: '📈', debuff: '⚠️' };
   if (t === 'friends') return { bullet: '☕', buff: '🎸', debuff: '🦖' };
   if (t === 'bollywood') return { bullet: '🎬', buff: '✨', debuff: '💔' };
+  if (t === 'swiss') return { bullet: '■', buff: '+', debuff: '-' };
   return { bullet: '•', buff: '✓', debuff: '✕' };
 };
 
 // --- HELPER COMPONENTS ---
 
 const Header = ({ theme, title, number }: { theme: ThemeId, title: string, number: string }) => {
+  if (theme === 'swiss') {
+    return (
+      <div className="header">
+        <div className="header-title">{title}</div>
+        <div className="header-number">{number}</div>
+      </div>
+    );
+  }
   if (theme === 'neobrutalism') {
     return (
       <div className="header-bar">
@@ -577,8 +737,15 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
   if (theme === 'friends') {
     return (
       <div className="header">
-        <div className="friends-title" style={{fontSize: '1.5rem'}}>The One With</div>
-        <div style={{fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '2px'}}>{title}</div>
+        <div className="friends-title" style={{fontSize: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px'}}>
+            The One With
+            <div className="flex gap-1 ml-2">
+                <span className="friends-dot dot-red"></span>
+                <span className="friends-dot dot-blue"></span>
+                <span className="friends-dot dot-yellow"></span>
+            </div>
+        </div>
+        <div style={{fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 'bold', marginTop: '5px'}}>{title}</div>
       </div>
     );
   }
@@ -772,6 +939,43 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                    <div className="flex justify-between text-[10px] text-[#b3b3b3] mt-2 font-mono">
                        <span>0:00</span>
                        <span>365:00</span>
+                   </div>
+               </div>
+           </div>
+       ) : themeId === 'swiss' ? (
+           <div className="flex flex-col h-full relative z-10 p-8 bg-[#ff3b30] text-white">
+               <div className="absolute top-0 left-0 w-full h-full grid grid-cols-2 pointer-events-none">
+                   <div className="border-r border-white/20"></div>
+                   <div></div>
+               </div>
+               
+               <div className="relative z-10 h-full flex flex-col justify-between">
+                   <div>
+                       <div className="text-6xl font-black tracking-tighter leading-none mb-4">
+                           YEAR<br/>RECAP
+                       </div>
+                       <div className="text-2xl font-bold tracking-tight">
+                           {CURRENT_YEAR}
+                       </div>
+                   </div>
+                   
+                   <div className="w-full aspect-square bg-white p-2 shadow-[10px_10px_0_rgba(0,0,0,0.2)]">
+                       {data.userImage ? (
+                           <img src={data.userImage} alt="User" className="w-full h-full object-cover grayscale contrast-125" />
+                       ) : (
+                           <div className="w-full h-full bg-black flex items-center justify-center text-white text-6xl font-black">
+                               {data.username ? data.username[0] : "U"}
+                           </div>
+                       )}
+                   </div>
+                   
+                   <div>
+                       <div className="border-t-4 border-white pt-4">
+                           <div className="text-sm font-bold uppercase tracking-widest mb-1">Subject</div>
+                           <div className="text-3xl font-black uppercase leading-none">
+                               {data.username || "User"}
+                           </div>
+                       </div>
                    </div>
                </div>
            </div>
@@ -987,6 +1191,36 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                    <div className="text-3xl font-serif italic text-[#c9a227]">{data.username || "Managing Partner"}</div>
                </div>
            </div>
+       ) : themeId === 'friends' ? (
+           /* FRIENDS COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="peephole-frame">
+                   {data.userImage ? (
+                       <img src={data.userImage} alt="User" />
+                   ) : (
+                       <div className="w-full h-full bg-[#f5f0e1] flex items-center justify-center text-6xl">☕</div>
+                   )}
+               </div>
+               <div className="mt-6 text-center">
+                   <div className="friends-title text-2xl mb-2">
+                       The One Where
+                   </div>
+                   <div className="text-3xl font-bold mb-2 uppercase tracking-wider">
+                       {data.username || "You"}
+                   </div>
+                   <div className="friends-title text-xl">
+                       Wrapped {CURRENT_YEAR}
+                   </div>
+                   <div className="flex justify-center gap-2 mt-4">
+                       <span className="friends-dot dot-red"></span>
+                       <span className="friends-dot dot-blue"></span>
+                       <span className="friends-dot dot-yellow"></span>
+                       <span className="friends-dot dot-red"></span>
+                       <span className="friends-dot dot-blue"></span>
+                       <span className="friends-dot dot-yellow"></span>
+                   </div>
+               </div>
+           </div>
        ) : (
            /* DEFAULT COVER */
            <div className="flex flex-col items-center justify-center h-full">
@@ -1025,6 +1259,49 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     <div className="text-black/60 text-[10px] uppercase tracking-widest mb-2">Latest Drop</div>
                     <div className="text-lg font-black text-white mb-1 line-clamp-6">"{data.evolution?.to}"</div>
                     <div className="text-white/80 text-[10px] mt-2">Viral Hit</div>
+                </div>
+            </div>
+        ) : themeId === 'swiss' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="grid-bg"></div>
+                
+                <div className="flex-1 flex flex-col gap-4 relative z-10 min-h-0">
+                    <div className="flex-1 flex flex-col min-h-0">
+                        <div className="text-xs font-bold uppercase tracking-widest mb-2 text-[#ff3b30] shrink-0">Phase I</div>
+                        <div className="text-xl font-black leading-tight mb-2 overflow-y-auto flex-1 custom-scrollbar">
+                            "{data.evolution?.from}"
+                        </div>
+                    </div>
+                    
+                    <div className="h-px bg-black w-full shrink-0"></div>
+                    
+                    <div className="flex-1 flex flex-col min-h-0">
+                        <div className="text-xs font-bold uppercase tracking-widest mb-2 text-[#ff3b30] shrink-0">Phase II</div>
+                        <div className="text-xl font-black leading-tight overflow-y-auto flex-1 custom-scrollbar">
+                            "{data.evolution?.to}"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'friends' ? (
+            <div className="flex flex-col h-full relative z-10 p-4">
+                
+                <div className="flex-1 flex flex-col justify-center gap-3 relative z-10">
+                    <div className="polaroid transform rotate-[-2deg]">
+                        <div className="text-xs font-bold mb-1 text-gray-500 uppercase tracking-widest">Season 1</div>
+                        <div className="text-base leading-tight">
+                            "{data.evolution?.from}"
+                        </div>
+                    </div>
+                    
+                    <div className="text-center text-xl">⬇</div>
+                    
+                    <div className="polaroid transform rotate-[2deg]">
+                        <div className="text-xs font-bold mb-1 text-gray-500 uppercase tracking-widest">Season 10</div>
+                        <div className="text-base leading-tight">
+                            "{data.evolution?.to}"
+                        </div>
+                    </div>
                 </div>
             </div>
         ) : themeId === 'glassmorphism' ? (
@@ -1230,6 +1507,81 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         </div>
                     )}
                 </div>
+            ) : themeId === 'friends' ? (
+                <div className="flex flex-col h-full relative z-10 p-4">
+                    
+                    <div className="flex-1 flex flex-col gap-4 relative z-10">
+                        {p1 && (
+                            <div className="episode">
+                                <div className="text-2xl">☕</div>
+                                <div className="flex-1">
+                                    <div className="text-xs font-bold uppercase text-gray-500 mb-1">{p1.period}</div>
+                                    <div className="font-bold text-lg leading-tight mb-2">{p1.title}</div>
+                                    <ul className="text-xs space-y-1">
+                                        {p1.points.map((point, idx) => (
+                                            <li key={idx}>• {point}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {p2 && (
+                            <div className="episode">
+                                <div className="text-2xl">🦞</div>
+                                <div className="flex-1">
+                                    <div className="text-xs font-bold uppercase text-gray-500 mb-1">{p2.period}</div>
+                                    <div className="font-bold text-lg leading-tight mb-2">{p2.title}</div>
+                                    <ul className="text-xs space-y-1">
+                                        {p2.points.map((point, idx) => (
+                                            <li key={idx}>• {point}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            ) : themeId === 'swiss' ? (
+                <div className="flex flex-col h-full relative z-10">
+                    <div className="grid-bg"></div>
+                    
+                    <div className="flex-1 flex flex-col gap-4 relative z-10 min-h-0">
+                        {p1 && (
+                            <div className="flex-1 flex flex-col min-h-0">
+                                <div className="flex items-baseline gap-4 mb-2 border-b-2 border-black pb-2 shrink-0">
+                                    <span className="text-3xl font-black text-[#ff3b30]">{p1.period.split(' ')[0]}</span>
+                                    <span className="text-xl font-bold uppercase leading-none">{p1.title}</span>
+                                </div>
+                                <ul className="space-y-2 overflow-y-auto flex-1 custom-scrollbar pr-2">
+                                    {p1.points.map((point, idx) => (
+                                        <li key={idx} className="text-sm font-bold leading-tight flex gap-3">
+                                            <span className="text-[#ff3b30] shrink-0">■</span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        
+                        {p2 && (
+                            <div className="flex-1 flex flex-col min-h-0">
+                                <div className="flex items-baseline gap-4 mb-2 border-b-2 border-black pb-2 shrink-0">
+                                    <span className="text-3xl font-black text-[#ff3b30]">{p2.period.split(' ')[0]}</span>
+                                    <span className="text-xl font-bold uppercase leading-none">{p2.title}</span>
+                                </div>
+                                <ul className="space-y-2 overflow-y-auto flex-1 custom-scrollbar pr-2">
+                                    {p2.points.map((point, idx) => (
+                                        <li key={idx} className="text-sm font-bold leading-tight flex gap-3">
+                                            <span className="text-[#ff3b30] shrink-0">■</span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
             ) : themeId === 'glassmorphism' ? (
                 <div className="relative z-10 flex flex-col gap-6 h-full justify-center">
                     <div className="orb w-64 h-64 bg-purple-900/50 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
@@ -1353,6 +1705,38 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                     <div className="text-[#b3b3b3] text-xs">Explicit • 3:45</div>
                                 </div>
                                 <div className="text-[#1DB954]">✔</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'friends' ? (
+                <div className="flex flex-col h-full relative z-10 p-4">
+                    
+                    <div className="flex-1 flex flex-col gap-4 relative z-10">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="episode" style={{transform: `rotate(${i % 2 === 0 ? '-1deg' : '1deg'})`}}>
+                                <div className="text-2xl font-bold text-red-500">
+                                    {i+1}.
+                                </div>
+                                <div className="flex-1 font-bold text-lg leading-tight">
+                                    {s}
+                                </div>
+                                <div className="text-xl">🦖</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'swiss' ? (
+                <div className="flex flex-col h-full relative z-10">
+                    <div className="grid-bg"></div>
+                    
+                    <div className="flex-1 flex flex-col relative z-10 min-h-0 overflow-y-auto custom-scrollbar pr-2">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="border-t-2 border-black py-4 flex flex-col justify-center shrink-0">
+                                <div className="text-[#ff3b30] font-black text-4xl mb-2">0{i+1}</div>
+                                <div className="text-xl font-bold leading-tight uppercase">
+                                    {s}
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -1500,7 +1884,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">POWER LEVELS</h2>
                 <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Stats</div>
             </div>
-        ) : (
+        ) : themeId === 'friends' ? null : (
             <div className="mb-2">
                 <h2 className="month-title text-3xl">Power<br/>Levels</h2>
                 <div className="subtitle">Attributes</div>
@@ -1538,6 +1922,50 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         <div className="text-white font-bold text-sm">Top Genre</div>
                         <div className="text-[#b3b3b3] text-xs">Productivity Core</div>
                     </div>
+                </div>
+            </div>
+        ) : themeId === 'friends' ? (
+            <div className="flex flex-col flex-1 min-h-0 relative z-10 p-4">
+                
+                <div className="flex-1 flex flex-col justify-center gap-2 relative z-10">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="bg-white p-2 rounded shadow-md border border-gray-200 transform rotate-[-1deg]">
+                            <div className="flex justify-between items-end mb-1">
+                                <span className="font-bold font-['Gloria_Hallelujah']">{stat.name}</span>
+                                <span className="font-bold text-purple-600">{stat.value}%</span>
+                            </div>
+                            <div className="stat-bar-bg">
+                                <div 
+                                    className="stat-bar-fill" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                    <div className="text-center mt-4 text-2xl">
+                        🍕 ☕ 🛋️
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'swiss' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="grid-bg"></div>
+                
+                <div className="flex-1 flex flex-col justify-center gap-3 relative z-10 min-h-0 overflow-y-auto custom-scrollbar pr-2">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="shrink-0">
+                            <div className="flex justify-between items-end mb-1">
+                                <span className="font-black uppercase text-lg">{stat.name}</span>
+                                <span className="font-bold text-[#ff3b30]">{stat.value}%</span>
+                            </div>
+                            <div className="h-4 w-full border-2 border-black bg-white">
+                                <div 
+                                    className="h-full bg-[#ff3b30]" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
         ) : themeId === 'glassmorphism' ? (
@@ -1660,6 +2088,49 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     </div>
                     <div className="text-[#1DB954] text-xs font-bold uppercase tracking-widest">
                         Now Playing on Repeat
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'friends' ? (
+            <div className="flex flex-col h-full relative z-10 p-4">
+                
+                <div className="flex-1 flex flex-col justify-center items-center relative z-10">
+                    <div className="bg-black p-6 border-8 border-[#8B4513] rounded-lg shadow-xl transform rotate-1 w-full">
+                        <div className="text-white font-['Gloria_Hallelujah'] text-2xl text-center leading-relaxed mb-4">
+                            "{data.quote}"
+                        </div>
+                        <div className="text-right text-yellow-400 font-bold uppercase text-sm">
+                            — {data.username || "You"}
+                        </div>
+                    </div>
+                    
+                    <div className="mt-8 text-center">
+                        <div className="text-4xl mb-2">🛋️</div>
+                        <div className="text-sm font-bold uppercase tracking-widest text-gray-600">
+                            Central Perk Vibes
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'swiss' ? (
+            <div className="flex flex-col h-full relative z-10 bg-black text-white">
+                <div className="absolute top-0 left-0 w-full h-full grid grid-cols-2 pointer-events-none opacity-20">
+                    <div className="border-r border-white"></div>
+                    <div></div>
+                </div>
+                
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                    
+                    <div className="flex-1 flex items-center min-h-0 my-4">
+                        <p className="text-3xl font-bold leading-tight overflow-y-auto max-h-full custom-scrollbar pr-2 w-full">
+                            "{data.quote}"
+                        </p>
+                    </div>
+                    
+                    <div className="text-right shrink-0">
+                        <div className="text-[#ff3b30] font-black text-xl uppercase">
+                            — {data.username || "User"}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1787,6 +2258,69 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         </div>
                         <div className="bg-[#282828] rounded-lg p-3 opacity-70 flex-1 overflow-y-auto custom-scrollbar">
                             <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'friends' ? (
+            <div className="flex flex-col h-full relative z-10 p-4">
+                
+                <div className="flex-1 flex flex-col gap-4 relative z-10">
+                    <div className="flex-1 bg-white p-4 rounded shadow-md border border-gray-200 transform rotate-[-1deg]">
+                        <div className="text-green-600 font-['Gloria_Hallelujah'] text-xl mb-2 border-b-2 border-green-200 pb-1">
+                            The Good Stuff
+                        </div>
+                        <ul className="space-y-2">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start">
+                                    <span>👍</span>
+                                    <span className="font-bold text-sm">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    
+                    <div className="flex-1 bg-white p-4 rounded shadow-md border border-gray-200 transform rotate-[1deg]">
+                        <div className="text-red-600 font-['Gloria_Hallelujah'] text-xl mb-2 border-b-2 border-red-200 pb-1">
+                            The "Pivot!" Moments
+                        </div>
+                        <ul className="space-y-2">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <li key={i} className="flex gap-2 items-start">
+                                    <span>🛋️</span>
+                                    <span className="font-bold text-sm">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'swiss' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="grid-bg"></div>
+                
+                <div className="flex-1 flex flex-col gap-4 relative z-10 min-h-0">
+                    <div className="flex-1 bg-white border-2 border-black p-4 min-h-0 flex flex-col">
+                        <div className="text-white bg-black inline-block px-2 py-1 font-bold uppercase text-sm mb-4 shrink-0 self-start">Strengths</div>
+                        <div className="flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-2 flex-1">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <div key={i} className="flex gap-3 items-start shrink-0">
+                                    <span className="text-[#ff3b30] font-bold">+</span>
+                                    <span className="font-bold leading-tight">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    <div className="flex-1 bg-black text-white p-4 min-h-0 flex flex-col">
+                        <div className="text-black bg-white inline-block px-2 py-1 font-bold uppercase text-sm mb-4 shrink-0 self-start">Weaknesses</div>
+                        <div className="flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-2 flex-1">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <div key={i} className="flex gap-3 items-start shrink-0">
+                                    <span className="text-[#ff3b30] font-bold">-</span>
+                                    <span className="font-bold leading-tight">{item}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -1929,6 +2463,34 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 
                 <div className="px-6 py-3 bg-white text-black rounded-full font-bold text-sm uppercase tracking-widest hover:scale-105 transition-transform">
                     Listen to Trailer
+                </div>
+            </div>
+        ) : themeId === 'friends' ? (
+            <div className="flex flex-col h-full relative z-10 p-4 justify-center items-center">
+                <div className="peephole-frame bg-[#f5f0e1] flex items-center justify-center">
+                    <div className="text-center">
+                        <div className="friends-title text-xl mb-2">The One With</div>
+                        <div className="text-4xl font-bold mb-2">{CURRENT_YEAR + 1}</div>
+                    </div>
+                </div>
+                <div className="mt-8 text-center">
+                    <div className="text-2xl font-['Gloria_Hallelujah'] mb-4">
+                        See you at Central Perk!
+                    </div>
+                    <div className="flex justify-center gap-2">
+                       <span className="friends-dot dot-red"></span>
+                       <span className="friends-dot dot-blue"></span>
+                       <span className="friends-dot dot-yellow"></span>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'swiss' ? (
+            <div className="flex flex-col h-full relative z-10 p-8 bg-[#ff3b30] text-white justify-center items-center text-center">
+                <div className="text-9xl font-black tracking-tighter mb-4">
+                    {CURRENT_YEAR + 1}
+                </div>
+                <div className="text-2xl font-bold uppercase tracking-widest border-t-4 border-white pt-4 w-full">
+                    To Be Continued
                 </div>
             </div>
         ) : themeId === 'glassmorphism' ? (
