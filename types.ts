@@ -1,5 +1,7 @@
 
 export interface RecapData {
+  username?: string;
+  userImage?: string;
   yearOverview: string;
   coreThemes: string[];
   biggestWins: string[];
@@ -46,7 +48,8 @@ export type ThemeId =
   | 'onepiece'
   | 'sololeveling'
   | 'suits'
-  | 'swiss';
+  | 'swiss'
+  | 'spotify';
 
 export interface ThemeConfig {
   id: ThemeId;

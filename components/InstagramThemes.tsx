@@ -63,24 +63,160 @@ const THEME_STYLES = `
 .theme-suits .slide.cover .big-title { font-family: 'Playfair Display'; font-size: 4rem; font-weight: 900; letter-spacing: 10px; text-transform: uppercase; color: #fff; }
 
 /* === THEME: NEO BRUTALISM === */
-.theme-neobrutalism .slide { background: #fff; border: 3px solid #000; box-shadow: 6px 6px 0 #000; color: #000; font-family: 'Space Mono', monospace; position: relative; }
-.theme-neobrutalism .header-bar { background: #000; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; border-bottom: 3px solid #000; margin: -25px -25px 20px -25px; }
-.theme-neobrutalism .year-tag { font-weight: 700; text-transform: uppercase; }
-.theme-neobrutalism .month-title { font-family: 'Archivo Black'; font-size: 2.2rem; line-height: 0.9; text-transform: uppercase; -webkit-text-stroke: 1px #000; }
-.theme-neobrutalism .item { border: 2px solid #000; background: #fff; padding: 8px; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; color: #000; }
-.theme-neobrutalism .stat-bar-bg { border: 2px solid #000; background: #fff; height: 12px; border-radius: 0; }
-.theme-neobrutalism .stat-bar-fill { background: #ff00ff; border-right: 2px solid #000; }
-.theme-neobrutalism .slide.cover { background: #ccff00; text-align: center; }
-.theme-neobrutalism .sticker { position: absolute; top: 10px; right: 10px; background: #ff00ff; border: 2px solid #000; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: rotate(15deg); box-shadow: 2px 2px 0px #000; z-index: 10; color: #fff; }
+.theme-neobrutalism .slide { 
+    background: #fff; 
+    border: 4px solid #000; 
+    box-shadow: 8px 8px 0 #000; 
+    color: #000; 
+    font-family: 'Space Mono', monospace; 
+    position: relative; 
+}
+.theme-neobrutalism .header-bar { 
+    background: #000; 
+    color: #fff; 
+    padding: 15px; 
+    display: flex; 
+    justify-content: space-between; 
+    border-bottom: 4px solid #000; 
+    margin: -25px -25px 20px -25px; 
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.theme-neobrutalism .year-tag { 
+    background: #ccff00;
+    color: #000;
+    padding: 2px 8px;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+}
+.theme-neobrutalism .month-title { 
+    font-family: 'Archivo Black', sans-serif; 
+    font-size: 2.5rem; 
+    line-height: 0.9; 
+    text-transform: uppercase; 
+    margin-bottom: 10px;
+    background: #ff00ff;
+    color: #fff;
+    display: inline-block;
+    padding: 0 5px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+.theme-neobrutalism .item { 
+    border: 3px solid #000; 
+    background: #fff; 
+    padding: 10px; 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    margin-bottom: 12px; 
+    color: #000; 
+    box-shadow: 4px 4px 0 #000;
+    transition: transform 0.1s;
+}
+.theme-neobrutalism .item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+.theme-neobrutalism .stat-bar-bg { 
+    border: 3px solid #000; 
+    background: #fff; 
+    height: 20px; 
+    border-radius: 0; 
+    position: relative;
+}
+.theme-neobrutalism .stat-bar-fill { 
+    background: #00ffff; 
+    border-right: 3px solid #000; 
+    height: 100%;
+}
+.theme-neobrutalism .slide.cover { 
+    background: #ccff00; 
+    text-align: center; 
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.theme-neobrutalism .sticker { 
+    position: absolute; 
+    top: 10px; 
+    right: 10px; 
+    background: #ff00ff; 
+    border: 3px solid #000; 
+    border-radius: 50%; 
+    width: 60px; 
+    height: 60px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: 900; 
+    transform: rotate(15deg); 
+    box-shadow: 4px 4px 0px #000; 
+    z-index: 10; 
+    color: #fff; 
+    font-size: 1.2rem;
+}
 
 /* === THEME: NARUTO === */
-.theme-naruto .slide { background: #f4e4bc; border: 4px solid #1a1a1a; font-family: 'Kosugi Maru', sans-serif; position: relative; overflow: hidden; color: #1a1a1a; }
-.theme-naruto .header { border-bottom: 2px dashed #1a1a1a; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; }
-.theme-naruto .year-tag { font-family: 'Shojumaru'; color: #ff6600; font-size: 1.2rem; text-shadow: 1px 1px 0 #000; }
-.theme-naruto .month-title { font-family: 'Shojumaru'; font-size: 3rem; color: #1a1a1a; text-transform: uppercase; transform: rotate(-2deg); line-height: 0.9; }
-.theme-naruto .item { background: rgba(255,255,255,0.5); border-radius: 5px; padding: 8px; border: 2px solid transparent; display: flex; gap: 10px; align-items: center; font-weight: 700; margin-bottom: 10px; color: #1a1a1a; }
+.theme-naruto .slide { 
+    background: #f4e4bc url("https://www.transparenttextures.com/patterns/rice-paper-2.png");
+    border: 8px solid #1a1a1a;
+    border-image: repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 10px, #ff6600 10px, #ff6600 20px) 10;
+    font-family: 'Kosugi Maru', sans-serif; 
+    position: relative; 
+    overflow: hidden; 
+    color: #1a1a1a; 
+}
+.theme-naruto .header { 
+    border-bottom: 3px solid #1a1a1a; 
+    margin-bottom: 20px; 
+    padding-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+.theme-naruto .year-tag { 
+    font-family: 'Shojumaru'; 
+    color: #fff; 
+    background: #1a1a1a;
+    padding: 4px 12px;
+    font-size: 1rem; 
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+.theme-naruto .month-title { 
+    font-family: 'Shojumaru'; 
+    font-size: 2.5rem; 
+    color: #ff6600; 
+    text-shadow: 2px 2px 0 #1a1a1a;
+    text-transform: uppercase; 
+    line-height: 0.9; 
+}
+.theme-naruto .item { 
+    background: rgba(255,255,255,0.6); 
+    border-left: 5px solid #ff6600;
+    padding: 10px; 
+    display: flex; 
+    gap: 10px; 
+    align-items: center; 
+    font-weight: 700; 
+    margin-bottom: 10px; 
+    color: #1a1a1a; 
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
 .theme-naruto .stat-bar-fill { background: #00bfff; }
-.theme-naruto .slide.cover { background: #ff6600; text-align: center; }
+.theme-naruto .slide.cover { 
+    background: radial-gradient(circle at center, #ff6600 0%, #cc5200 100%); 
+    text-align: center; 
+}
+.theme-naruto .spiral-bg {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 400px; height: 400px;
+    background: repeating-conic-gradient(#ff6600 0 15deg, #cc5200 15deg 30deg);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+    z-index: 0;
+}
 
 /* === THEME: AESTHETIC === */
 .theme-aesthetic .slide { background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); color: #2d3436; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; border: 1px solid #eee; }
@@ -91,12 +227,60 @@ const THEME_STYLES = `
 .theme-aesthetic .slide.cover { background: #fff; text-align: center; }
 
 /* === THEME: JJK === */
-.theme-jjk .slide { background: #121212; border: 2px solid #333; color: #e0e0e0; font-family: 'JetBrains Mono', monospace; position: relative; overflow: hidden; }
-.theme-jjk .slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, #8a2be2, transparent, #00aaff); opacity: 0.1; pointer-events: none; }
-.theme-jjk .header { border-bottom: 2px solid #333; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; }
-.theme-jjk .item { background: rgba(255,255,255,0.03); border-left: 3px solid #333; padding: 8px; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.theme-jjk .slide { 
+    background: #121212 url("https://www.transparenttextures.com/patterns/dark-matter.png"); 
+    border: 4px solid #333; 
+    color: #e0e0e0; 
+    font-family: 'JetBrains Mono', monospace; 
+    position: relative; 
+    overflow: hidden; 
+}
+.theme-jjk .slide::before { 
+    content: ''; 
+    position: absolute; 
+    inset: 0; 
+    background: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.1), transparent 70%); 
+    pointer-events: none; 
+    z-index: 0;
+}
+.theme-jjk .header { 
+    border-bottom: 2px solid #8a2be2; 
+    margin-bottom: 20px; 
+    padding-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    position: relative;
+    z-index: 1;
+}
+.theme-jjk .year-tag {
+    background: #8a2be2;
+    color: #fff;
+    padding: 2px 8px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.theme-jjk .item { 
+    background: rgba(255,255,255,0.05); 
+    border-left: 3px solid #8a2be2; 
+    padding: 10px; 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    margin-bottom: 10px; 
+    border: 1px solid rgba(255,255,255,0.1);
+}
 .theme-jjk .stat-bar-fill { background: #8a2be2; box-shadow: 0 0 10px #8a2be2; }
-.theme-jjk .slide.cover { background: #000; text-align: center; border-color: #ff0033; }
+.theme-jjk .slide.cover { 
+    background: #000; 
+    text-align: center; 
+    border-color: #8a2be2; 
+}
+.theme-jjk .cursed-energy-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(138, 43, 226, 0.05) 10px, rgba(138, 43, 226, 0.05) 20px);
+    z-index: 0;
+}
 
 /* === THEME: SWISS === */
 .theme-swiss .slide { background: #fff; border: 3px solid #000; box-shadow: 10px 10px 0 #000; color: #000; font-family: 'Inter', sans-serif; position: relative; }
@@ -107,17 +291,148 @@ const THEME_STYLES = `
 .theme-swiss .slide.cover { background: #ff3b30; color: #fff; border-color: #000; }
 
 /* === THEME: BOLLYWOOD === */
-.theme-bollywood .slide { background: #f0e6d2; border: 8px solid #4e342e; color: #1a1a1a; font-family: 'Poppins', sans-serif; }
-.theme-bollywood .header { border-bottom: 3px double #4e342e; margin-bottom: 15px; }
-.theme-bollywood .item { border-bottom: 2px dashed #4e342e; background: rgba(255,255,255,0.3); padding: 8px; display: flex; gap: 10px; align-items: center; font-weight: 600; color: #1a1a1a; }
-.theme-bollywood .stat-bar-fill { background: #d32f2f; }
-.theme-bollywood .slide.cover { background: radial-gradient(circle, #ffca28 0%, #d32f2f 100%); text-align: center; }
+.theme-bollywood .slide { 
+    background: radial-gradient(circle at center, #4a004a 0%, #1a001a 100%); 
+    border: 4px solid #ffd700; 
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    color: #fff; 
+    font-family: 'Rozha One', serif; 
+    position: relative;
+    overflow: hidden;
+}
+.theme-bollywood .slide::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 2px dashed #ffd700;
+    pointer-events: none;
+    z-index: 1;
+}
+.theme-bollywood .header { 
+    text-align: center; 
+    margin-bottom: 20px; 
+    position: relative;
+    z-index: 2;
+}
+.theme-bollywood .year-tag {
+    background: #ffd700;
+    color: #4a004a;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 5px;
+    box-shadow: 2px 2px 0 #fff;
+}
+.theme-bollywood .month-title {
+    font-size: 2.5rem;
+    color: #ffd700;
+    text-shadow: 2px 2px 0 #d32f2f;
+    line-height: 1.1;
+}
+.theme-bollywood .item { 
+    background: rgba(255, 215, 0, 0.1); 
+    border-left: 4px solid #d32f2f; 
+    padding: 10px; 
+    display: flex; 
+    gap: 10px; 
+    align-items: center; 
+    margin-bottom: 10px; 
+    font-family: 'Poppins', sans-serif; /* Readable font for body */
+    position: relative;
+    z-index: 2;
+}
+.theme-bollywood .stat-bar-bg { background: rgba(255,255,255,0.1); border: 1px solid #ffd700; }
+.theme-bollywood .stat-bar-fill { background: linear-gradient(90deg, #d32f2f, #ffd700); }
+.theme-bollywood .slide.cover { 
+    background: url("https://www.transparenttextures.com/patterns/stardust.png"), linear-gradient(135deg, #d32f2f 0%, #4a004a 100%);
+}
+.theme-bollywood .curtain {
+    position: absolute;
+    top: 0; width: 50%; height: 100px;
+    background: #d32f2f;
+    border-radius: 0 0 50% 50%;
+    z-index: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+.theme-bollywood .curtain.left { left: 0; transform: skewX(10deg); }
+.theme-bollywood .curtain.right { right: 0; transform: skewX(-10deg); }
 
 /* === THEME: GLASSMORPHISM === */
-.theme-glassmorphism .slide { background: rgba(255,255,255,0.1); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 24px; font-family: 'Outfit', sans-serif; }
-.theme-glassmorphism .item { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 10px; display: flex; gap: 15px; align-items: center; margin-bottom: 10px; }
-.theme-glassmorphism .stat-bar-fill { background: linear-gradient(90deg, #4cc9f0, #4361ee); }
-.theme-glassmorphism .slide.cover { background: rgba(255,255,255,0.05); text-align: center; }
+.theme-glassmorphism .slide { 
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); 
+    color: #fff; 
+    font-family: 'Outfit', sans-serif; 
+    position: relative; 
+    overflow: hidden; 
+}
+.theme-glassmorphism .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 16px;
+}
+.theme-glassmorphism .header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+    padding-bottom: 10px; 
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.theme-glassmorphism .month-title { 
+    font-weight: 700; 
+    font-size: 2.2rem; 
+    letter-spacing: -0.5px;
+    background: linear-gradient(to bottom right, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+.theme-glassmorphism .subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.theme-glassmorphism .item { 
+    background: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px; 
+    padding: 12px; 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    margin-bottom: 12px; 
+    transition: all 0.2s ease;
+}
+.theme-glassmorphism .item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.theme-glassmorphism .stat-bar-bg { 
+    background: rgba(255,255,255,0.1); 
+    border-radius: 10px; 
+    height: 6px;
+}
+.theme-glassmorphism .stat-bar-fill { 
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); 
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+}
+.theme-glassmorphism .slide.cover { 
+    text-align: center; 
+}
+.theme-glassmorphism .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    opacity: 0.6;
+}
 
 /* === THEME: DEMON SLAYER === */
 .theme-demonslayer .slide { background: #fff; border: 8px solid #1e272e; font-family: 'Shippori Mincho', serif; color: #1e272e; }
@@ -134,14 +449,113 @@ const THEME_STYLES = `
 .theme-demonslayer .slide.cover .highlight { display: block; font-size: 2.5rem; color: #2ecc71; letter-spacing: 5px; margin-top: 10px; }
 .theme-demonslayer .comparison-box { background: #f5f5f5; border: 2px solid #1e272e; padding: 15px; margin-bottom: 10px; }
 .theme-demonslayer .comparison-box .text-xs { color: #3498db; }
+
+/* === THEME: SPOTIFY === */
+.theme-spotify .slide { 
+    background: linear-gradient(180deg, #404040 0%, #121212 100%); 
+    color: #fff; 
+    font-family: 'Circular Std', 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    position: relative; 
+}
+.theme-spotify .header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-end; 
+    margin-bottom: 20px; 
+}
+.theme-spotify .month-title { 
+    font-weight: 900; 
+    font-size: 2.5rem; 
+    letter-spacing: -1px;
+    color: #fff;
+    line-height: 1;
+}
+.theme-spotify .subtitle {
+    font-size: 0.8rem;
+    color: #b3b3b3;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.theme-spotify .item { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+.theme-spotify .item:hover {
+    background: rgba(255,255,255,0.1);
+}
+.theme-spotify .track-number {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    width: 20px;
+    text-align: center;
+}
+.theme-spotify .track-info {
+    flex: 1;
+}
+.theme-spotify .track-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+}
+.theme-spotify .track-artist {
+    font-size: 0.75rem;
+    color: #b3b3b3;
+}
+.theme-spotify .stat-bar-bg { 
+    background: #404040; 
+    height: 4px; 
+    border-radius: 2px; 
+}
+.theme-spotify .stat-bar-fill { 
+    background: #1DB954; 
+    border-radius: 2px; 
+}
+.theme-spotify .slide.cover { 
+    background: linear-gradient(180deg, #535353 0%, #121212 100%); 
+    text-align: center; 
+}
+.theme-spotify .album-art {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.theme-spotify .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #404040;
+    border-radius: 2px;
+    margin-top: 20px;
+    position: relative;
+}
+.theme-spotify .progress-fill {
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+    position: relative;
+}
+.theme-spotify .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: -4px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+}
 `;
 
 // --- ICONS & ASSETS ---
 const getIcons = (t: string) => {
   if (t === 'sololeveling' || t === 'hunter') return { bullet: '▶', buff: '▲', debuff: '▼' };
   if (t === 'naruto') return { bullet: '⚔️', buff: '🔥', debuff: '🩸' };
+  if (t === 'jjk') return { bullet: '🤞', buff: '⚡', debuff: '🩸' };
   if (t === 'demonslayer') return { bullet: '🗡️', buff: '🌊', debuff: '🕸️' };
   if (t === 'neobrutalism') return { bullet: '★', buff: '+', debuff: '-' };
+  if (t === 'spotify') return { bullet: '▶', buff: '💚', debuff: '🚫' };
   if (t === 'onepiece') return { bullet: '⚓', buff: '💪', debuff: '💀' };
   if (t === 'suits') return { bullet: '📋', buff: '📈', debuff: '⚠️' };
   if (t === 'friends') return { bullet: '☕', buff: '🎸', debuff: '🦖' };
@@ -201,6 +615,18 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
       </div>
     );
   }
+
+  if (theme === 'spotify') {
+    return (
+      <div className="header">
+        <div>
+            <div className="subtitle">PLAYLIST</div>
+            <div className="month-title" style={{fontSize: '2rem'}}>{title}</div>
+        </div>
+        <div style={{fontSize: '3rem', color: '#1DB954', lineHeight: 0.5}}>•</div>
+      </div>
+    );
+  }
   
   return (
     <div className="header">
@@ -211,6 +637,23 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
 };
 
 const RenderList = ({ items, icon, theme }: { items: string[], icon: string, theme: ThemeId }) => {
+  if (theme === 'spotify') {
+      return (
+        <div className="list">
+          {(items || []).map((item, i) => (
+            <div key={i} className="item">
+              <div className="track-number">{i + 1}</div>
+              <div className="track-info">
+                  <div className="track-title">{item}</div>
+                  <div className="track-artist">Original Mix</div>
+              </div>
+              <div className="text-[#1DB954] text-xl">♡</div>
+            </div>
+          ))}
+        </div>
+      );
+  }
+
   const itemClass = theme === 'friends' ? 'episode' : 'item';
   return (
     <div className="list">
@@ -226,31 +669,331 @@ const RenderList = ({ items, icon, theme }: { items: string[], icon: string, the
 
 // --- MAIN RENDERER ---
 
+// New Radar Chart Component
+const RadarChart = ({ stats, color }: { stats: { name: string; value: number }[]; color: string }) => {
+  const size = 300;
+  const center = size / 2;
+  const radius = (size / 2) - 60; // Leave room for labels
+  const angleStep = (Math.PI * 2) / stats.length;
+
+  const getPoint = (index: number, value: number) => {
+    const angle = index * angleStep - Math.PI / 2;
+    const r = (value / 100) * radius;
+    const x = center + Math.cos(angle) * r;
+    const y = center + Math.sin(angle) * r;
+    return `${x},${y}`;
+  };
+
+  const polygonPoints = stats.map((s, i) => getPoint(i, s.value)).join(' ');
+  const bgPolygonPoints = stats.map((_, i) => getPoint(i, 100)).join(' ');
+  const midPolygonPoints = stats.map((_, i) => getPoint(i, 50)).join(' ');
+
+  return (
+    <div className="flex items-center justify-center w-full h-full">
+      <svg width={size} height={size} className="overflow-visible">
+        {/* Background Grid */}
+        <polygon points={bgPolygonPoints} fill="none" stroke={color} strokeOpacity="0.3" strokeWidth="1" />
+        <polygon points={midPolygonPoints} fill="none" stroke={color} strokeOpacity="0.1" strokeWidth="1" />
+        
+        {/* Data Polygon */}
+        <polygon points={polygonPoints} fill={color} fillOpacity="0.4" stroke={color} strokeWidth="2" />
+        
+        {/* Labels */}
+        {stats.map((stat, i) => {
+            const angle = i * angleStep - Math.PI / 2;
+            const labelRadius = radius + 25;
+            const x = center + Math.cos(angle) * labelRadius;
+            const y = center + Math.sin(angle) * labelRadius;
+            return (
+                <text 
+                  key={i} 
+                  x={x} 
+                  y={y} 
+                  fill={color} 
+                  fontSize="12" 
+                  fontWeight="bold" 
+                  textAnchor="middle" 
+                  alignmentBaseline="middle"
+                  style={{ textShadow: '0 0 4px rgba(0,0,0,0.8)' }}
+                >
+                    {stat.name}
+                </text>
+            )
+        })}
+      </svg>
+    </div>
+  );
+};
+
 const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   const icons = getIcons(themeId);
   const slides = [];
+  
+  // Theme specific colors for charts
+  const getThemeColor = () => {
+      if (themeId === 'sololeveling' || themeId === 'hunter') return '#00a8ff';
+      if (themeId === 'naruto') return '#ff6600';
+      if (themeId === 'demonslayer') return '#2ecc71';
+      if (themeId === 'jjk') return '#8a2be2';
+      if (themeId === 'neobrutalism') return '#ff00ff';
+      if (themeId === 'onepiece') return '#8b0000';
+      return '#ffffff';
+  };
 
   // 1. Cover Slide
   slides.push(
     <div key="cover" className="slide cover flex flex-col w-[380px] h-[650px] p-8 shrink-0 relative">
-       {themeId === 'neobrutalism' && <div className="sticker">{SHORT_YEAR}</div>}
-       {themeId === 'onepiece' && (
-           <div className="flex flex-col items-center">
-               <div className="wanted-big">WANTED</div>
-               <div className="text-xl font-bold text-[#8b0000] rotate-[-2deg] mb-8 font-[Rye]">DEAD OR ALIVE</div>
-               <div className="w-48 h-48 bg-gray-300 border-4 border-[#2c1810] mb-4 flex items-center justify-center">
-                   <span className="text-6xl">🏴‍☠️</span>
+       {themeId === 'spotify' ? (
+           <div className="flex flex-col h-full relative z-10 p-4">
+               <div className="w-full aspect-square bg-gradient-to-br from-[#333] to-[#000] shadow-2xl mb-8 relative group">
+                   {data.userImage ? (
+                       <img src={data.userImage} alt="User" className="w-full h-full object-cover shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />
+                   ) : (
+                       <div className="w-full h-full flex items-center justify-center bg-[#282828] text-6xl text-[#b3b3b3]">♫</div>
+                   )}
+                   <div className="absolute bottom-4 left-4">
+                       <div className="w-12 h-12 bg-[#1DB954] rounded-full flex items-center justify-center text-black text-2xl shadow-lg">
+                           ▶
+                       </div>
+                   </div>
                </div>
-               <div className="font-[Rye] text-2xl uppercase tracking-widest mb-2 text-[#2c1810]">User</div>
-               <div className="bounty-val">฿ {CURRENT_YEAR},000,000</div>
+               
+               <div className="flex flex-col gap-1">
+                   <h1 className="text-4xl font-black text-white leading-tight">Your {CURRENT_YEAR}<br/>Wrapped</h1>
+                   <div className="text-[#b3b3b3] font-bold text-sm uppercase tracking-widest mt-2">
+                       Top Listener • {data.username || "User"}
+                   </div>
+               </div>
+               
+               <div className="mt-auto">
+                   <div className="progress-bar">
+                       <div className="progress-fill" style={{width: '100%'}}></div>
+                   </div>
+                   <div className="flex justify-between text-[10px] text-[#b3b3b3] mt-2 font-mono">
+                       <span>0:00</span>
+                       <span>365:00</span>
+                   </div>
+               </div>
            </div>
-       )}
-       {themeId !== 'onepiece' && (
+       ) : themeId === 'glassmorphism' ? (
+           /* GLASSMORPHISM COVER */
+           <div className="flex flex-col h-full relative z-10 justify-center items-center">
+               <div className="orb w-64 h-64 bg-purple-600 top-[-50px] left-[-50px]"></div>
+               <div className="orb w-64 h-64 bg-blue-500 bottom-[-50px] right-[-50px]"></div>
+               
+               <div className="glass-card p-8 w-full flex flex-col items-center relative z-10 border border-white/20">
+                   <div className="text-sm font-bold tracking-[0.3em] text-blue-200 mb-4 uppercase">Year in Review</div>
+                   <h1 className="text-6xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200" style={{fontFamily: 'Outfit'}}>
+                       {CURRENT_YEAR}
+                   </h1>
+                   <div className="w-16 h-1 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mb-8"></div>
+                   
+                   <div className="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-blue-400 to-purple-500 mb-6 shadow-[0_0_20px_rgba(79,172,254,0.3)]">
+                       {data.userImage ? (
+                           <img src={data.userImage} alt="User" className="w-full h-full rounded-full object-cover border-4 border-[#1a1a2e]" />
+                       ) : (
+                           <div className="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center text-4xl">✨</div>
+                       )}
+                   </div>
+                   
+                   <div className="text-xl font-medium tracking-wide">{data.username || "User"}</div>
+               </div>
+               
+               <div className="mt-8 glass-card px-6 py-2 rounded-full text-xs font-bold tracking-widest uppercase text-white/70">
+                   Recap Unlocked
+               </div>
+           </div>
+       ) : themeId === 'neobrutalism' ? (
+           /* NEO BRUTALISM COVER */
+           <div className="flex flex-col h-full relative z-10">
+               <div className="sticker">{SHORT_YEAR}</div>
+               <div className="border-4 border-black bg-white p-4 mb-8 shadow-[8px_8px_0_#000] rotate-[-2deg]">
+                   <div className="text-xs font-bold uppercase bg-black text-white inline-block px-2 py-1 mb-2">WARNING</div>
+                   <h1 className="text-5xl font-black leading-none uppercase tracking-tighter">
+                       YEAR<br/>RECAP<br/>{CURRENT_YEAR}
+                   </h1>
+               </div>
+               
+               <div className="flex-1 flex flex-col justify-center items-center">
+                   <div className="w-48 h-48 border-4 border-black bg-[#00ffff] mb-6 relative shadow-[8px_8px_0_#000]">
+                       {data.userImage ? (
+                           <img src={data.userImage} alt="User" className="w-full h-full object-cover grayscale contrast-125" />
+                       ) : (
+                           <div className="w-full h-full flex items-center justify-center text-6xl font-black">?</div>
+                       )}
+                       <div className="absolute -bottom-4 -right-4 bg-[#ff00ff] border-4 border-black px-2 py-1 font-bold text-white text-sm">
+                           USER_ID
+                       </div>
+                   </div>
+                   <div className="bg-white border-4 border-black px-4 py-2 shadow-[4px_4px_0_#000] rotate-2">
+                       <div className="text-2xl font-bold uppercase">{data.username || "ANONYMOUS"}</div>
+                   </div>
+               </div>
+               
+               <div className="mt-auto">
+                   <div className="bg-black text-white p-2 font-mono text-xs text-center border-4 border-black">
+                       STATUS: COMPLETED
+                   </div>
+               </div>
+           </div>
+       ) : themeId === 'onepiece' ? (
+           <div className="flex flex-col items-center h-full justify-center">
+               <div className="wanted-big">WANTED</div>
+               <div className="text-xl font-bold text-[#8b0000] rotate-[-2deg] mb-6 font-[Rye]">DEAD OR ALIVE</div>
+               <div className="w-56 h-56 bg-gray-200 border-4 border-[#2c1810] mb-6 flex items-center justify-center overflow-hidden relative">
+                   {data.userImage ? (
+                       <img src={data.userImage} alt="User" className="w-full h-full object-cover grayscale contrast-125 sepia" />
+                   ) : (
+                       <span className="text-8xl">🏴‍☠️</span>
+                   )}
+               </div>
+               <div className="font-[Rye] text-3xl uppercase tracking-widest mb-2 text-[#2c1810] text-center leading-none">
+                   {data.username || "PIRATE KING"}
+               </div>
+               <div className="bounty-val text-2xl">฿ {CURRENT_YEAR},000,000</div>
+               <div className="absolute bottom-8 text-[#2c1810] font-bold opacity-60 text-xs">MARINE HQ</div>
+           </div>
+       ) : themeId === 'bollywood' ? (
+           /* BOLLYWOOD COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="curtain left"></div>
+               <div className="curtain right"></div>
+               <div className="border-4 border-double border-[#ffd700] p-6 bg-black/30 backdrop-blur-sm text-center transform rotate-[-2deg]">
+                   <div className="text-[#ffd700] text-xs uppercase tracking-widest mb-2">YASH RAJ FILMS PRESENTS</div>
+                   <h1 className="text-5xl text-white mb-2" style={{ textShadow: '3px 3px 0 #d32f2f' }}>
+                       BLOCKBUSTER
+                   </h1>
+                   <h2 className="text-6xl text-[#ffd700] font-black mb-4" style={{ textShadow: '3px 3px 0 #d32f2f' }}>
+                       {CURRENT_YEAR}
+                   </h2>
+                   <div className="text-white text-lg italic">Starring</div>
+                   <div className="text-2xl font-bold text-[#ffd700] uppercase">{data.username || "SUPERSTAR"}</div>
+               </div>
+               <div className="mt-12 flex gap-2">
+                   {[1,2,3,4,5].map(s => <span key={s} className="text-2xl text-[#ffd700]">★</span>)}
+               </div>
+               <div className="mt-4 text-white text-xs uppercase tracking-widest">In Cinemas Now</div>
+           </div>
+       ) : themeId === 'naruto' ? (
+           /* NARUTO COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="spiral-bg"></div>
+               <div className="absolute top-0 left-0 w-full h-12 bg-[#1a1a1a] flex items-center justify-center z-20 border-b-4 border-[#888]">
+                   <div className="w-24 h-8 bg-[#c0c0c0] rounded-sm flex items-center justify-center relative shadow-inner">
+                       <div className="w-2 h-2 bg-[#1a1a1a] rounded-full absolute left-1"></div>
+                       <div className="w-2 h-2 bg-[#1a1a1a] rounded-full absolute left-4"></div>
+                       <div className="w-2 h-2 bg-[#1a1a1a] rounded-full absolute right-1"></div>
+                       <div className="w-2 h-2 bg-[#1a1a1a] rounded-full absolute right-4"></div>
+                       <div className="text-2xl">🍃</div>
+                   </div>
+               </div>
+               <div className="border-4 border-black bg-[#f4e4bc] p-6 w-full max-w-[320px] shadow-[10px_10px_0_rgba(0,0,0,0.5)] rotate-1 relative z-10 mt-8">
+                   <div className="text-center border-b-2 border-black pb-2 mb-4">
+                       <h2 className="font-['Shojumaru'] text-2xl">NINJA INFO CARD</h2>
+                   </div>
+                   <div className="flex gap-4 mb-4">
+                       <div className="w-24 h-32 bg-gray-300 border-2 border-black flex items-center justify-center overflow-hidden">
+                            {data.userImage ? <img src={data.userImage} alt="User" className="w-full h-full object-cover" /> : <span className="text-4xl">👤</span>}
+                       </div>
+                       <div className="flex-1 flex flex-col justify-between text-left text-sm font-bold">
+                           <div>
+                               <div className="text-[10px] uppercase opacity-60">Name</div>
+                               <div className="text-lg leading-none mb-2">{data.username || "Shinobi"}</div>
+                           </div>
+                           <div>
+                               <div className="text-[10px] uppercase opacity-60">Rank</div>
+                               <div className="text-lg leading-none mb-2 text-[#ff6600]">JONIN</div>
+                           </div>
+                           <div>
+                               <div className="text-[10px] uppercase opacity-60">ID</div>
+                               <div className="text-lg leading-none">012-345</div>
+                           </div>
+                       </div>
+                   </div>
+                   <div className="border-t-2 border-black pt-2 text-center">
+                       <div className="font-['Shojumaru'] text-xl mb-1">{CURRENT_YEAR} MISSION REPORT</div>
+                   </div>
+               </div>
+           </div>
+       ) : themeId === 'jjk' ? (
+           /* JJK COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="cursed-energy-bg"></div>
+               <div className="w-full max-w-[320px] bg-[#1a1a1a] border-2 border-[#8a2be2] p-6 relative shadow-[0_0_20px_rgba(138,43,226,0.3)]">
+                   <div className="absolute top-0 left-0 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold">TOKYO JUJUTSU HIGH</div>
+                   <div className="flex justify-between items-start mt-6 mb-4">
+                       <div className="w-24 h-32 bg-gray-800 border border-gray-600 flex items-center justify-center overflow-hidden">
+                           {data.userImage ? <img src={data.userImage} alt="User" className="w-full h-full object-cover grayscale contrast-125" /> : <span className="text-4xl">👤</span>}
+                       </div>
+                       <div className="flex-1 ml-4 flex flex-col gap-2">
+                           <div>
+                               <div className="text-[10px] text-gray-400 uppercase">Name</div>
+                               <div className="text-lg font-bold leading-none">{data.username || "Sorcerer"}</div>
+                           </div>
+                           <div>
+                               <div className="text-[10px] text-gray-400 uppercase">Grade</div>
+                               <div className="text-xl font-black text-[#8a2be2] leading-none">SPECIAL</div>
+                           </div>
+                           <div>
+                               <div className="text-[10px] text-gray-400 uppercase">Year</div>
+                               <div className="text-lg font-bold leading-none">{CURRENT_YEAR}</div>
+                           </div>
+                       </div>
+                   </div>
+                   <div className="border-t border-gray-600 pt-2 mt-2">
+                       <div className="text-[10px] text-gray-400 uppercase mb-1">Cursed Technique</div>
+                       <div className="text-sm font-bold">UNLIMITED VOID</div>
+                   </div>
+                   <div className="absolute bottom-2 right-2 w-16 h-16 border-4 border-red-600 rounded-full opacity-50 flex items-center justify-center rotate-[-15deg]">
+                       <span className="text-red-600 text-[10px] font-bold uppercase">Approved</span>
+                   </div>
+               </div>
+               <div className="mt-8 text-center">
+                   <h1 className="text-4xl font-black text-white mb-2 tracking-tighter" style={{ textShadow: '2px 2px 0 #8a2be2' }}>
+                       JUJUTSU KAISEN
+                   </h1>
+                   <div className="text-[#8a2be2] text-sm uppercase tracking-[0.5em]">Recap Protocol</div>
+               </div>
+           </div>
+       ) : themeId === 'sololeveling' || themeId === 'hunter' ? (
+           /* SOLO LEVELING COVER */
+           <div className="flex flex-col items-center justify-center h-full relative z-10">
+               <div className="border border-[#00a8ff] bg-[#00a8ff]/10 px-4 py-1 rounded text-[#00a8ff] text-xs tracking-[0.2em] mb-8 animate-pulse">
+                   SYSTEM NOTIFICATION
+               </div>
+               <h1 className="big-title mb-2 text-center text-5xl italic font-black tracking-tighter">
+                   LEVEL UP
+               </h1>
+               <div className="text-2xl font-bold text-white mb-8 tracking-widest">
+                   {CURRENT_YEAR} RECAP
+               </div>
+               <div className="w-full bg-[#00a8ff]/20 border border-[#00a8ff] p-6 rounded-lg backdrop-blur-sm">
+                   <div className="text-[#00a8ff] text-xs uppercase tracking-widest mb-2">Player Name</div>
+                   <div className="text-xl font-bold mb-4">{data.username || "Shadow Monarch"}</div>
+                   <div className="text-[#00a8ff] text-xs uppercase tracking-widest mb-2">Status</div>
+                   <div className="text-xl font-bold text-[#00a8ff]">AWAKENED</div>
+               </div>
+           </div>
+       ) : themeId === 'suits' ? (
+           /* SUITS COVER */
+           <div className="flex flex-col items-center justify-center h-full">
+               <div className="border-2 border-[#c9a227] p-8 w-full h-full flex flex-col items-center justify-center relative">
+                   <div className="absolute top-4 right-4 border-4 border-red-800 text-red-800 font-black text-xl p-2 rotate-[-15deg] opacity-80">
+                       CONFIDENTIAL
+                   </div>
+                   <div className="suits-title text-center mb-4">PEARSON<br/>SPECTER<br/>LITT</div>
+                   <div className="h-px w-20 bg-[#c9a227] my-6"></div>
+                   <div className="text-center uppercase tracking-[0.3em] text-sm mb-2">Case File: {CURRENT_YEAR}</div>
+                   <div className="text-3xl font-serif italic text-[#c9a227]">{data.username || "Managing Partner"}</div>
+               </div>
+           </div>
+       ) : (
+           /* DEFAULT COVER */
            <div className="flex flex-col items-center justify-center h-full">
                <div className="year-tag mb-4">{themeId === 'suits' ? 'PEARSON SPECTER LITT' : `${CURRENT_YEAR} RECAP`}</div>
                <h1 className="big-title mb-4 text-center">
-                   {themeId === 'friends' ? `The One Where You Wrapped ${CURRENT_YEAR}` : `${CURRENT_YEAR} WRAPPED`}
-                   {themeId === 'demonslayer' && <span className="highlight">SLAYER</span>}
+                   {themeId === 'friends' ? `The One Where ${data.username || 'You'} Wrapped ${CURRENT_YEAR}` : `${CURRENT_YEAR} WRAPPED`}
+                   {themeId === 'demonslayer' && <span className="highlight block mt-2">SLAYER</span>}
                </h1>
                <div className="sub mt-8 px-4 py-2 border rounded-full text-xs uppercase tracking-widest text-center">
                    {data.oneLineSummary || "The Journey Continues"}
@@ -264,21 +1007,177 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   slides.push(
     <div key="evolution" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
         <Header theme={themeId} title="Evolution" number="01" />
-        <div className="mb-6 shrink-0">
-            <h2 className="month-title text-3xl">Arc<br/>Shift</h2>
-            <div className="subtitle">Character Development</div>
-        </div>
-        <div className="flex flex-col gap-4 mt-4 flex-1 min-h-0">
-            <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col">
-                <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">Start of {CURRENT_YEAR}</div>
-                <p className="text-sm leading-relaxed font-medium break-words overflow-y-auto pr-1">{data.evolution?.from || 'The Beginning'}</p>
+        
+        {themeId === 'spotify' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2 pb-2">
+                <div className="w-full flex-1 bg-[#282828] mb-4 p-6 shadow-lg flex flex-col justify-center items-center text-center min-h-0 rounded-md">
+                    <div className="text-[#b3b3b3] text-[10px] uppercase tracking-widest mb-2">Previous Release</div>
+                    <div className="text-sm font-bold text-white mb-1 line-clamp-5">"{data.evolution?.from}"</div>
+                    <div className="text-[#1DB954] text-[10px] mt-2">1,234,567 streams</div>
+                </div>
+                
+                <div className="flex justify-center mb-4 shrink-0">
+                    <div className="text-[#b3b3b3] text-[10px] uppercase tracking-widest">REMASTERED IN {CURRENT_YEAR}</div>
+                </div>
+                
+                <div className="w-full flex-1 bg-gradient-to-br from-[#1DB954] to-[#1ed760] p-6 shadow-lg flex flex-col justify-center items-center text-center relative overflow-hidden min-h-0 rounded-md">
+                    <div className="absolute top-2 right-2 bg-black/20 text-white text-[10px] px-2 py-1 rounded font-bold">NEW</div>
+                    <div className="text-black/60 text-[10px] uppercase tracking-widest mb-2">Latest Drop</div>
+                    <div className="text-lg font-black text-white mb-1 line-clamp-6">"{data.evolution?.to}"</div>
+                    <div className="text-white/80 text-[10px] mt-2">Viral Hit</div>
+                </div>
             </div>
-            <div className="text-center text-xl opacity-50 shrink-0">⬇</div>
-            <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col">
-                <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">End of {CURRENT_YEAR}</div>
-                <p className="text-sm leading-relaxed font-bold break-words overflow-y-auto pr-1">{data.evolution?.to || 'The Transformation'}</p>
+        ) : themeId === 'glassmorphism' ? (
+            <div className="flex flex-col h-full justify-center items-center relative z-10">
+                <div className="orb w-48 h-48 bg-indigo-600 top-20 right-[-20px]"></div>
+                <div className="orb w-48 h-48 bg-cyan-500 bottom-20 left-[-20px]"></div>
+                
+                <div className="text-center mb-8 relative z-10">
+                    <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">Evolution</h2>
+                    <div className="text-xs uppercase tracking-[0.2em] text-blue-200/70">Growth Journey</div>
+                </div>
+                
+                <div className="flex flex-col gap-4 w-full relative z-10">
+                    <div className="glass-card p-6 relative overflow-hidden group">
+                        <div className="absolute top-0 left-0 w-1 h-full bg-blue-400/50"></div>
+                        <div className="text-xs uppercase tracking-widest text-blue-300 mb-2 font-bold">The Beginning</div>
+                        <p className="text-sm leading-relaxed text-white/90">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="flex justify-center">
+                        <div className="w-8 h-8 rounded-full glass-card flex items-center justify-center text-blue-300 text-lg">↓</div>
+                    </div>
+                    
+                    <div className="glass-card p-6 relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-1 h-full bg-purple-400/50"></div>
+                        <div className="text-xs uppercase tracking-widest text-purple-300 mb-2 font-bold">The Result</div>
+                        <p className="text-lg font-medium leading-relaxed text-white">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
             </div>
-        </div>
+        ) : themeId === 'neobrutalism' ? (
+            <div className="flex flex-col h-full justify-center items-center relative z-10">
+                <div className="border-4 border-black bg-[#ccff00] p-4 mb-4 shadow-[8px_8px_0_#000] rotate-1">
+                    <h2 className="text-4xl font-black uppercase leading-none">UPGRADE<br/>LOG</h2>
+                </div>
+                
+                <div className="flex flex-col gap-4 w-full">
+                    <div className="bg-white border-4 border-black p-4 relative shadow-[4px_4px_0_#000]">
+                        <div className="absolute -top-4 -left-2 bg-black text-white text-xs px-2 py-1 font-bold font-mono">V1.0 (OLD)</div>
+                        <p className="font-mono text-sm mt-2 line-clamp-4">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="text-center">
+                        <div className="inline-block bg-black text-white px-4 py-1 font-bold text-xl rotate-[-5deg]">PATCHING...</div>
+                    </div>
+                    
+                    <div className="bg-[#ff00ff] border-4 border-black p-4 relative shadow-[8px_8px_0_#000]">
+                        <div className="absolute -top-4 -right-2 bg-black text-white text-xs px-2 py-1 font-bold font-mono">V2.0 (NEW)</div>
+                        <p className="font-bold text-sm mt-2 uppercase line-clamp-5">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'naruto' ? (
+            <div className="flex flex-col h-full justify-center items-center relative z-10">
+                <div className="text-center mb-8">
+                    <h2 className="month-title">GROWTH</h2>
+                    <div className="text-[#ff6600] uppercase tracking-widest text-xs font-bold">The Ninja Way</div>
+                </div>
+                
+                <div className="flex flex-col items-center gap-4 w-full">
+                    <div className="w-full bg-white/80 border-2 border-black p-4 relative shadow-md">
+                        <div className="absolute -top-3 -left-2 bg-[#1a1a1a] text-white text-xs px-2 py-1 font-bold uppercase clip-path-slant">Academy Student</div>
+                        <p className="font-bold text-sm mt-2">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="text-4xl text-[#ff6600] animate-bounce">⬇</div>
+                    
+                    <div className="w-full bg-white/80 border-2 border-black p-4 relative shadow-md">
+                        <div className="absolute -top-3 -right-2 bg-[#ff6600] text-white text-xs px-2 py-1 font-bold uppercase clip-path-slant">Hokage Level</div>
+                        <p className="font-bold text-sm mt-2">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'bollywood' ? (
+            <div className="flex flex-col h-full relative z-10 pt-10">
+                <div className="text-center mb-8">
+                    <h2 className="month-title">THE SCRIPT</h2>
+                    <div className="text-[#ffd700] uppercase tracking-widest text-xs">Character Arc</div>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-4">
+                    <div className="bg-black/40 p-4 border-l-4 border-[#d32f2f] relative">
+                        <div className="absolute -top-3 -left-2 bg-[#d32f2f] text-white text-xs px-2 py-1 font-bold uppercase">Interval</div>
+                        <p className="font-['Poppins'] text-sm italic opacity-90 mt-2">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="text-center text-2xl text-[#ffd700]">⬇</div>
+                    
+                    <div className="bg-black/40 p-4 border-r-4 border-[#ffd700] text-right relative">
+                        <div className="absolute -top-3 -right-2 bg-[#ffd700] text-[#4a004a] text-xs px-2 py-1 font-bold uppercase">Climax</div>
+                        <p className="font-['Poppins'] text-sm font-bold mt-2">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'jjk' ? (
+            <div className="flex flex-col h-full justify-center items-center relative z-10">
+                <div className="text-center mb-4">
+                    <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">GRADE REPORT</h2>
+                    <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Evaluation</div>
+                </div>
+                
+                <div className="flex flex-col items-center gap-4 w-full px-4">
+                    <div className="w-full bg-[#1a1a1a] border border-[#333] p-4 relative">
+                        <div className="absolute -top-3 -left-2 bg-[#333] text-gray-300 text-xs px-2 py-1 font-bold uppercase">Previous Grade</div>
+                        <p className="font-mono text-sm mt-2 text-gray-400 line-clamp-5">"{data.evolution?.from}"</p>
+                    </div>
+                    
+                    <div className="text-2xl text-[#8a2be2] animate-pulse">⬇</div>
+                    
+                    <div className="w-full bg-[#1a1a1a] border border-[#8a2be2] p-4 relative shadow-[0_0_15px_rgba(138,43,226,0.2)]">
+                        <div className="absolute -top-3 -right-2 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold uppercase">Current Grade</div>
+                        <p className="font-mono text-sm font-bold mt-2 text-white line-clamp-6">"{data.evolution?.to}"</p>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'sololeveling' || themeId === 'hunter' ? (
+            <div className="flex flex-col h-full justify-center">
+                <div className="text-center mb-8">
+                    <div className="text-[#00a8ff] text-sm tracking-widest uppercase mb-2">Rank Evaluation</div>
+                    <div className="text-4xl font-black italic text-white">RE-AWAKENING</div>
+                </div>
+                <div className="flex flex-col gap-2 items-center">
+                    <div className="w-32 h-32 border-2 border-gray-600 rounded-full flex items-center justify-center bg-black/50 text-gray-500 text-4xl font-black">
+                        E
+                    </div>
+                    <div className="h-16 w-1 bg-[#00a8ff] shadow-[0_0_10px_#00a8ff]"></div>
+                    <div className="w-40 h-40 border-4 border-[#00a8ff] rounded-full flex items-center justify-center bg-[#00a8ff]/20 text-white text-6xl font-black shadow-[0_0_30px_rgba(0,168,255,0.4)] animate-pulse">
+                        S
+                    </div>
+                </div>
+                <div className="mt-8 text-center px-4">
+                    <p className="text-sm text-gray-300 italic">"{data.evolution?.to || 'The Transformation'}"</p>
+                </div>
+            </div>
+        ) : (
+            <>
+                <div className="mb-6 shrink-0">
+                    <h2 className="month-title text-3xl">Arc<br/>Shift</h2>
+                    <div className="subtitle">Character Development</div>
+                </div>
+                <div className="flex flex-col gap-4 mt-4 flex-1 min-h-0">
+                    <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col relative group">
+                        <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">Start of {CURRENT_YEAR}</div>
+                        <p className="text-sm leading-relaxed font-medium line-clamp-4">{data.evolution?.from || 'The Beginning'}</p>
+                    </div>
+                    <div className="text-center text-xl opacity-50 shrink-0">⬇</div>
+                    <div className="comparison-box p-4 border rounded flex-1 min-h-0 flex flex-col">
+                        <div className="text-xs uppercase opacity-70 mb-2 font-bold shrink-0">End of {CURRENT_YEAR}</div>
+                        <p className="text-sm leading-relaxed font-bold line-clamp-4">{data.evolution?.to || 'The Transformation'}</p>
+                    </div>
+                </div>
+            </>
+        )}
     </div>
   );
 
@@ -292,27 +1191,134 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
     const p1 = safeTimeline[i];
     const p2 = safeTimeline[i+1];
     slides.push(
-        <div key={`timeline-${i}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
+        <div key={`timeline-${i}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0 relative">
             <Header theme={themeId} title="Timeline" number={`0${2 + Math.floor(i/2)}`} />
             
-            {p1 && (
-                <div className="mb-8">
-                    <div className="mb-2">
-                        <h2 className="month-title text-2xl">{p1.period}</h2>
-                        <div className="subtitle opacity-70">{p1.title}</div>
-                    </div>
-                    <RenderList items={p1.points} icon={icons.bullet} theme={themeId} />
-                </div>
+            {/* Dashed Line for One Piece */}
+            {themeId === 'onepiece' && (
+                <div className="absolute left-8 top-24 bottom-8 w-1 border-l-2 border-dashed border-[#5d4037] opacity-50 z-0"></div>
             )}
             
-            {p2 && (
-                <div>
-                    <div className="mb-2">
-                        <h2 className="month-title text-2xl">{p2.period}</h2>
-                        <div className="subtitle opacity-70">{p2.title}</div>
-                    </div>
-                    <RenderList items={p2.points} icon={icons.bullet} theme={themeId} />
+            {/* Chakra Line for Naruto */}
+            {themeId === 'naruto' && (
+                <div className="absolute left-8 top-24 bottom-8 w-1 bg-[#ff6600] opacity-30 z-0 shadow-[0_0_5px_#ff6600]"></div>
+            )}
+            
+            {/* Cursed Energy Line for JJK */}
+            {themeId === 'jjk' && (
+                <div className="absolute left-8 top-24 bottom-8 w-1 bg-[#8a2be2] opacity-50 z-0 shadow-[0_0_10px_#8a2be2]"></div>
+            )}
+
+            {themeId === 'spotify' ? (
+                <div className="relative z-10 flex flex-col gap-4 h-full justify-center min-h-0">
+                    {p1 && (
+                        <div className="flex-1 flex flex-col min-h-0">
+                            <div className="text-[#b3b3b3] text-xs font-bold uppercase mb-1 shrink-0">{p1.period}</div>
+                            <div className="text-xl font-bold text-white mb-2 shrink-0">{p1.title}</div>
+                            <div className="overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                                <RenderList items={p1.points} icon={icons.bullet} theme={themeId} />
+                            </div>
+                        </div>
+                    )}
+                    {p2 && (
+                        <div className="flex-1 flex flex-col min-h-0">
+                            <div className="text-[#b3b3b3] text-xs font-bold uppercase mb-1 shrink-0">{p2.period}</div>
+                            <div className="text-xl font-bold text-white mb-2 shrink-0">{p2.title}</div>
+                            <div className="overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                                <RenderList items={p2.points} icon={icons.bullet} theme={themeId} />
+                            </div>
+                        </div>
+                    )}
                 </div>
+            ) : themeId === 'glassmorphism' ? (
+                <div className="relative z-10 flex flex-col gap-6 h-full justify-center">
+                    <div className="orb w-64 h-64 bg-purple-900/50 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                    
+                    {p1 && (
+                        <div className="glass-card p-6 relative">
+                            <div className="absolute -left-3 top-6 w-6 h-6 rounded-full bg-blue-500 border-4 border-[#1a1a2e] shadow-[0_0_10px_#3b82f6]"></div>
+                            <div className="text-xs font-bold text-blue-300 uppercase tracking-widest mb-1">{p1.period}</div>
+                            <h2 className="text-xl font-bold text-white mb-3">{p1.title}</h2>
+                            <ul className="space-y-2">
+                                {p1.points.map((point, idx) => (
+                                    <li key={idx} className="text-sm text-white/80 flex items-start gap-2">
+                                        <span className="text-blue-400 mt-1">●</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                    
+                    {p2 && (
+                        <div className="glass-card p-6 relative">
+                            <div className="absolute -left-3 top-6 w-6 h-6 rounded-full bg-purple-500 border-4 border-[#1a1a2e] shadow-[0_0_10px_#a855f7]"></div>
+                            <div className="text-xs font-bold text-purple-300 uppercase tracking-widest mb-1">{p2.period}</div>
+                            <h2 className="text-xl font-bold text-white mb-3">{p2.title}</h2>
+                            <ul className="space-y-2">
+                                {p2.points.map((point, idx) => (
+                                    <li key={idx} className="text-sm text-white/80 flex items-start gap-2">
+                                        <span className="text-purple-400 mt-1">●</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+            ) : themeId === 'neobrutalism' ? (
+                <div className="relative z-10 flex flex-col gap-8 h-full justify-center">
+                    {p1 && (
+                        <div className="bg-white border-4 border-black p-4 shadow-[8px_8px_0_#000]">
+                            <div className="bg-black text-white inline-block px-2 py-1 font-bold text-xs mb-2">{p1.period}</div>
+                            <h2 className="text-2xl font-black uppercase mb-2 leading-none">{p1.title}</h2>
+                            <ul className="list-none space-y-2">
+                                {p1.points.map((point, idx) => (
+                                    <li key={idx} className="font-mono text-sm flex items-start">
+                                        <span className="mr-2 font-bold text-[#ff00ff]">&gt;</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                    {p2 && (
+                        <div className="bg-[#00ffff] border-4 border-black p-4 shadow-[8px_8px_0_#000]">
+                            <div className="bg-black text-white inline-block px-2 py-1 font-bold text-xs mb-2">{p2.period}</div>
+                            <h2 className="text-2xl font-black uppercase mb-2 leading-none">{p2.title}</h2>
+                            <ul className="list-none space-y-2">
+                                {p2.points.map((point, idx) => (
+                                    <li key={idx} className="font-mono text-sm flex items-start">
+                                        <span className="mr-2 font-bold text-black">&gt;</span>
+                                        {point}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+            ) : (
+            <div className="relative z-10 flex flex-col gap-8 h-full justify-center">
+                {p1 && (
+                    <div className={`${themeId === 'onepiece' || themeId === 'naruto' || themeId === 'jjk' ? 'pl-8' : ''}`}>
+                        <div className="mb-2">
+                            <h2 className="month-title text-2xl">{p1.period}</h2>
+                            <div className="subtitle opacity-70">{p1.title}</div>
+                        </div>
+                        <RenderList items={p1.points} icon={icons.bullet} theme={themeId} />
+                    </div>
+                )}
+                
+                {p2 && (
+                    <div className={`${themeId === 'onepiece' || themeId === 'naruto' || themeId === 'jjk' ? 'pl-8' : ''}`}>
+                        <div className="mb-2">
+                            <h2 className="month-title text-2xl">{p2.period}</h2>
+                            <div className="subtitle opacity-70">{p2.title}</div>
+                        </div>
+                        <RenderList items={p2.points} icon={icons.bullet} theme={themeId} />
+                    </div>
+                )}
+            </div>
             )}
         </div>
     );
@@ -323,13 +1329,158 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
       slides.push(
         <div key="struggles" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
             <Header theme={themeId} title="Challenges" number={`0${slides.length}`} />
-            <div className="mb-6">
-                <h2 className="month-title text-3xl">Boss<br/>Fights</h2>
-                <div className="subtitle">Obstacles Overcome</div>
-            </div>
-            <div className={`p-4 border ${themeId === 'sololeveling' ? 'border-red-500 bg-red-900/20' : 'border-gray-200 bg-gray-50/10'}`}>
-                <RenderList items={data.biggestStruggles} icon={icons.debuff} theme={themeId} />
-            </div>
+            
+            {themeId === 'spotify' ? (
+                <div className="flex flex-col h-full relative z-10 pt-2">
+                    <div className="flex items-center gap-4 mb-4 shrink-0">
+                        <div className="w-24 h-24 bg-gradient-to-br from-red-900 to-black shadow-lg flex items-center justify-center text-3xl shrink-0">
+                            🎸
+                        </div>
+                        <div>
+                            <div className="text-xs font-bold text-white uppercase">Public Playlist</div>
+                            <h1 className="text-3xl font-black text-white mb-1">Heavy Rotation</h1>
+                            <div className="text-[#b3b3b3] text-xs">Hardest tracks of the year</div>
+                        </div>
+                    </div>
+                    
+                    <div className="flex-1 flex flex-col gap-2 min-h-0 overflow-y-auto pr-1 custom-scrollbar">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="flex items-center gap-3 p-2 hover:bg-white/10 rounded group shrink-0">
+                                <div className="text-[#b3b3b3] w-6 text-center group-hover:hidden">{i+1}</div>
+                                <div className="text-white w-6 text-center hidden group-hover:block">▶</div>
+                                <div className="flex-1 min-w-0">
+                                    <div className="text-white font-bold truncate">{s}</div>
+                                    <div className="text-[#b3b3b3] text-xs">Explicit • 3:45</div>
+                                </div>
+                                <div className="text-[#1DB954]">✔</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'glassmorphism' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="orb w-56 h-56 bg-red-900/40 top-0 right-0"></div>
+                    <div className="text-center mb-8 relative z-10">
+                        <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-200 to-red-500">Challenges</h2>
+                        <div className="text-xs uppercase tracking-[0.2em] text-red-200/70">Obstacles Overcome</div>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4 relative z-10">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="glass-card p-5 flex items-center gap-4 border-l-4 border-l-red-500/50 hover:bg-white/10 transition-colors">
+                                <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-300 font-bold border border-red-500/30 shrink-0">
+                                    {i+1}
+                                </div>
+                                <div className="font-medium text-white/90">{s}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'neobrutalism' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="border-4 border-black bg-[#ff00ff] p-4 mb-8 shadow-[8px_8px_0_#000] rotate-[-1deg]">
+                        <h2 className="text-4xl font-black uppercase leading-none text-white">BOSS<br/>FIGHTS</h2>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-6">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-white border-4 border-black p-4 relative shadow-[4px_4px_0_#000]">
+                                <div className="absolute -top-3 -left-3 bg-black text-white w-8 h-8 flex items-center justify-center font-bold font-mono border-2 border-white">
+                                    {i+1}
+                                </div>
+                                <div className="font-bold text-xl text-center uppercase">{s}</div>
+                                <div className="absolute -bottom-3 -right-2 bg-[#ccff00] border-4 border-black px-2 py-1 font-bold text-xs uppercase">
+                                    DEFEATED
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'naruto' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="text-center mb-8">
+                        <div className="inline-block border-4 border-red-600 text-red-600 font-black text-4xl p-2 rotate-[-5deg] opacity-80 mb-4">
+                            S-RANK
+                        </div>
+                        <h2 className="month-title text-2xl">MISSIONS</h2>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-[#f4e4bc] border-2 border-black p-4 relative shadow-[4px_4px_0_rgba(0,0,0,1)]">
+                                <div className="absolute -top-3 -left-3 bg-red-600 text-white w-8 h-8 flex items-center justify-center rounded-full font-bold border-2 border-black">
+                                    {i+1}
+                                </div>
+                                <div className="font-bold text-lg text-center pl-4">{s}</div>
+                                <div className="absolute bottom-1 right-2 text-red-600 font-black text-xs uppercase border border-red-600 px-1 rotate-[-10deg]">
+                                    COMPLETED
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'bollywood' ? (
+                <div className="flex flex-col h-full relative z-10 pt-10">
+                    <div className="text-center mb-8">
+                        <h2 className="month-title">VILLAINS</h2>
+                        <div className="text-[#ffd700] uppercase tracking-widest text-xs">Dishoom Dishoom!</div>
+                    </div>
+                    <div className="flex-1 flex flex-col justify-center gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-[#d32f2f]/20 border border-[#d32f2f] p-4 relative transform hover:scale-105 transition-transform">
+                                <div className="absolute -top-4 -left-4 text-4xl">👊</div>
+                                <div className="font-['Poppins'] font-bold text-lg text-center">{s}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : themeId === 'jjk' ? (
+                <div className="flex flex-col h-full relative z-10 pt-4">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">CURSES EXORCISED</h2>
+                        <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Special Grade</div>
+                    </div>
+                    <div className="flex-1 flex flex-col gap-4">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="bg-[#1a1a1a] border border-[#8a2be2] p-4 relative shadow-[0_0_10px_rgba(138,43,226,0.1)]">
+                                <div className="absolute -top-3 -left-3 bg-[#8a2be2] text-white w-8 h-8 flex items-center justify-center rounded-full font-bold border border-white">
+                                    {i+1}
+                                </div>
+                                <div className="font-bold text-lg text-center pl-4 text-gray-200">{s}</div>
+                                <div className="absolute bottom-1 right-2 text-[#8a2be2] font-black text-[10px] uppercase border border-[#8a2be2] px-1">
+                                    EXORCISED
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            ) : ['sololeveling', 'hunter', 'demonslayer'].includes(themeId) ? (
+                <div className="flex flex-col h-full items-center justify-center text-center">
+                    <div className="text-6xl mb-4">☠️</div>
+                    <h2 className="text-3xl font-black text-red-500 mb-2 uppercase tracking-widest">Quest Cleared</h2>
+                    <div className="text-sm opacity-70 mb-8 uppercase tracking-widest">Boss Defeated</div>
+                    
+                    <div className="border-2 border-red-500/50 bg-red-500/10 p-6 rounded w-full relative overflow-hidden">
+                        <div className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-2 py-1">SLAIN</div>
+                        <div className="text-xl font-bold mb-2">{data.biggestStruggles[0]}</div>
+                        {data.biggestStruggles.length > 1 && (
+                            <div className="mt-4 pt-4 border-t border-red-500/30 text-sm opacity-80 text-left">
+                                <div className="text-xs uppercase mb-2 opacity-50">Minions Defeated:</div>
+                                <ul className="list-disc pl-4 space-y-1">
+                                    {data.biggestStruggles.slice(1).map((s, i) => <li key={i}>{s}</li>)}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            ) : (
+                <>
+                    <div className="mb-6">
+                        <h2 className="month-title text-3xl">Boss<br/>Fights</h2>
+                        <div className="subtitle">Obstacles Overcome</div>
+                    </div>
+                    <div className={`p-4 border ${themeId === 'sololeveling' ? 'border-red-500 bg-red-900/20' : 'border-gray-200 bg-gray-50/10'}`}>
+                        <RenderList items={data.biggestStruggles} icon={icons.debuff} theme={themeId} />
+                    </div>
+                </>
+            )}
         </div>
       );
   }
@@ -337,24 +1488,145 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   // 5. Stats
   slides.push(
     <div key="stats" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
-        <Header theme={themeId} title="Stats" number={`0${slides.length}`} />
-        <div className="mb-6">
-            <h2 className="month-title text-3xl">Power<br/>Levels</h2>
-            <div className="subtitle">Attributes</div>
-        </div>
-        <div className="flex flex-col gap-5 mt-2">
-            {(data.stats || []).map((stat, i) => (
-                <div key={i}>
-                    <div className="flex justify-between text-xs uppercase font-bold mb-1 opacity-80">
-                        <span>{stat.name}</span>
-                        <span>{stat.value}/100</span>
+        <Header theme={themeId} title={themeId === 'naruto' ? 'Chakra' : themeId === 'jjk' ? 'Cursed Energy' : "Stats"} number={`0${slides.length}`} />
+        
+        {themeId === 'naruto' ? (
+             <div className="mb-2 text-center relative z-10">
+                <h2 className="font-['Shojumaru'] text-2xl mb-1">NINJA STATS</h2>
+                <div className="text-[#ff6600] uppercase tracking-widest text-xs font-bold">Data Book Entry</div>
+            </div>
+        ) : themeId === 'jjk' ? (
+             <div className="mb-2 text-center relative z-10">
+                <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">POWER LEVELS</h2>
+                <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Stats</div>
+            </div>
+        ) : (
+            <div className="mb-2">
+                <h2 className="month-title text-3xl">Power<br/>Levels</h2>
+                <div className="subtitle">Attributes</div>
+            </div>
+        )}
+        
+        {themeId === 'spotify' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="mb-4 shrink-0">
+                    <div className="text-xs font-bold text-[#b3b3b3] uppercase tracking-widest mb-1">Audio Analysis</div>
+                    <h2 className="text-3xl font-bold text-white">Your Vibe</h2>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-4 min-h-0 overflow-y-auto pr-1 custom-scrollbar">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="shrink-0">
+                            <div className="flex justify-between text-sm font-bold text-white mb-1">
+                                <span>{stat.name}</span>
+                            </div>
+                            <div className="h-1 bg-[#404040] rounded-full overflow-hidden">
+                                <div 
+                                    className="h-full bg-[#1DB954] rounded-full" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                
+                <div className="mt-4 p-3 bg-[#282828] rounded-lg flex items-center gap-4 shrink-0">
+                    <div className="w-10 h-10 bg-[#1DB954] rounded flex items-center justify-center text-black font-bold text-lg">
+                        #1
                     </div>
-                    <div className="stat-bar-bg">
-                        <div className="stat-bar-fill" style={{width: `${stat.value}%`}}></div>
+                    <div>
+                        <div className="text-white font-bold text-sm">Top Genre</div>
+                        <div className="text-[#b3b3b3] text-xs">Productivity Core</div>
                     </div>
                 </div>
-            ))}
-        </div>
+            </div>
+        ) : themeId === 'glassmorphism' ? (
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="orb w-64 h-64 bg-blue-600/30 bottom-0 left-0"></div>
+                <div className="text-center mb-8 relative z-10">
+                    <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-200 to-blue-500">Stats</h2>
+                    <div className="text-xs uppercase tracking-[0.2em] text-cyan-200/70">Performance Metrics</div>
+                </div>
+                <div className="glass-card p-6 flex flex-col gap-5 relative z-10">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i}>
+                            <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-blue-100 mb-2">
+                                <span>{stat.name}</span>
+                                <span>{stat.value}%</span>
+                            </div>
+                            <div className="h-2 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm">
+                                <div 
+                                    className="h-full bg-gradient-to-r from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : themeId === 'neobrutalism' ? (
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="border-4 border-black bg-[#00ffff] p-4 mb-4 shadow-[8px_8px_0_#000] rotate-1">
+                    <h2 className="text-4xl font-black uppercase leading-none">DATA<br/>DUMP</h2>
+                </div>
+                <div className="flex flex-col gap-3">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="relative">
+                            <div className="flex justify-between items-end mb-1">
+                                <span className="font-bold uppercase text-xs bg-black text-white px-1">{stat.name}</span>
+                                <span className="font-mono font-bold text-xs">{stat.value}%</span>
+                            </div>
+                            <div className="h-4 w-full border-4 border-black bg-white relative">
+                                <div 
+                                    className="h-full bg-[#ff00ff] border-r-4 border-black absolute top-0 left-0" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : themeId === 'bollywood' ? (
+            <div className="flex flex-col h-full relative z-10 pt-10">
+                <div className="text-center mb-8">
+                    <h2 className="month-title">BOX OFFICE</h2>
+                    <div className="text-[#ffd700] uppercase tracking-widest text-xs">Records Broken</div>
+                </div>
+                <div className="flex flex-col gap-3">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="flex items-center gap-4">
+                            <div className="w-12 h-12 rounded-full bg-[#ffd700] flex items-center justify-center text-[#4a004a] font-black text-lg border-4 border-[#d32f2f] shadow-lg shrink-0">
+                                {stat.value}cr
+                            </div>
+                            <div className="flex-1">
+                                <div className="text-[#ffd700] text-sm uppercase font-bold mb-1">{stat.name}</div>
+                                <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+                                    <div className="h-full bg-gradient-to-r from-[#d32f2f] to-[#ffd700]" style={{width: `${stat.value}%`}}></div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : ['sololeveling', 'hunter', 'jjk', 'demonslayer', 'naruto', 'onepiece'].includes(themeId) ? (
+            <div className="flex-1 flex items-center justify-center">
+                <RadarChart stats={data.stats || []} color={getThemeColor()} />
+            </div>
+        ) : (
+            <div className="flex flex-col gap-5 mt-8">
+                {(data.stats || []).map((stat, i) => (
+                    <div key={i}>
+                        <div className="flex justify-between text-xs uppercase font-bold mb-1 opacity-80">
+                            <span>{stat.name}</span>
+                            <span>{stat.value}/100</span>
+                        </div>
+                        <div className="stat-bar-bg">
+                            <div className="stat-bar-fill" style={{width: `${stat.value}%`}}></div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        )}
     </div>
   );
 
@@ -367,16 +1639,122 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
             <div className="subtitle">Philosophy</div>
         </div>
         
-        <div className="comparison-box p-6 border rounded relative mt-4">
-            <div className="text-4xl absolute -top-4 -left-2 opacity-30">❝</div>
-            <p className="text-lg font-medium italic leading-relaxed mb-4 relative z-10">
-                {data.mindsetEvolution || "Weaponised restlessness, architecting himself into something inevitable."}
-            </p>
-            <div className="h-px w-full bg-current opacity-20 my-4"></div>
-            <p className="text-sm opacity-80 leading-relaxed">
-                {data.quote || "A mind that refuses to sit still — always tearing itself down and rebuilding stronger."}
-            </p>
-        </div>
+        {themeId === 'spotify' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-2">
+                <div className="w-full flex-1 bg-gradient-to-b from-[#535353] to-[#121212] p-6 flex flex-col justify-center items-center shadow-2xl mb-4 rounded-lg min-h-0">
+                    <div className="text-xl font-bold text-white mb-4 leading-relaxed overflow-y-auto custom-scrollbar max-h-full">
+                        "{data.quote}"
+                    </div>
+                    <div className="text-[#1DB954] font-bold text-xs uppercase tracking-widest shrink-0">
+                        — {data.username || "The Artist"}
+                    </div>
+                </div>
+                
+                <div className="w-full shrink-0">
+                    <div className="flex justify-between items-center px-8 mb-4">
+                        <span className="text-[#b3b3b3] text-2xl">↺</span>
+                        <span className="text-white text-2xl">⏮</span>
+                        <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center text-black text-2xl pl-1">▶</div>
+                        <span className="text-white text-2xl">⏭</span>
+                        <span className="text-[#1DB954] text-2xl">🔀</span>
+                    </div>
+                    <div className="text-[#1DB954] text-xs font-bold uppercase tracking-widest">
+                        Now Playing on Repeat
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'glassmorphism' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="orb w-72 h-72 bg-purple-600/20 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                
+                <div className="glass-card p-8 relative z-10 border border-white/20 shadow-[0_8px_32px_rgba(31,38,135,0.2)]">
+                    <div className="text-4xl mb-6 opacity-80">❝</div>
+                    <p className="text-xl font-medium italic leading-relaxed text-white drop-shadow-sm mb-6">
+                        "{data.quote}"
+                    </p>
+                    <div className="w-12 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full mb-4"></div>
+                    <div className="text-sm font-bold uppercase tracking-widest text-blue-200">
+                        — {data.username || "Visionary"}
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'neobrutalism' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="bg-white border-4 border-black p-8 relative shadow-[8px_8px_0_#000] rotate-[-2deg]">
+                    <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-[#ccff00] text-black px-4 py-2 font-black uppercase border-4 border-black text-xl">
+                        MANIFESTO
+                    </div>
+                    <p className="text-2xl font-black uppercase leading-tight mt-4">
+                        "{data.quote}"
+                    </p>
+                </div>
+                <div className="mt-12 bg-black text-white p-4 border-4 border-black rotate-2">
+                    <div className="font-mono text-sm">SIGNED BY:</div>
+                    <div className="font-bold text-xl uppercase">{data.username || "USER_01"}</div>
+                </div>
+            </div>
+        ) : themeId === 'naruto' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="w-full bg-white border-y-4 border-black py-8 relative">
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#ff6600] text-white px-4 py-1 font-['Shojumaru'] border-2 border-black">
+                        MY NINDO
+                    </div>
+                    <p className="text-xl font-bold italic leading-relaxed text-[#1a1a1a]">
+                        "{data.quote}"
+                    </p>
+                    <div className="mt-4 text-sm font-bold uppercase tracking-widest text-[#ff6600]">
+                        — {data.username || "Future Hokage"}
+                    </div>
+                </div>
+                <div className="mt-8 text-6xl opacity-20">🍥</div>
+            </div>
+        ) : themeId === 'jjk' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="w-full bg-[#1a1a1a] border-2 border-[#8a2be2] p-8 relative shadow-[0_0_20px_rgba(138,43,226,0.2)]">
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#8a2be2] text-white px-4 py-1 font-black uppercase tracking-widest border border-white">
+                        Domain Expansion
+                    </div>
+                    <div className="text-4xl mb-4">🤞</div>
+                    <p className="text-xl font-bold italic leading-relaxed text-white">
+                        "{data.quote}"
+                    </p>
+                    <div className="mt-6 pt-4 border-t border-[#333]">
+                        <div className="text-[#8a2be2] text-xs uppercase tracking-widest mb-1">Cursed Technique</div>
+                        <div className="font-bold text-lg">{data.username || "The Honored One"}</div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'bollywood' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="text-6xl mb-4">🎬</div>
+                <h2 className="month-title mb-8">DIALOGUE</h2>
+                <div className="relative">
+                    <span className="text-6xl text-[#ffd700] absolute -top-8 -left-4 opacity-50">"</span>
+                    <p className="text-xl font-['Poppins'] italic leading-relaxed text-white drop-shadow-md">
+                        {data.quote}
+                    </p>
+                    <span className="text-6xl text-[#ffd700] absolute -bottom-12 -right-4 opacity-50">"</span>
+                </div>
+                <div className="mt-12 border-t border-[#ffd700] pt-4 w-full">
+                    <div className="text-[#ffd700] uppercase tracking-widest text-sm">Written By</div>
+                    <div className="font-bold text-lg">{data.username || "The Legend"}</div>
+                </div>
+            </div>
+        ) : (
+            <div className="comparison-box p-6 border rounded relative mt-4 flex-1 flex flex-col justify-center">
+                <div className="text-4xl absolute top-4 left-4 opacity-30">❝</div>
+                <p className="text-lg font-medium italic leading-relaxed mb-4 relative z-10 text-center">
+                    {data.mindsetEvolution || "Weaponised restlessness, architecting himself into something inevitable."}
+                </p>
+                <div className="h-px w-full bg-current opacity-20 my-4"></div>
+                <p className="text-sm opacity-80 leading-relaxed text-center">
+                    {data.quote || "A mind that refuses to sit still — always tearing itself down and rebuilding stronger."}
+                </p>
+                <div className="mt-8 text-right font-bold opacity-60 text-xs uppercase tracking-widest">
+                    — {data.username || "The Protagonist"}
+                </div>
+            </div>
+        )}
     </div>
   );
 
@@ -384,31 +1762,244 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   slides.push(
     <div key="swot" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
         <Header theme={themeId} title="Analysis" number={`0${slides.length}`} />
-        <div className="mb-6">
-            <h2 className="month-title text-3xl">Traits</h2>
-            <div className="subtitle">Buffs & Debuffs</div>
-        </div>
         
-        <div className="mb-8">
-            <h3 className="text-xs font-bold uppercase opacity-70 mb-3 border-b pb-1 inline-block">Strengths</h3>
-            <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
-        </div>
-        
-        <div>
-            <h3 className="text-xs font-bold uppercase opacity-70 mb-3 border-b pb-1 inline-block">Weaknesses</h3>
-            <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
-        </div>
+        {themeId === 'spotify' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="flex-1 flex flex-col gap-4 min-h-0">
+                    <div className="flex-1 flex flex-col min-h-0">
+                        <div className="flex items-center gap-2 mb-2 shrink-0">
+                            <div className="w-6 h-6 bg-[#1DB954] rounded-full flex items-center justify-center text-black text-xs font-bold">
+                                ♡
+                            </div>
+                            <h2 className="text-lg font-bold text-white">Liked Songs</h2>
+                        </div>
+                        <div className="bg-[#282828] rounded-lg p-3 flex-1 overflow-y-auto custom-scrollbar">
+                            <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
+                        </div>
+                    </div>
+                    
+                    <div className="flex-1 flex flex-col min-h-0">
+                        <div className="flex items-center gap-2 mb-2 shrink-0">
+                            <div className="w-6 h-6 bg-[#b3b3b3] rounded-full flex items-center justify-center text-black text-xs font-bold">
+                                ✕
+                            </div>
+                            <h2 className="text-lg font-bold text-white">Hidden Tracks</h2>
+                        </div>
+                        <div className="bg-[#282828] rounded-lg p-3 opacity-70 flex-1 overflow-y-auto custom-scrollbar">
+                            <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'glassmorphism' ? (
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="orb w-40 h-40 bg-green-500/20 top-0 left-0"></div>
+                <div className="orb w-40 h-40 bg-red-500/20 bottom-0 right-0"></div>
+                
+                <div className="text-center mb-4 relative z-10 shrink-0">
+                    <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">Analysis</h2>
+                    <div className="text-xs uppercase tracking-[0.2em] text-blue-200/70">Strengths & Weaknesses</div>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-4 relative z-10 min-h-0">
+                    <div className="glass-card p-4 border-l-4 border-l-green-400 flex-1 flex flex-col min-h-0">
+                        <div className="text-xs font-bold uppercase tracking-widest text-green-300 mb-2 flex items-center gap-2 shrink-0">
+                            <span className="text-lg">▲</span> Strengths
+                        </div>
+                        <div className="overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                            <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
+                        </div>
+                    </div>
+                    
+                    <div className="glass-card p-4 border-l-4 border-l-red-400 flex-1 flex flex-col min-h-0">
+                        <div className="text-xs font-bold uppercase tracking-widest text-red-300 mb-2 flex items-center gap-2 shrink-0">
+                            <span className="text-lg">▼</span> Weaknesses
+                        </div>
+                        <div className="overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                            <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'neobrutalism' ? (
+            <div className="flex flex-col h-full relative z-10 pt-2">
+                <div className="border-4 border-black bg-[#ff00ff] p-2 mb-2 shadow-[4px_4px_0_#000] rotate-[-1deg] shrink-0">
+                    <h2 className="text-3xl font-black uppercase leading-none text-white">SYSTEM<br/>CHECK</h2>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-3 min-h-0">
+                    <div className="bg-white border-4 border-black p-2 relative shadow-[4px_4px_0_#000] flex-1 flex flex-col min-h-0">
+                        <div className="absolute -top-3 -left-2 bg-[#ccff00] text-black border-2 border-black text-[10px] px-2 py-0.5 font-bold uppercase">PROS</div>
+                        <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 pt-2">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <div key={i} className="border-2 border-black bg-white p-2 flex gap-2 items-center shadow-[2px_2px_0_#000] shrink-0">
+                                    <span className="font-bold text-lg">{icons.buff}</span>
+                                    <span className="text-xs font-bold leading-tight">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    <div className="bg-black border-4 border-white p-2 relative shadow-[4px_4px_0_#000] text-white flex-1 flex flex-col min-h-0">
+                        <div className="absolute -top-3 -right-2 bg-[#ff00ff] text-black border-2 border-black text-[10px] px-2 py-0.5 font-bold uppercase">CONS</div>
+                        <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 pt-2">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <div key={i} className="border-2 border-white bg-black p-2 flex gap-2 items-center shadow-[2px_2px_0_#fff] shrink-0">
+                                    <span className="font-bold text-lg">{icons.debuff}</span>
+                                    <span className="text-xs font-bold leading-tight">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'naruto' ? (
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="text-center mb-6">
+                    <h2 className="font-['Shojumaru'] text-2xl">JUTSU & FLAWS</h2>
+                    <div className="text-[#ff6600] uppercase tracking-widest text-xs font-bold">Combat Analysis</div>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-6">
+                    <div className="bg-[#f4e4bc] border-2 border-black p-4 relative shadow-md rotate-1">
+                        <div className="absolute -top-3 -left-2 bg-[#ff6600] text-white text-xs px-2 py-1 font-bold uppercase border border-black">Secret Techniques</div>
+                        <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
+                    </div>
+                    
+                    <div className="bg-[#f4e4bc] border-2 border-black p-4 relative shadow-md rotate-[-1deg]">
+                        <div className="absolute -top-3 -right-2 bg-[#1a1a1a] text-white text-xs px-2 py-1 font-bold uppercase border border-black">Vulnerabilities</div>
+                        <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'jjk' ? (
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="text-center mb-6">
+                    <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">TECHNIQUE ANALYSIS</h2>
+                    <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Profile</div>
+                </div>
+                
+                <div className="flex-1 flex flex-col gap-6">
+                    <div className="bg-[#1a1a1a] border border-[#8a2be2] p-4 relative shadow-[0_0_10px_rgba(138,43,226,0.1)]">
+                        <div className="absolute -top-3 -left-2 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold uppercase border border-white">Innate Techniques</div>
+                        <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
+                    </div>
+                    
+                    <div className="bg-[#1a1a1a] border border-red-900 p-4 relative shadow-[0_0_10px_rgba(139,0,0,0.1)]">
+                        <div className="absolute -top-3 -right-2 bg-red-900 text-white text-xs px-2 py-1 font-bold uppercase border border-white">Heavenly Restriction</div>
+                        <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                    </div>
+                </div>
+            </div>
+        ) : (
+            <>
+                <div className="mb-6">
+                    <h2 className="month-title text-3xl">Traits</h2>
+                    <div className="subtitle">Buffs & Debuffs</div>
+                </div>
+                
+                <div className="mb-8">
+                    <h3 className="text-xs font-bold uppercase opacity-70 mb-3 border-b pb-1 inline-block">Strengths</h3>
+                    <RenderList items={data.swot?.strengths || []} icon={icons.buff} theme={themeId} />
+                </div>
+                
+                <div>
+                    <h3 className="text-xs font-bold uppercase opacity-70 mb-3 border-b pb-1 inline-block">Weaknesses</h3>
+                    <RenderList items={data.swot?.weaknesses || []} icon={icons.debuff} theme={themeId} />
+                </div>
+            </>
+        )}
     </div>
   );
 
   // 8. Finale
   slides.push(
     <div key="finale" className="slide cover flex flex-col w-[380px] h-[650px] p-8 shrink-0 justify-center items-center text-center">
-        <div className="year-tag mb-4">FINAL VERDICT</div>
-        <div className="text-2xl font-bold mb-8 italic">"{data.oneLineSummary}"</div>
-        <div className="w-16 h-1 bg-current mb-8"></div>
-        <div className="text-sm uppercase tracking-widest font-bold">See You In</div>
-        <div className="text-6xl font-black mt-2">{CURRENT_YEAR + 1}</div>
+        {themeId === 'spotify' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 w-full bg-gradient-to-b from-[#404040] to-[#121212]">
+                <div className="text-[#1DB954] font-black text-6xl mb-2">{CURRENT_YEAR + 1}</div>
+                <div className="text-white font-bold text-2xl mb-8">Pre-Save Now</div>
+                
+                <div className="w-64 h-64 bg-[#282828] shadow-2xl mb-8 flex items-center justify-center relative group cursor-pointer">
+                    <div className="text-[#b3b3b3] text-6xl group-hover:scale-110 transition-transform">?</div>
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="w-16 h-16 bg-[#1DB954] rounded-full flex items-center justify-center text-black text-3xl pl-1">▶</div>
+                    </div>
+                </div>
+                
+                <div className="px-6 py-3 bg-white text-black rounded-full font-bold text-sm uppercase tracking-widest hover:scale-105 transition-transform">
+                    Listen to Trailer
+                </div>
+            </div>
+        ) : themeId === 'glassmorphism' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 w-full">
+                <div className="orb w-96 h-96 bg-gradient-to-br from-blue-600/30 to-purple-600/30 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                
+                <div className="glass-card p-10 relative z-10 border border-white/20 shadow-[0_8px_32px_rgba(31,38,135,0.3)]">
+                    <div className="text-sm font-bold uppercase tracking-[0.3em] text-blue-200 mb-6">The Journey Continues</div>
+                    <h1 className="text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">
+                        {CURRENT_YEAR + 1}
+                    </h1>
+                    <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full mb-8"></div>
+                    <div className="text-xs font-medium text-white/60 uppercase tracking-widest">
+                        Loading Next Chapter...
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'neobrutalism' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 w-full">
+                <div className="border-4 border-black bg-[#ccff00] p-8 shadow-[8px_8px_0_#000] rotate-2 mb-8">
+                    <h1 className="text-6xl font-black uppercase leading-none">GAME<br/>OVER</h1>
+                </div>
+                <div className="bg-white border-4 border-black p-4 rotate-[-2deg] shadow-[4px_4px_0_#000]">
+                    <div className="font-mono font-bold text-xl">INSERT COIN</div>
+                    <div className="font-black text-4xl">{CURRENT_YEAR + 1}</div>
+                </div>
+                <div className="mt-12 bg-black text-white px-4 py-1 font-mono text-xs">
+                    SYSTEM SHUTDOWN
+                </div>
+            </div>
+        ) : themeId === 'naruto' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 w-full">
+                <div className="spiral-bg"></div>
+                <div className="text-4xl font-['Shojumaru'] mb-4">TO BE CONTINUED</div>
+                <div className="text-xl font-bold mb-8">IN {CURRENT_YEAR + 1}</div>
+                <div className="w-32 h-32 bg-[#ff6600] rounded-full flex items-center justify-center border-4 border-black shadow-[0_0_0_10px_rgba(255,102,0,0.3)]">
+                    <span className="text-6xl text-white font-black">火</span>
+                </div>
+                <div className="mt-12 font-bold uppercase tracking-widest text-xs">Will of Fire</div>
+            </div>
+        ) : themeId === 'jjk' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 w-full bg-black">
+                <div className="cursed-energy-bg"></div>
+                <div className="border-4 border-[#8a2be2] p-8 text-center relative z-10 bg-[#1a1a1a]/80 backdrop-blur-sm">
+                    <div className="text-6xl mb-4 animate-pulse">⬛</div>
+                    <h1 className="text-4xl font-black text-white mb-2 tracking-tighter">SEALED</h1>
+                    <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold mb-8">Prison Realm Activated</div>
+                    
+                    <div className="text-white text-lg font-bold">
+                        Releasing in {CURRENT_YEAR + 1}
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'bollywood' ? (
+            <div className="flex flex-col items-center justify-center h-full relative z-10 bg-black/80 w-full">
+                <div className="border-4 border-double border-white p-8 text-center">
+                    <h1 className="text-6xl font-serif text-white mb-4 tracking-widest">THE END</h1>
+                    <div className="text-[#ffd700] italic text-xl mb-8">Picture Abhi Baaki Hai...</div>
+                    <div className="text-white uppercase tracking-[0.5em] text-xs">See you in {CURRENT_YEAR + 1}</div>
+                </div>
+            </div>
+        ) : (
+            <>
+                <div className="year-tag mb-4">FINAL VERDICT</div>
+                <div className="text-2xl font-bold mb-8 italic">"{data.oneLineSummary}"</div>
+                <div className="w-16 h-1 bg-current mb-8"></div>
+                <div className="text-sm uppercase tracking-widest font-bold">See You In</div>
+                <div className="text-6xl font-black mt-2">{CURRENT_YEAR + 1}</div>
+                <div className="mt-12 opacity-50 text-xs uppercase tracking-[0.2em]">Generated by Recap AI</div>
+            </>
+        )}
     </div>
   );
 

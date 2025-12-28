@@ -1,6 +1,6 @@
 
 import { ThemeConfig } from './types';
-import { Sparkles, Terminal, BookOpen, Briefcase, Sword, Palette, Film, Skull, Coffee, Layers, Zap, Flame, Box, Anchor, Shield, LayoutGrid } from 'lucide-react';
+import { Sparkles, Terminal, BookOpen, Briefcase, Sword, Palette, Film, Skull, Coffee, Layers, Zap, Flame, Box, Anchor, Shield, LayoutGrid, Music } from 'lucide-react';
 
 export const MASTER_PROMPT = `Analyze my chat history/input from this year. Generate a personalized year recap in strict JSON format.
 Do not include markdown formatting (like \`\`\`json). Just return the raw JSON object.
@@ -169,6 +169,14 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
     description: 'Bold typography, grids, and primary colors.',
     colors: { bg: 'bg-gray-100', text: 'text-black', accent: 'text-red-600', secondary: 'text-blue-600' },
     icon: LayoutGrid,
+    isInstagramStyle: true
+  },
+  {
+    id: 'spotify',
+    name: 'Spotify Wrapped',
+    description: 'Dark mode, green accents, and playlist vibes.',
+    colors: { bg: 'bg-[#121212]', text: 'text-white', accent: 'text-[#1DB954]', secondary: 'text-[#B3B3B3]' },
+    icon: Music,
     isInstagramStyle: true
   }
 ];
