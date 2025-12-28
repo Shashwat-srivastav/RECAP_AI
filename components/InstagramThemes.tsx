@@ -309,13 +309,112 @@ const THEME_STYLES = `
     z-index: 0;
 }
 
-/* === THEME: AESTHETIC === */
-.theme-aesthetic .slide { background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); color: #2d3436; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; border: 1px solid #eee; }
-.theme-aesthetic .header { border-bottom: 1px solid #eee; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; }
-.theme-aesthetic .month-title { font-family: 'Playfair Display'; font-size: 2rem; font-weight: 700; color: #2d3436; margin-bottom: 5px; }
-.theme-aesthetic .item { border-bottom: 1px solid #f0f0f0; padding: 10px 0; display: flex; gap: 15px; align-items: center; color: #2d3436; font-weight: 500; font-size: 0.9rem; }
-.theme-aesthetic .stat-bar-fill { background: #a29bfe; }
-.theme-aesthetic .slide.cover { background: #fff; text-align: center; }
+/* === THEME: AESTHETIC (Soft/Coquette) === */
+.theme-aesthetic .slide { 
+    background: #fff0f5; /* Lavender Blush */
+    background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #5d4037; 
+    font-family: 'Cormorant Garamond', serif; 
+    position: relative; 
+    overflow: hidden; 
+    border: 8px solid #fff;
+    box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+}
+.theme-aesthetic .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+.theme-aesthetic .header { 
+    text-align: center;
+    margin-bottom: 20px; 
+    position: relative;
+    z-index: 1;
+}
+.theme-aesthetic .month-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.5rem; 
+    font-style: italic;
+    color: #d81b60; 
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+    margin-bottom: 5px; 
+}
+.theme-aesthetic .subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #880e4f;
+    background: #fff;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.05);
+}
+.theme-aesthetic .item { 
+    background: rgba(255,255,255,0.8); 
+    border: 1px solid #f8bbd0;
+    border-radius: 15px;
+    padding: 12px; 
+    display: flex; 
+    gap: 15px; 
+    align-items: center; 
+    color: #880e4f; 
+    font-weight: 600; 
+    font-size: 1.1rem; 
+    margin-bottom: 10px;
+    box-shadow: 2px 2px 10px rgba(216, 27, 96, 0.05);
+}
+.theme-aesthetic .stat-bar-bg { 
+    background: #fff; 
+    border: 1px solid #f48fb1;
+    height: 10px; 
+    border-radius: 5px;
+}
+.theme-aesthetic .stat-bar-fill { 
+    background: linear-gradient(90deg, #f48fb1, #f06292); 
+    border-radius: 5px;
+}
+.theme-aesthetic .slide.cover { 
+    background: #fce4ec; 
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.theme-aesthetic .polaroid-frame {
+    background: #fff;
+    padding: 15px 15px 50px 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: rotate(-3deg);
+    margin-bottom: 30px;
+    width: 280px;
+    position: relative;
+}
+.theme-aesthetic .tape {
+    width: 100px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    backdrop-filter: blur(2px);
+    border-left: 2px dashed rgba(0,0,0,0.1);
+    border-right: 2px dashed rgba(0,0,0,0.1);
+}
+.theme-aesthetic .sticker {
+    position: absolute;
+    font-size: 2rem;
+    filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+    z-index: 10;
+}
 
 /* === THEME: JJK === */
 .theme-jjk .slide { 
@@ -712,6 +811,7 @@ const getIcons = (t: string) => {
   if (t === 'friends') return { bullet: '☕', buff: '🎸', debuff: '🦖' };
   if (t === 'bollywood') return { bullet: '🎬', buff: '✨', debuff: '💔' };
   if (t === 'swiss') return { bullet: '■', buff: '+', debuff: '-' };
+  if (t === 'aesthetic') return { bullet: '🌸', buff: '✨', debuff: '☁️' };
   return { bullet: '•', buff: '✓', debuff: '✕' };
 };
 
@@ -791,6 +891,15 @@ const Header = ({ theme, title, number }: { theme: ThemeId, title: string, numbe
             <div className="month-title" style={{fontSize: '2rem'}}>{title}</div>
         </div>
         <div style={{fontSize: '3rem', color: '#1DB954', lineHeight: 0.5}}>•</div>
+      </div>
+    );
+  }
+
+  if (theme === 'aesthetic') {
+    return (
+      <div className="header">
+        <div className="month-title">{title}</div>
+        <div className="subtitle">Chapter {number}</div>
       </div>
     );
   }
@@ -977,6 +1086,33 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                            </div>
                        </div>
                    </div>
+               </div>
+           </div>
+       ) : themeId === 'aesthetic' ? (
+           /* AESTHETIC COVER */
+           <div className="flex flex-col h-full relative z-10 justify-center items-center">
+               <div className="sticker" style={{top: '20px', right: '20px', transform: 'rotate(15deg)'}}>✨</div>
+               <div className="sticker" style={{bottom: '40px', left: '20px', transform: 'rotate(-10deg)'}}>🌸</div>
+               
+               <div className="polaroid-frame">
+                   <div className="tape"></div>
+                   <div className="w-full aspect-[4/5] bg-[#f8bbd0] overflow-hidden mb-4 relative">
+                       {data.userImage ? (
+                           <img src={data.userImage} alt="User" className="w-full h-full object-cover sepia-[.2]" />
+                       ) : (
+                           <div className="w-full h-full flex items-center justify-center text-6xl text-white">🎀</div>
+                       )}
+                   </div>
+                   <div className="font-['Cormorant_Garamond'] text-2xl font-bold text-[#880e4f] italic">
+                       {data.username || "My Year"}
+                   </div>
+               </div>
+               
+               <div className="text-center mt-4">
+                   <h1 className="font-['Playfair_Display'] text-5xl italic text-[#d81b60] mb-2">
+                       {CURRENT_YEAR}
+                   </h1>
+                   <div className="subtitle">AESTHETIC RECAP</div>
                </div>
            </div>
        ) : themeId === 'glassmorphism' ? (
@@ -1304,6 +1440,26 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     </div>
                 </div>
             </div>
+        ) : themeId === 'aesthetic' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="flex-1 flex flex-col gap-2 relative z-10 min-h-0">
+                    <div className="item flex-col items-start bg-white/60 border-none shadow-sm flex-1 min-h-0 overflow-hidden">
+                        <div className="subtitle mb-1 shrink-0">THEN</div>
+                        <div className="font-['Cormorant_Garamond'] text-lg italic leading-relaxed overflow-y-auto custom-scrollbar pr-1">
+                            "{data.evolution?.from}"
+                        </div>
+                    </div>
+                    
+                    <div className="text-center text-xl text-[#f06292] shrink-0">🌸</div>
+                    
+                    <div className="item flex-col items-start bg-white border-2 border-[#f8bbd0] shadow-md transform rotate-1 flex-1 min-h-0 overflow-hidden">
+                        <div className="subtitle mb-1 shrink-0">NOW</div>
+                        <div className="font-['Cormorant_Garamond'] text-xl font-bold leading-relaxed text-[#880e4f] overflow-y-auto custom-scrollbar pr-1">
+                            "{data.evolution?.to}"
+                        </div>
+                    </div>
+                </div>
+            </div>
         ) : themeId === 'glassmorphism' ? (
             <div className="flex flex-col h-full justify-center items-center relative z-10">
                 <div className="orb w-48 h-48 bg-indigo-600 top-20 right-[-20px]"></div>
@@ -1542,6 +1698,42 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         )}
                     </div>
                 </div>
+            ) : themeId === 'aesthetic' ? (
+                <div className="flex flex-col h-full relative z-10">
+                    <div className="flex-1 flex flex-col gap-6 relative z-10">
+                        {p1 && (
+                            <div className="item flex-col items-start bg-white/80 border-none shadow-sm relative overflow-visible">
+                                <div className="absolute -top-3 -left-3 text-2xl transform -rotate-12">🎀</div>
+                                <div className="subtitle mb-1 text-[#f06292]">{p1.period}</div>
+                                <div className="font-['Cormorant_Garamond'] text-xl font-bold text-[#880e4f] mb-2">{p1.title}</div>
+                                <ul className="space-y-2 w-full">
+                                    {p1.points.map((point, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 text-sm text-[#4a4a4a]">
+                                            <span className="text-[#f48fb1] mt-1">♥</span>
+                                            <span className="font-['Playfair_Display']">{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        
+                        {p2 && (
+                            <div className="item flex-col items-start bg-white border-2 border-[#f8bbd0] shadow-md transform rotate-1 relative overflow-visible">
+                                <div className="absolute -right-2 -top-4 w-24 h-8 bg-[#f8bbd0]/30 transform rotate-3"></div>
+                                <div className="subtitle mb-1 text-[#f06292]">{p2.period}</div>
+                                <div className="font-['Cormorant_Garamond'] text-xl font-bold text-[#880e4f] mb-2">{p2.title}</div>
+                                <ul className="space-y-2 w-full">
+                                    {p2.points.map((point, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 text-sm text-[#4a4a4a]">
+                                            <span className="text-[#f48fb1] mt-1">♥</span>
+                                            <span className="font-['Playfair_Display']">{point}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
             ) : themeId === 'swiss' ? (
                 <div className="flex flex-col h-full relative z-10">
                     <div className="grid-bg"></div>
@@ -1726,6 +1918,22 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                         ))}
                     </div>
                 </div>
+            ) : themeId === 'aesthetic' ? (
+                <div className="flex flex-col h-full relative z-10">
+                    <div className="flex-1 flex flex-col gap-6 relative z-10">
+                        {data.biggestStruggles.map((s, i) => (
+                            <div key={i} className="item flex-col items-start bg-white border-2 border-[#f8bbd0] shadow-md transform rotate-1 relative overflow-visible">
+                                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#f06292] rounded-full flex items-center justify-center text-white font-bold shadow-sm">
+                                    {i+1}
+                                </div>
+                                <div className="font-['Cormorant_Garamond'] text-xl font-bold text-[#880e4f] mt-2">
+                                    {s}
+                                </div>
+                                <div className="absolute -bottom-2 -right-2 text-2xl transform rotate-12">✨</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             ) : themeId === 'swiss' ? (
                 <div className="flex flex-col h-full relative z-10">
                     <div className="grid-bg"></div>
@@ -1884,7 +2092,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">POWER LEVELS</h2>
                 <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Stats</div>
             </div>
-        ) : themeId === 'friends' ? null : (
+        ) : themeId === 'friends' || themeId === 'aesthetic' ? null : (
             <div className="mb-2">
                 <h2 className="month-title text-3xl">Power<br/>Levels</h2>
                 <div className="subtitle">Attributes</div>
@@ -1945,6 +2153,26 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                     <div className="text-center mt-4 text-2xl">
                         🍕 ☕ 🛋️
                     </div>
+                </div>
+            </div>
+        ) : themeId === 'aesthetic' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="flex-1 flex flex-col gap-6 relative z-10">
+                    {(data.stats || []).map((stat, i) => (
+                        <div key={i} className="item flex-col items-start bg-white/80 border-none shadow-sm relative overflow-visible">
+                            <div className="flex justify-between items-end w-full mb-2">
+                                <span className="font-['Cormorant_Garamond'] font-bold text-lg text-[#880e4f]">{stat.name}</span>
+                                <span className="font-['Playfair_Display'] text-[#f06292]">{stat.value}%</span>
+                            </div>
+                            <div className="h-3 w-full bg-[#fce4ec] rounded-full overflow-hidden border border-[#f8bbd0]">
+                                <div 
+                                    className="h-full bg-[#f48fb1] rounded-full" 
+                                    style={{width: `${stat.value}%`}}
+                                ></div>
+                            </div>
+                            <div className="absolute -right-2 -top-2 text-lg transform rotate-12">💖</div>
+                        </div>
+                    ))}
                 </div>
             </div>
         ) : themeId === 'swiss' ? (
@@ -2062,10 +2290,12 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   slides.push(
     <div key="obsessions" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
         <Header theme={themeId} title="Mindset" number={`0${slides.length}`} />
+        {['friends', 'aesthetic'].includes(themeId) ? null : (
         <div className="mb-6">
             <h2 className="month-title text-3xl">Deep<br/>Dive</h2>
             <div className="subtitle">Philosophy</div>
         </div>
+        )}
         
         {themeId === 'spotify' ? (
             <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-2">
@@ -2110,6 +2340,22 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                             Central Perk Vibes
                         </div>
                     </div>
+                </div>
+            </div>
+        ) : themeId === 'aesthetic' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="item flex-col items-center bg-white/90 border-2 border-[#f8bbd0] shadow-lg p-8 relative overflow-visible">
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 text-4xl">💌</div>
+                    <div className="text-4xl mb-4 text-[#f06292]">❝</div>
+                    <p className="font-['Cormorant_Garamond'] text-2xl italic leading-relaxed text-[#880e4f] mb-6">
+                        "{data.quote}"
+                    </p>
+                    <div className="w-12 h-1 bg-[#f48fb1] mx-auto rounded-full mb-4"></div>
+                    <div className="font-['Playfair_Display'] text-sm font-bold uppercase tracking-widest text-[#ad1457]">
+                        — {data.username || "Darling"}
+                    </div>
+                    <div className="absolute -bottom-4 -right-4 text-3xl transform rotate-12">🌹</div>
+                    <div className="absolute -top-4 -left-4 text-3xl transform -rotate-12">✨</div>
                 </div>
             </div>
         ) : themeId === 'swiss' ? (
@@ -2292,6 +2538,36 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                                 </li>
                             ))}
                         </ul>
+                    </div>
+                </div>
+            </div>
+        ) : themeId === 'aesthetic' ? (
+            <div className="flex flex-col h-full relative z-10">
+                <div className="flex-1 flex flex-col gap-6 relative z-10">
+                    <div className="item flex-col items-start bg-white/80 border-none shadow-sm relative overflow-visible">
+                        <div className="subtitle mb-2 text-[#f06292]">LOVES</div>
+                        <ul className="space-y-2 w-full">
+                            {(data.swot?.strengths || []).map((item, i) => (
+                                <li key={i} className="flex items-start gap-2 text-sm text-[#4a4a4a]">
+                                    <span className="text-[#f48fb1] mt-1">♥</span>
+                                    <span className="font-['Playfair_Display']">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="absolute -right-2 -top-2 text-lg transform rotate-12">🎀</div>
+                    </div>
+                    
+                    <div className="item flex-col items-start bg-white border-2 border-[#f8bbd0] shadow-md transform rotate-1 relative overflow-visible">
+                        <div className="subtitle mb-2 text-[#f06292]">LEARNINGS</div>
+                        <ul className="space-y-2 w-full">
+                            {(data.swot?.weaknesses || []).map((item, i) => (
+                                <li key={i} className="flex items-start gap-2 text-sm text-[#4a4a4a]">
+                                    <span className="text-[#f48fb1] mt-1">☁</span>
+                                    <span className="font-['Playfair_Display']">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="absolute -left-2 -bottom-2 text-lg transform -rotate-12">✨</div>
                     </div>
                 </div>
             </div>
@@ -2482,6 +2758,23 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                        <span className="friends-dot dot-blue"></span>
                        <span className="friends-dot dot-yellow"></span>
                     </div>
+                </div>
+            </div>
+        ) : themeId === 'aesthetic' ? (
+            <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
+                <div className="item flex-col items-center bg-white/90 border-2 border-[#f8bbd0] shadow-lg p-10 relative overflow-visible">
+                    <div className="font-['Playfair_Display'] text-sm font-bold uppercase tracking-[0.3em] text-[#f06292] mb-4">
+                        The Story Continues
+                    </div>
+                    <h1 className="font-['Cormorant_Garamond'] text-6xl font-bold mb-4 text-[#880e4f]">
+                        {CURRENT_YEAR + 1}
+                    </h1>
+                    <div className="w-24 h-1 bg-[#f48fb1] mx-auto rounded-full mb-6"></div>
+                    <div className="font-['Playfair_Display'] text-xs font-medium text-[#ad1457] uppercase tracking-widest">
+                        See you soon, love
+                    </div>
+                    <div className="absolute -bottom-6 -right-6 text-4xl transform rotate-12">💋</div>
+                    <div className="absolute -top-6 -left-6 text-4xl transform -rotate-12">💌</div>
                 </div>
             </div>
         ) : themeId === 'swiss' ? (
