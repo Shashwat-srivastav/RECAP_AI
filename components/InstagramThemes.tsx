@@ -2092,7 +2092,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 <h2 className="text-3xl font-black text-white mb-1 tracking-tighter">POWER LEVELS</h2>
                 <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold">Sorcerer Stats</div>
             </div>
-        ) : themeId === 'friends' || themeId === 'aesthetic' ? null : (
+        ) : themeId === 'friends' || themeId === 'aesthetic' || themeId === 'bollywood' ? null : (
             <div className="mb-2">
                 <h2 className="month-title text-3xl">Power<br/>Levels</h2>
                 <div className="subtitle">Attributes</div>
@@ -2243,14 +2243,14 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
                 </div>
             </div>
         ) : themeId === 'bollywood' ? (
-            <div className="flex flex-col h-full relative z-10 pt-10">
-                <div className="text-center mb-8">
+            <div className="flex flex-col h-full relative z-10 pt-4">
+                <div className="text-center mb-4 shrink-0">
                     <h2 className="month-title">BOX OFFICE</h2>
                     <div className="text-[#ffd700] uppercase tracking-widest text-xs">Records Broken</div>
                 </div>
-                <div className="flex flex-col gap-3">
+                <div className="flex-1 flex flex-col gap-3 min-h-0 overflow-y-auto custom-scrollbar pr-2">
                     {(data.stats || []).map((stat, i) => (
-                        <div key={i} className="flex items-center gap-4">
+                        <div key={i} className="flex items-center gap-4 shrink-0">
                             <div className="w-12 h-12 rounded-full bg-[#ffd700] flex items-center justify-center text-[#4a004a] font-black text-lg border-4 border-[#d32f2f] shadow-lg shrink-0">
                                 {stat.value}cr
                             </div>
