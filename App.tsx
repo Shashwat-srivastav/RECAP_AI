@@ -102,6 +102,23 @@ const App: React.FC = () => {
           />
         )}
       </main>
+
+      {step !== AppStep.RESULT && (
+        <div className="fixed bottom-6 right-6 z-40 transition-transform hover:-translate-y-1 hidden md:block">
+          <a 
+            href="https://www.producthunt.com/products/recap-ai-2?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-recap-ai-2" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            <img 
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1054948&theme=light&t=1766989664063" 
+              alt="Recap AI - Turn a year of AI chats into a cinematic recap | Product Hunt" 
+              width="250" 
+              height="54" 
+            />
+          </a>
+        </div>
+      )}
     </div>
   );
 };
