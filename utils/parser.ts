@@ -124,23 +124,56 @@ export interface RecapCheck {
 const NOT_FOUND_ERROR =
   "We couldn't find the recap data in that text. Copy the AI's whole reply. It should start with { and end with }.";
 
-/** Pull the JSON object out of an AI reply: fences, prose, smart quotes, trailing commas. */
+/* ---- Repairs for text copied out of chat apps (ChatGPT especially) ---- */
+
+/** Markdown-escaped characters like \_ \* \[ \# are not valid JSON escapes: drop the backslash. */
+const fixInvalidEscapes = (s: string) =>
+  s.replace(/\\(["\\/bfnrtu])|\\([\s\S])/g, (m, valid, other) => (valid ? m : other));
+
+/** JSON copied as an escaped string: {\"key\": \"value\",\n ...} → {"key": "value", ...} */
+const unescapeOnce = (s: string) =>
+  s.replace(/\\\\/g, '\u0000').replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/\\r/g, '').replace(/\u0000/g, '\\');
+
+const removeTrailingCommas = (s: string) => s.replace(/,(\s*[}\]])/g, '$1');
+
+const tryObject = (json: string): any | null => {
+  try {
+    const obj = JSON.parse(json);
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) return obj;
+    // The whole reply was a JSON *string* containing the object: parse it again.
+    if (typeof obj === 'string' && obj.trim().startsWith('{')) return tryObject(obj);
+  } catch { /* not this variant */ }
+  return null;
+};
+
+/**
+ * Pull the JSON object out of an AI reply. Handles code fences, prose around it,
+ * smart quotes, trailing commas, invisible characters, markdown backslash
+ * escapes (\_ \* \[) and double-escaped JSON (\" and literal \n).
+ */
 const extractJson = (raw: string): { obj: any; json: string } | null => {
   const text = raw
+    .replace(/[​-‍﻿]/g, '')       // zero-width chars
+    .replace(/ /g, ' ')                     // non-breaking spaces
     .replace(/```[a-zA-Z]*\s*/g, '')
     .replace(/[“”„‟″]/g, '"')
     .replace(/[‘’‚‛′]/g, "'");
+
+  // A reply that is one quoted JSON string ("{\"a\":1}") parses directly.
+  const whole = tryObject(text.trim());
+  if (whole) return { obj: whole, json: JSON.stringify(whole) };
+
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
   if (start === -1 || end <= start) return null;
   const slice = text.slice(start, end + 1);
-  const candidates = [slice, slice.replace(/,(\s*[}\]])/g, '$1')];
-  for (const json of candidates) {
-    try {
-      const obj = JSON.parse(json);
-      if (obj && typeof obj === 'object' && !Array.isArray(obj)) return { obj, json };
-    } catch {
-      /* try next */
+
+  const bases = [slice];
+  if (/\\"/.test(slice)) bases.push(unescapeOnce(slice), unescapeOnce(unescapeOnce(slice)));
+  for (const base of bases) {
+    for (const json of [base, removeTrailingCommas(base), fixInvalidEscapes(base), removeTrailingCommas(fixInvalidEscapes(base))]) {
+      const obj = tryObject(json);
+      if (obj) return { obj, json: JSON.stringify(obj) };
     }
   }
   return null;
