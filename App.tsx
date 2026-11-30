@@ -8,6 +8,7 @@ import { RecapData, ThemeId, AppStep } from './types';
 import { Sparkles, Hexagon } from 'lucide-react';
 import { decodeState } from './utils/urlState';
 import Snowfall from './components/Snowfall';
+import { recommendThemes } from './utils/recommend';
 
 const App: React.FC = () => {
   const [step, setStep] = useState<AppStep>(AppStep.PROMPT);
@@ -32,6 +33,9 @@ const App: React.FC = () => {
 
   const handleRecapParsed = (data: RecapData) => {
     setRecapData(data);
+    // Preselect the best match so the picker never starts empty (user can change it).
+    const best = recommendThemes(data)[0];
+    if (best) setTheme(best.id);
     setStep(AppStep.THEME);
   };
 
@@ -86,6 +90,7 @@ const App: React.FC = () => {
 
         {step === AppStep.THEME && recapData && (
           <ThemeSelector 
+            data={recapData}
             currentTheme={theme}
             onSelect={handleThemeSelected}
             onNext={handleFinalize}

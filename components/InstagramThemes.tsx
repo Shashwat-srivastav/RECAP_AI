@@ -7,6 +7,12 @@ import { chunkList, paginateTimeline, paginateSwot, slideNumber, shortenForSlide
 interface Props {
   data: RecapData;
   themeId: ThemeId;
+  /** Render only the first N slides (theme picker thumbnails). */
+  maxSlides?: number;
+  /** No outer padding/large gaps (used inside previews). */
+  compact?: boolean;
+  /** Set false when <InstagramThemeStyles /> is already on the page. */
+  withStyles?: boolean;
 }
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -1329,7 +1335,7 @@ const RadarChart = ({ stats, color }: { stats: { name: string; value: number }[]
   );
 };
 
-const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => {
+const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSlides, compact = false, withStyles = true }) => {
   // Single-string fields can't spill onto another slide, so show a carousel-length
   // version (full sentence when it fits, otherwise cut at a word with an ellipsis).
   const data = useMemo<RecapData>(() => ({
@@ -1356,7 +1362,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
     const t1 = window.setTimeout(refit, 300);
     const t2 = window.setTimeout(refit, 1200);
     return () => { cancelled = true; window.clearTimeout(t1); window.clearTimeout(t2); };
-  }, [data, themeId]);
+  }, [data, themeId, maxSlides]);
 
   const icons = getIcons(themeId);
   const fullData = data;
@@ -3801,12 +3807,15 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
 
   return (
     <div ref={rootRef} className={`instagram-theme-root theme-${themeId} ig-theme-container`}>
-      <style>{THEME_STYLES}</style>
-      <div className="carousel-container">
-        {slides}
+      {withStyles && <style>{THEME_STYLES}</style>}
+      <div className="carousel-container" style={compact ? { padding: 0, gap: 16 } : undefined}>
+        {maxSlides ? slides.slice(0, maxSlides) : slides}
       </div>
     </div>
   );
 };
+
+/** Theme CSS on its own, so many thumbnails can share one copy. */
+export const InstagramThemeStyles: React.FC = () => <style>{THEME_STYLES}</style>;
 
 export default InstagramThemeRenderer;
