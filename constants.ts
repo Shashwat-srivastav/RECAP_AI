@@ -2,40 +2,80 @@
 import { ThemeConfig } from './types';
 import { Sparkles, Terminal, BookOpen, Briefcase, Sword, Palette, Film, Skull, Coffee, Layers, Zap, Flame, Box, Anchor, Shield, LayoutGrid, Music, Wand, Scroll } from 'lucide-react';
 
-export const MASTER_PROMPT = `Analyze my chat history/input from this year. Generate a personalized year recap in strict JSON format.
-Do not include markdown formatting (like \`\`\`json). Just return the raw JSON object.
+export const MASTER_PROMPT = `# YEAR RECAP: HONEST, MODEST, CAROUSEL-READY
 
-Structure the JSON exactly like this:
+ROLE
+Act as a careful analyst reviewing my year, then as a warm, grounded editor who turns that analysis into an Instagram carousel. Analyse rigorously; write briefly and kindly.
+
+1. ANALYSE (internally, do not output)
+Use all accessible conversations, documents and stated goals from this year. Build a private, dated evidence ledger covering career, research, competitions, skills, education, finances, creative work and setbacks. Then:
+- Separate facts from plans. Status words must be exact: Awarded, Accepted, Finalist, Submitted, Rejected, In progress, Planned.
+- Use the latest correction when facts conflict. Never inflate ranks, venues or publication status.
+- Do not assign events to months without evidence.
+- Find the defining theme, the turning point, the biggest win, the hardest stretch and what I learned from it.
+
+2. ABSTRACT FOR THE CAROUSEL
+Each field is a caption on a 380x650 slide, not a report paragraph.
+- Compress: one idea per item. Name the outcome, not the backstory.
+- Drop dates, IDs, scores, salaries, money amounts, URLs, and other people's names unless the number IS the story (e.g. "1 of 6 awards").
+- Prefer the headline over the footnote: "NeurIPS poster, sole author" beats a full paper title.
+- Keep anything private (salary, visa issues, family, health) out unless I clearly want it public.
+
+3. TONE: REAL, BUT MODEST
+This will be posted publicly. Most people only flex online; this should feel honest and human instead, but never harsh.
+- Truth first: every claim must be real and correctly stated (no inflated ranks, venues or results). Do not invent wins to fill space.
+- Modest, not boastful: state wins plainly and let them speak. No hype words (crushed, legendary, insane, elite, game-changer), no comparisons to others.
+- Kind, not clinical: write like a thoughtful friend looking back with me, not an auditor. No scorecards of failure ("203 rejections", "0 of 26"), no labels like "overstated", "inflated" or "fabricated".
+- Setbacks as lessons: biggestStruggles name the hard part and, where it fits, what it taught (e.g. "Lots of rejections, learned to prepare deeper").
+- Weaknesses as growth edges: phrase swot.weaknesses as what I'm working on next (e.g. "Learning to focus on fewer bets"), not character flaws.
+- Small wins count: a submission, a first paper, steady effort or consistency are worth showing, labelled honestly as what they are.
+- Warm ending: evolution.to, mindsetEvolution and the quote should feel grounded and hopeful, not like a performance review.
+
+4. HARD LENGTH LIMITS (characters include spaces, counts are exact ranges)
+- oneLineSummary: 4-7 words, max 45 chars
+- yearOverview: 2 short sentences, max 220 chars
+- quote: original, max 90 chars, never attributed to a real person
+- evolution.from / evolution.to: max 110 chars each
+- mindsetEvolution: max 140 chars
+- coreThemes: 3-5 items, max 40 chars each (a label, not an explanation)
+- biggestWins: 3-5 items, max 80 chars each
+- biggestStruggles: 2-4 items, max 70 chars each
+- skillsGained: 3-6 items, max 40 chars each
+- stats: exactly these 6 names, value 0-100, honest and fair (roughly 55-95; neither flattering nor punishing)
+- timeline: exactly 4 periods; title max 28 chars; 2-3 points each, max 75 chars per point
+- swot.strengths / swot.weaknesses: 3-4 items each, max 70 chars each
+If something important doesn't fit, choose. Do not exceed a limit to squeeze it in.
+
+5. OUTPUT
+Return one valid JSON object only: no markdown, no code fences, no commentary. Use exactly this schema:
 {
-  "oneLineSummary": "A short, punchy 5-7 word tagline for the year.",
-  "yearOverview": "A 2-sentence summary of the entire year.",
-  "quote": "A short, defining quote for the year.",
-  "evolution": {
-    "from": "The person at the start of the year (1 sentence)",
-    "to": "The person at the end of the year (1 sentence)"
-  },
-  "coreThemes": ["Theme 1", "Theme 2", "Theme 3"],
-  "biggestWins": ["Win 1", "Win 2", "Win 3"],
-  "skillsGained": ["Skill 1", "Skill 2", "Skill 3"],
+  "oneLineSummary": "",
+  "yearOverview": "",
+  "quote": "",
+  "evolution": { "from": "", "to": "" },
+  "mindsetEvolution": "",
+  "coreThemes": [""],
+  "biggestWins": [""],
+  "biggestStruggles": [""],
+  "skillsGained": [""],
   "stats": [
-    { "name": "Ambition", "value": 85 },
-    { "name": "Resilience", "value": 90 },
-    { "name": "Creativity", "value": 75 },
-    { "name": "Discipline", "value": 60 },
-    { "name": "Social", "value": 50 },
-    { "name": "Energy", "value": 80 }
+    { "name": "Ambition", "value": 0 },
+    { "name": "Resilience", "value": 0 },
+    { "name": "Creativity", "value": 0 },
+    { "name": "Discipline", "value": 0 },
+    { "name": "Social", "value": 0 },
+    { "name": "Energy", "value": 0 }
   ],
   "timeline": [
-    { "period": "Jan - Mar", "title": "The Beginning", "points": ["Point 1", "Point 2"] },
-    { "period": "Apr - Jun", "title": "The Grind", "points": ["Point 1", "Point 2"] },
-    { "period": "Jul - Sep", "title": "The Breakthrough", "points": ["Point 1", "Point 2"] },
-    { "period": "Oct - Dec", "title": "The Finale", "points": ["Point 1", "Point 2"] }
+    { "period": "Jan - Mar", "title": "", "points": [""] },
+    { "period": "Apr - Jun", "title": "", "points": [""] },
+    { "period": "Jul - Sep", "title": "", "points": [""] },
+    { "period": "Oct - Dec", "title": "", "points": [""] }
   ],
-  "swot": {
-    "strengths": ["Strength 1", "Strength 2"],
-    "weaknesses": ["Weakness 1", "Weakness 2"]
-  }
+  "swot": { "strengths": [""], "weaknesses": [""] }
 }
+
+Before returning, check every string against its limit and shorten any that are over. Then reread it as if a friend posted it: true, modest, kind. Soften anything that sounds like bragging or like an audit.
 `;
 
 export const THEMES: (ThemeConfig & { icon: any })[] = [

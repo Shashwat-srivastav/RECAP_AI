@@ -30,10 +30,10 @@ export const parseRecap = (rawText: string): RecapData => {
       from: asString(data.evolution?.from),
       to: asString(data.evolution?.to)
     },
-    coreThemes: asArray(data.coreThemes).map(asString).filter(Boolean).slice(0, 5),
-    biggestWins: asArray(data.biggestWins).map(asString).filter(Boolean).slice(0, 5),
-    biggestStruggles: asArray(data.biggestStruggles || []).map(asString).filter(Boolean),
-    skillsGained: asArray(data.skillsGained).map(asString).filter(Boolean).slice(0, 5),
+    coreThemes: asArray(data.coreThemes).map(asString).filter(Boolean).slice(0, 12),
+    biggestWins: asArray(data.biggestWins).map(asString).filter(Boolean).slice(0, 12),
+    biggestStruggles: asArray(data.biggestStruggles || []).map(asString).filter(Boolean).slice(0, 12),
+    skillsGained: asArray(data.skillsGained).map(asString).filter(Boolean).slice(0, 12),
     mindsetEvolution: asString(data.mindsetEvolution) || "",
     stats: asArray(data.stats).map((s: any) => ({
       name: asString(s.name) || "Stat",
@@ -42,11 +42,11 @@ export const parseRecap = (rawText: string): RecapData => {
     timeline: asArray(data.timeline).map((t: any) => ({
       period: asString(t.period) || "Period",
       title: asString(t.title) || "Chapter",
-      points: asArray(t.points).map(asString).filter(Boolean)
+      points: asArray(t.points).map(asString).filter(Boolean).slice(0, 12)
     })).filter((t: any) => t.points.length > 0).slice(0, 6),
     swot: {
-      strengths: asArray(data.swot?.strengths).map(asString).filter(Boolean).slice(0, 4),
-      weaknesses: asArray(data.swot?.weaknesses).map(asString).filter(Boolean).slice(0, 4)
+      strengths: asArray(data.swot?.strengths).map(asString).filter(Boolean).slice(0, 10),
+      weaknesses: asArray(data.swot?.weaknesses).map(asString).filter(Boolean).slice(0, 10)
     }
   };
 

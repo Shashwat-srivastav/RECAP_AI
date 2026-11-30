@@ -1,6 +1,8 @@
 
-import React from 'react';
+import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { RecapData, ThemeId } from '../types';
+import { fitSlides } from '../utils/fitSlides';
+import { chunkList, paginateTimeline, paginateSwot, slideNumber, shortenForSlide } from '../utils/paginate';
 
 interface Props {
   data: RecapData;
@@ -15,6 +17,12 @@ const THEME_STYLES = `
 /* GLOBAL RESET FOR THEMES */
 .ig-theme-container { font-size: 16px; line-height: 1.5; color: #fff; }
 .ig-theme-container * { box-sizing: border-box; }
+/* Keep AI text inside the fixed 380x650 slide (auto-fit shrinks it; this is the safety net) */
+.ig-theme-container .slide { overflow: hidden; }
+/* Single-line ellipsis would hide AI text; let it wrap instead (auto-fit sizes it). */
+.ig-theme-container .slide .truncate { white-space: normal; text-overflow: clip; }
+/* Last resort, applied by fitSlides only when shrinking alone can't fit a long word. */
+.ig-theme-container .slide.fit-wrap, .ig-theme-container .slide.fit-wrap * { overflow-wrap: anywhere; }
 .carousel-container { display: flex; gap: 40px; padding: 40px 20px; min-width: min-content; }
 
 /* UTILS */
@@ -1271,9 +1279,38 @@ const RadarChart = ({ stats, color }: { stats: { name: string; value: number }[]
   );
 };
 
-const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
+const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => {
+  // Single-string fields can't spill onto another slide, so show a carousel-length
+  // version (full sentence when it fits, otherwise cut at a word with an ellipsis).
+  const data = useMemo<RecapData>(() => ({
+    ...rawData,
+    evolution: {
+      from: shortenForSlide(rawData.evolution?.from, 170),
+      to: shortenForSlide(rawData.evolution?.to, 170),
+    },
+    quote: shortenForSlide(rawData.quote, 160),
+    mindsetEvolution: shortenForSlide(rawData.mindsetEvolution, 220),
+  }), [rawData]);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Shrink text on any slide whose content doesn't fit its fixed frame.
+  // Re-run once web fonts finish loading, since they change text metrics.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let cancelled = false;
+    const refit = () => { if (!cancelled && rootRef.current) fitSlides(rootRef.current); };
+    refit();
+    document.fonts?.ready.then(refit);
+    // Tailwind's CDN build injects styles asynchronously; fit again once it has.
+    const t1 = window.setTimeout(refit, 300);
+    const t2 = window.setTimeout(refit, 1200);
+    return () => { cancelled = true; window.clearTimeout(t1); window.clearTimeout(t2); };
+  }, [data, themeId]);
+
   const icons = getIcons(themeId);
-  const slides = [];
+  const fullData = data;
+  const slides: React.ReactNode[] = [];
   
   // Theme specific colors for charts
   const getThemeColor = () => {
@@ -2041,18 +2078,54 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
     </div>
   );
 
+  // 2b. Wins / Highlights: the year's proudest moments, in each theme's own list style.
+  const WINS_TITLES: Partial<Record<ThemeId, [string, string]>> = {
+    sololeveling: ['Quests Cleared', 'Achievements'],
+    hunter: ['Quests Cleared', 'Achievements'],
+    spotify: ['Top Tracks', 'Your year on repeat'],
+    naruto: ['Missions Complete', 'Ninja way'],
+    onepiece: ['Treasures Found', 'Along the voyage'],
+    pokemon: ['Badges Earned', 'Trainer card'],
+    harrypotter: ['House Points', 'Earned this year'],
+    bollywood: ['Hit Songs', 'Chartbusters'],
+    friends: ['The One With the Wins', 'Highlights'],
+    jjk: ['Grade Ups', 'Milestones'],
+    demonslayer: ['Forms Mastered', 'Milestones'],
+    suits: ['Cases Closed', 'Highlights'],
+    shinchan: ['Yay Moments', 'Highlights'],
+    aesthetic: ['Little Wins', 'Soft highlights'],
+  };
+  const [winsTitle, winsSub] = WINS_TITLES[themeId] ?? ['Proud Moments', 'This year'];
+  if (fullData.biggestWins && fullData.biggestWins.length > 0) {
+    chunkList(fullData.biggestWins).forEach((winChunk, pageIdx) => {
+      slides.push(
+        <div key={`wins-${pageIdx}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0 relative">
+          <Header theme={themeId} title="Highlights" number={slideNumber(slides.length)} />
+          <div className="mb-4 shrink-0">
+            <h2 className="month-title text-3xl leading-tight">{winsTitle}{pageIdx > 0 ? ' (cont.)' : ''}</h2>
+            <div className="subtitle opacity-70">{winsSub}</div>
+          </div>
+          <div className="flex-1 min-h-0">
+            <RenderList items={winChunk} icon={icons.buff} theme={themeId} />
+          </div>
+        </div>
+      );
+    });
+  }
+
   // 3. Timeline Slides
   const safeTimeline = data.timeline && data.timeline.length > 0 ? data.timeline : [
       { period: 'Jan - Mar', title: 'The Start', points: data.coreThemes?.slice(0,2) || ['Started the journey'] },
       { period: 'Apr - Jun', title: 'Building', points: data.biggestWins?.slice(0,2) || ['Kept going'] }
   ];
 
-  for(let i = 0; i < safeTimeline.length; i += 2) {
-    const p1 = safeTimeline[i];
-    const p2 = safeTimeline[i+1];
+  // Long periods are split across slides ("(cont.)"); short ones share a slide.
+  const timelinePages = paginateTimeline(safeTimeline);
+  for (let i = 0; i < timelinePages.length; i++) {
+    const [p1, p2] = timelinePages[i];
     slides.push(
         <div key={`timeline-${i}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0 relative">
-            <Header theme={themeId} title="Timeline" number={`0${2 + Math.floor(i/2)}`} />
+            <Header theme={themeId} title="Timeline" number={slideNumber(slides.length)} />
             
             {/* Dashed Line for One Piece */}
             {themeId === 'onepiece' && (
@@ -2367,10 +2440,12 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   }
 
   // 4. Boss Fights (Struggles)
-  if (data.biggestStruggles && data.biggestStruggles.length > 0) {
+  if (fullData.biggestStruggles && fullData.biggestStruggles.length > 0) {
+    chunkList(fullData.biggestStruggles).forEach((struggleChunk, pageIdx) => {
+      const data = { ...fullData, biggestStruggles: struggleChunk };
       slides.push(
-        <div key="struggles" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
-            <Header theme={themeId} title="Challenges" number={`0${slides.length}`} />
+        <div key={`struggles-${pageIdx}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
+            <Header theme={themeId} title="Challenges" number={slideNumber(slides.length)} />
             
             {themeId === 'spotify' ? (
                 <div className="flex flex-col h-full relative z-10 pt-2">
@@ -2638,12 +2713,13 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
             )}
         </div>
       );
+    });
   }
 
   // 5. Stats
   slides.push(
     <div key="stats" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
-        <Header theme={themeId} title={themeId === 'naruto' ? 'Chakra' : themeId === 'jjk' ? 'Cursed Energy' : "Stats"} number={`0${slides.length}`} />
+        <Header theme={themeId} title={themeId === 'naruto' ? 'Chakra' : themeId === 'jjk' ? 'Cursed Energy' : "Stats"} number={slideNumber(slides.length)} />
         
         {themeId === 'naruto' ? (
              <div className="mb-2 text-center relative z-10">
@@ -2922,7 +2998,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   // 6. Obsessions / Mindset
   slides.push(
     <div key="obsessions" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
-        <Header theme={themeId} title="Mindset" number={`0${slides.length}`} />
+        <Header theme={themeId} title="Mindset" number={slideNumber(slides.length)} />
         {['friends', 'aesthetic'].includes(themeId) ? null : (
         <div className="mb-6">
             <h2 className="month-title text-3xl">Deep<br/>Dive</h2>
@@ -3155,9 +3231,11 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   );
 
   // 7. SWOT
+  paginateSwot(fullData.swot?.strengths || [], fullData.swot?.weaknesses || []).forEach((swotPage, pageIdx) => {
+  const data = { ...fullData, swot: swotPage };
   slides.push(
-    <div key="swot" className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
-        <Header theme={themeId} title="Analysis" number={`0${slides.length}`} />
+    <div key={`swot-${pageIdx}`} className="slide flex flex-col w-[380px] h-[650px] p-8 shrink-0">
+        <Header theme={themeId} title="Analysis" number={slideNumber(slides.length)} />
         
         {themeId === 'spotify' ? (
             <div className="flex flex-col h-full relative z-10 pt-2">
@@ -3490,6 +3568,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
         )}
     </div>
   );
+  });
 
   // 8. Finale
   slides.push(
@@ -3628,7 +3707,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data, themeId }) => {
   );
 
   return (
-    <div className={`instagram-theme-root theme-${themeId} ig-theme-container`}>
+    <div ref={rootRef} className={`instagram-theme-root theme-${themeId} ig-theme-container`}>
       <style>{THEME_STYLES}</style>
       <div className="carousel-container">
         {slides}
