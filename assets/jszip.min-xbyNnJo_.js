@@ -1,0 +1,1 @@
+import{g as r}from"./react-vendor-uS-d4TUT.js";import{r as e}from"./jszip-DOY8O-_2.js";var o=e();const t=r(o),s=Object.freeze(Object.defineProperty({__proto__:null,default:t},Symbol.toStringTag,{value:"Module"}));export{s as j};

@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300;400;500;600;900&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Rozha+One&family=Poppins:wght@400;600;700;800&family=Rye&family=Gloria+Hallelujah&family=Outfit:wght@300;500;700;900&family=Rock+Salt&family=Shojumaru&family=Bangers&family=Kosugi+Maru&family=Saira+Stencil+One&family=Exo+2:wght@400;600;800&family=Orbitron:wght@500;600;700;900&family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Potta+One&family=Reggae+One&family=Shippori+Mincho:wght@400;700&family=Yuji+Mai&family=Roboto+Slab:wght@400;700;900&family=Press+Start+2P&family=Chewy&display=swap" rel="stylesheet">
+    <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300;400;500;600;900&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Rozha+One&family=Poppins:wght@400;600;700;800&family=Rye&family=Gloria+Hallelujah&family=Outfit:wght@300;500;700;900&family=Rock+Salt&family=Shojumaru&family=Bangers&family=Kosugi+Maru&family=Saira+Stencil+One&family=Exo+2:wght@400;600;800&family=Orbitron:wght@500;600;700;900&family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Potta+One&family=Reggae+One&family=Shippori+Mincho:wght@400;700&family=Yuji+Mai&family=Roboto+Slab:wght@400;700;900&family=Press+Start+2P&family=Chewy&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
@@ -51,17 +51,55 @@
         --bg-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
       }
       
+      /* ===== APP DESIGN SYSTEM: Retro Web-Slinger comic + a pinch of Doomsday =====
+         cx-* = comic panels/buttons/type, dd-* = dark steel + green-glow accents. */
+      :root {
+        --ink: #111111; --paper: #f6ecd2; --red: #d62828; --blue: #1c3f94;
+        --yellow: #ffd60a; --steel: #0b0f14; --glow: #7cffa0;
+      }
       body {
-        background-color: #fafafa;
-        background-image: var(--bg-noise);
-        color: #111;
+        background: radial-gradient(rgba(214,40,40,0.11) 1.3px, transparent 1.5px) 0 0 / 12px 12px, var(--paper);
+        color: var(--ink);
+        font-family: 'Poppins', 'Inter', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
+      .cx-title { font-family: 'Bangers', cursive; color: var(--red); text-shadow: 3px 3px 0 var(--blue); letter-spacing: 1px; line-height: 1; }
+      .cx-kicker { font-family: 'Bangers', cursive; letter-spacing: 1.5px; color: var(--blue); }
+      .cx-panel { background: #fff; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--blue); }
+      .cx-panel-red { box-shadow: 6px 6px 0 var(--red); }
+      .cx-caption { display: inline-block; background: var(--yellow); border: 2px solid var(--ink); padding: 2px 10px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; transform: rotate(-1.5deg); }
+      .cx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.6rem 1.25rem;
+        font-family: 'Bangers', cursive; font-size: 1.2rem; letter-spacing: 1px; line-height: 1;
+        border: 3px solid var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 var(--ink);
+        transition: transform 0.08s ease, box-shadow 0.08s ease; cursor: pointer; user-select: none; text-decoration: none; }
+      .cx-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+      .cx-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+      .cx-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+      .cx-btn-primary { background: var(--red); color: #fff; }
+      .cx-btn-yellow { background: var(--yellow); color: var(--ink); }
+      .cx-btn-ghost { background: #fff; color: var(--ink); }
+      .cx-btn-dark { background: var(--steel); color: var(--glow); }
+      .cx-link { font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+      .cx-bubble { position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 0.9rem 1.1rem; }
+      .cx-bubble::after { content: ''; position: absolute; left: 28px; bottom: -14px; width: 22px; height: 14px; background: #fff;
+        border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: skewX(-35deg); }
+      .cx-burst { font-family: 'Bangers', cursive; background: var(--yellow); color: var(--red); padding: 16px 24px;
+        clip-path: polygon(50% 0,61% 22%,85% 10%,77% 35%,100% 45%,78% 58%,90% 85%,63% 74%,50% 100%,38% 74%,10% 88%,22% 58%,0 45%,23% 35%,14% 10%,38% 22%); }
+      .cx-input { width: 100%; background: #fffdf5; border: 3px solid var(--ink); border-radius: 6px; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+      .cx-input:focus { outline: none; box-shadow: 0 0 0 3px var(--glow), 6px 6px 0 var(--blue); }
+      .cx-chip { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 700; background: #fff; }
+      /* Doomsday accents */
+      .dd-bar { background: linear-gradient(180deg, #0b0f14, #121a14); color: #e8efe6; border-bottom: 2px solid var(--glow); box-shadow: 0 0 18px rgba(124,255,160,0.35); }
+      .dd-label { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--glow); }
+      .dd-stage { background: radial-gradient(circle at 50% 0%, rgba(124,255,160,0.14), transparent 60%), linear-gradient(160deg, #0b0f14, #121a14); border: 3px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--red); }
+      .dd-ok { color: #15803d; } .dd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); display: inline-block; }
+      :focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
       ::selection {
-        background: #111;
-        color: #fff;
+        background: var(--yellow);
+        color: var(--ink);
       }
 
       /* Custom Scrollbar - Slim & Minimal */
@@ -118,11 +156,10 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/RECAP_AI/assets/index-B-ry4jpy.js"></script>
+  <script type="module" crossorigin src="/RECAP_AI/assets/index-DM9Ulaah.js"></script>
   <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/react-vendor-uS-d4TUT.js">
-  <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/html-to-image-Br7REqB6.js">
-  <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/jspdf-BHtGMvuM.js">
-  <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/jszip-DOY8O-_2.js">
+  <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/jspdf-BPLsLcTt.js">
+  <link rel="modulepreload" crossorigin href="/RECAP_AI/assets/html-to-image-kWvjCzYQ.js">
 </head>
   <body>
     <div id="root"></div>
