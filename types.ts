@@ -53,6 +53,8 @@ export type ThemeId =
   | 'spotify'
   | 'pokemon'
   | 'shinchan'
+  | 'webslinger'
+  | 'doomsday'
   ;
 
 export interface ThemeConfig {

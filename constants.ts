@@ -243,6 +243,22 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
     colors: { bg: 'bg-yellow-400', text: 'text-red-600', accent: 'text-blue-500', secondary: 'text-green-500' },
     icon: Box,
     isInstagramStyle: true
+  },
+  {
+    id: 'webslinger',
+    name: 'Retro Web-Slinger',
+    description: '60s comic-book issue: halftone dots, red & blue panels, POW captions.',
+    colors: { bg: 'bg-red-600', text: 'text-white', accent: 'text-yellow-300', secondary: 'text-blue-800' },
+    icon: Zap,
+    isInstagramStyle: true
+  },
+  {
+    id: 'doomsday',
+    name: 'Doomsday Protocol',
+    description: 'Dark cinematic team-up: armored steel, cosmic green glow, threat readouts.',
+    colors: { bg: 'bg-zinc-950', text: 'text-zinc-100', accent: 'text-green-400', secondary: 'text-zinc-400' },
+    icon: Shield,
+    isInstagramStyle: true
   }
 ];
 

@@ -607,6 +607,54 @@ const THEME_STYLES = `
     color: #fff; 
 }
 
+/* === THEME: RETRO WEB-SLINGER (original 60s comic-book style) === */
+.theme-webslinger .slide {
+    background: radial-gradient(rgba(214,40,40,0.16) 1.4px, transparent 1.6px) 0 0 / 9px 9px, #f6ecd2;
+    border: 5px solid #111; color: #111; font-family: 'Poppins', sans-serif; position: relative;
+    box-shadow: 8px 8px 0 #1c3f94;
+}
+.theme-webslinger .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #111; padding-bottom: 8px; margin-bottom: 16px; }
+.theme-webslinger .year-tag { font-family: 'Bangers', cursive; font-size: 1.05rem; letter-spacing: 1.5px; background: #d62828; color: #fff; border: 3px solid #111; padding: 1px 10px; transform: skew(-8deg); display: inline-block; }
+.theme-webslinger .month-title { font-family: 'Bangers', cursive; font-size: 2.5rem; line-height: 1; letter-spacing: 1px; color: #d62828; text-shadow: 3px 3px 0 #1c3f94; }
+.theme-webslinger .subtitle { display: inline-block; background: #ffd60a; border: 2px solid #111; padding: 1px 8px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; transform: rotate(-2deg); margin-top: 4px; }
+.theme-webslinger .item { background: #fff; border: 3px solid #111; box-shadow: 4px 4px 0 #1c3f94; padding: 8px 10px; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.theme-webslinger .item:nth-child(even) { box-shadow: 4px 4px 0 #d62828; }
+.theme-webslinger .comparison-box { background: #fff; border: 3px solid #111 !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #d62828; }
+.theme-webslinger .stat-bar-bg { background: #fff; border: 2px solid #111; height: 14px; border-radius: 0; }
+.theme-webslinger .stat-bar-fill { background: repeating-linear-gradient(45deg, #d62828 0 6px, #a91d1d 6px 12px); }
+.theme-webslinger .slide.cover {
+    background:
+      repeating-radial-gradient(circle at 50% 42%, transparent 0 34px, rgba(0,0,0,0.28) 34px 36px),
+      repeating-conic-gradient(from 0deg at 50% 42%, rgba(0,0,0,0.28) 0deg 1.2deg, transparent 1.2deg 30deg),
+      radial-gradient(circle at 50% 42%, #e63946, #a4161a 75%);
+    color: #fff;
+}
+.theme-webslinger .big-title { font-family: 'Bangers', cursive; font-size: 3.8rem; line-height: 0.95; letter-spacing: 2px; color: #ffd60a; text-shadow: 4px 4px 0 #111; -webkit-text-stroke: 1.5px #111; }
+.theme-webslinger .comic-burst { font-family: 'Bangers', cursive; background: #ffd60a; color: #d62828; border: 3px solid #111; padding: 18px 26px; clip-path: polygon(50% 0,61% 22%,85% 10%,77% 35%,100% 45%,78% 58%,90% 85%,63% 74%,50% 100%,38% 74%,10% 88%,22% 58%,0 45%,23% 35%,14% 10%,38% 22%); }
+
+/* === THEME: DOOMSDAY PROTOCOL (original dark cinematic team-up style) === */
+.theme-doomsday .slide {
+    background:
+      radial-gradient(circle at 50% -10%, rgba(124,255,160,0.16), transparent 55%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 38px),
+      linear-gradient(160deg, #0b0f14 0%, #121a14 60%, #0b0f14 100%);
+    border: 1px solid #34453a; outline: 2px solid #182219; outline-offset: -7px;
+    color: #e8efe6; font-family: 'Exo 2', sans-serif; position: relative;
+    box-shadow: 0 0 30px rgba(124,255,160,0.12);
+}
+.theme-doomsday .slide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #7cffa0, transparent); }
+.theme-doomsday .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(124,255,160,0.25); padding-bottom: 8px; margin-bottom: 18px; }
+.theme-doomsday .year-tag { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 3px; color: #7cffa0; text-transform: uppercase; }
+.theme-doomsday .month-title { font-family: 'Saira Stencil One', sans-serif; font-size: 2.3rem; line-height: 1.05; letter-spacing: 2px; color: #fff; text-shadow: 0 0 18px rgba(124,255,160,0.45); }
+.theme-doomsday .subtitle { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; letter-spacing: 3px; color: #9aa89a; text-transform: uppercase; }
+.theme-doomsday .item { background: linear-gradient(90deg, rgba(124,255,160,0.09), rgba(255,255,255,0.02)); border-left: 3px solid #7cffa0; padding: 9px 12px; margin-bottom: 9px; display: flex; gap: 10px; align-items: center; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.theme-doomsday .comparison-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(124,255,160,0.35) !important; border-radius: 0 !important; }
+.theme-doomsday .stat-bar-bg { background: rgba(255,255,255,0.08); height: 6px; border-radius: 0; }
+.theme-doomsday .stat-bar-fill { background: linear-gradient(90deg, #2e7d32, #7cffa0); box-shadow: 0 0 10px #7cffa0; }
+.theme-doomsday .slide.cover { background: radial-gradient(circle at 50% 34%, rgba(124,255,160,0.28), transparent 52%), linear-gradient(180deg, #05070a, #0e1510 70%, #05070a); }
+.theme-doomsday .big-title { font-family: 'Saira Stencil One', sans-serif; font-size: 3.2rem; line-height: 1; letter-spacing: 4px; color: #fff; text-shadow: 0 0 25px rgba(124,255,160,0.6); }
+.theme-doomsday .ring { width: 150px; height: 150px; border-radius: 50%; border: 2px solid rgba(124,255,160,0.7); box-shadow: 0 0 30px rgba(124,255,160,0.45), inset 0 0 30px rgba(124,255,160,0.25); background: repeating-conic-gradient(rgba(124,255,160,0.35) 0deg 4deg, transparent 4deg 30deg); display: flex; align-items: center; justify-content: center; }
+
 /* === THEME: BOLLYWOOD === */
 .theme-bollywood .slide { 
     background: radial-gradient(circle at center, #4a004a 0%, #1a001a 100%); 
@@ -1060,6 +1108,8 @@ const getIcons = (t: string) => {
   if (t === 'shinchan') return { bullet: '⭐', buff: '🐘', debuff: '🥦' };
   if (t === 'instagram') return { bullet: '❤️', buff: '🔥', debuff: '💔' };
   if (t === 'harrypotter') return { bullet: '⚡', buff: '✨', debuff: '🐍' };
+  if (t === 'webslinger') return { bullet: '🕸️', buff: '💥', debuff: '💢' };
+  if (t === 'doomsday') return { bullet: '◆', buff: '▲', debuff: '⚠' };
   return { bullet: '•', buff: '✓', debuff: '✕' };
 };
 
@@ -1320,6 +1370,8 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
       if (themeId === 'jjk') return '#8a2be2';
       if (themeId === 'neobrutalism') return '#ff00ff';
       if (themeId === 'onepiece') return '#8b0000';
+      if (themeId === 'webslinger') return '#d62828';
+      if (themeId === 'doomsday') return '#7cffa0';
       return '#ffffff';
   };
 
@@ -1746,6 +1798,32 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
                </div>
            </div>
 
+       ) : themeId === 'webslinger' ? (
+           <div className="flex flex-col h-full relative z-10">
+               <div className="flex justify-between items-start shrink-0">
+                   <div className="bg-white text-black border-[3px] border-black px-2 py-1 font-['Bangers'] text-sm leading-tight text-center">ISSUE<br/><span className="text-2xl">#{SHORT_YEAR}</span></div>
+                   <div className="bg-[#ffd60a] text-black border-[3px] border-black px-2 py-1 font-['Bangers'] text-lg">12¢</div>
+               </div>
+               <div className="flex-1 flex flex-col items-center justify-center text-center">
+                   <div className="comic-burst text-xl mb-4 rotate-[-8deg]">POW!</div>
+                   <h1 className="big-title">THE {CURRENT_YEAR}<br/>ORIGIN<br/>STORY!</h1>
+               </div>
+               <div className="bg-[#ffd60a] text-black border-[3px] border-black p-3 font-bold text-sm shadow-[5px_5px_0_#1c3f94] shrink-0">
+                   <div className="font-['Bangers'] text-xs tracking-widest text-[#d62828]">STARRING {(data.username || 'YOU').toUpperCase()} IN…</div>
+                   {data.oneLineSummary || 'A year worth retelling'}
+               </div>
+           </div>
+       ) : themeId === 'doomsday' ? (
+           <div className="flex flex-col h-full relative z-10 items-center text-center">
+               <div className="year-tag shrink-0">Threat assessment // {CURRENT_YEAR}</div>
+               <div className="flex-1 flex flex-col items-center justify-center">
+                   <div className="ring mb-8"><span className="font-['Orbitron'] text-3xl font-black text-[#7cffa0]">{SHORT_YEAR}</span></div>
+                   <h1 className="big-title">DOOMSDAY<br/>PROTOCOL</h1>
+                   <div className="subtitle mt-3">Assembling {data.username || 'the year'}</div>
+               </div>
+               <div className="w-full border border-[#7cffa0]/40 bg-white/5 p-3 text-sm font-semibold shrink-0">{data.oneLineSummary || 'The year, assembled'}</div>
+               <div className="subtitle mt-3 shrink-0">Classified · Level 7 clearance</div>
+           </div>
        ) : (
            /* DEFAULT COVER */
            <div className="flex flex-col items-center justify-center h-full">
@@ -2094,6 +2172,8 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
     suits: ['Cases Closed', 'Highlights'],
     shinchan: ['Yay Moments', 'Highlights'],
     aesthetic: ['Little Wins', 'Soft highlights'],
+    webslinger: ['Heroic Feats!', 'Collected in this issue'],
+    doomsday: ['Missions Logged', 'Field report'],
   };
   const [winsTitle, winsSub] = WINS_TITLES[themeId] ?? ['Proud Moments', 'This year'];
   if (fullData.biggestWins && fullData.biggestWins.length > 0) {
@@ -3692,6 +3772,19 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId }) => 
                     <div className="text-[#ffd700] italic text-xl mb-8">Picture Abhi Baaki Hai...</div>
                     <div className="text-white uppercase tracking-[0.5em] text-xs">See you in {CURRENT_YEAR + 1}</div>
                 </div>
+            </div>
+        ) : themeId === 'webslinger' ? (
+            <div className="flex flex-col items-center justify-center h-full w-full relative z-10">
+                <div className="comic-burst text-5xl mb-6 rotate-[-6deg]">THE END?</div>
+                <div className="bg-white text-black border-[3px] border-black px-4 py-3 font-bold text-center shadow-[5px_5px_0_#1c3f94] mb-6">"{data.oneLineSummary}"</div>
+                <div className="bg-[#ffd60a] text-black border-[3px] border-black px-3 py-1 font-['Bangers'] text-xl tracking-wide rotate-2">Continued in issue #{(CURRENT_YEAR + 1) % 100}!</div>
+            </div>
+        ) : themeId === 'doomsday' ? (
+            <div className="flex flex-col items-center justify-center h-full w-full relative z-10">
+                <div className="year-tag mb-6">Transmission ends</div>
+                <div className="ring mb-8"><span className="font-['Orbitron'] text-2xl font-black text-[#7cffa0]">{CURRENT_YEAR + 1}</span></div>
+                <div className="big-title text-center !text-4xl mb-4">PROTOCOL<br/>CONTINUES</div>
+                <div className="text-sm italic opacity-80 max-w-[260px] text-center">"{data.oneLineSummary}"</div>
             </div>
         ) : (
             <>
