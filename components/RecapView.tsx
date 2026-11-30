@@ -4,14 +4,15 @@ import { RecapData, ThemeId } from '../types';
 import { THEMES } from '../constants';
 import { MinimalTemplate, CyberpunkTemplate, JournalTemplate, CorporateTemplate } from './RecapTemplates';
 import InstagramThemeRenderer from './InstagramThemes';
-import { encodeState } from '../utils/urlState';
+import ShareLinkPanel from './ShareLinkPanel';
 import {
   ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, Share2, Download, FileText, Link as LinkIcon,
-  Loader2, Check, AlertTriangle, Image as ImageIcon, ShieldAlert, X,
+  Loader2, Check, AlertTriangle, Image as ImageIcon, ShieldAlert, X, ExternalLink,
 } from 'lucide-react';
 import {
-  renderSlides, renderPage, saveBlob, dataUrlToBlob, buildZip, buildPdf, canShareFiles, shareImages,
-  frameImages, ExportFormat, SLIDE_W, SLIDE_H,
+  renderSlides, renderPage, saveBlob, dataUrlToBlob, buildZip, buildPdf, canShareFiles,
+  frameImages, ExportFormat, SLIDE_W, SLIDE_H, Progress,
+  detectPlatform, downloadImages, saveViaShareSheet, openInstagram, openInstagramWeb,
 } from '../utils/exporter';
 
 interface Props {
@@ -21,7 +22,7 @@ interface Props {
   onBack: () => void;
 }
 
-type Action = 'share' | 'zip' | 'pdf' | 'png';
+type Action = 'instagram' | 'zip' | 'pdf' | 'png';
 type Status =
   | { kind: 'idle' }
   | { kind: 'busy'; msg: string; pct: number }
@@ -146,40 +147,82 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
   const [format, setFormat] = useState<ExportFormat>('post');
   const [busy, setBusy] = useState<Action | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
-  const [linkStep, setLinkStep] = useState<'closed' | 'confirm' | 'copied' | 'manual'>('closed');
-  const [manualUrl, setManualUrl] = useState('');
-  const shareCapable = useMemo(() => isInstagram && canShareFiles(), [isInstagram]);
+  const platform = useMemo(() => detectPlatform(), []);
+  // iPhone/iPad save to Photos through the share sheet; elsewhere we download files.
+  const iosShare = useMemo(() => isInstagram && platform === 'ios' && canShareFiles(), [isInstagram, platform]);
   const lastAction = useRef<Action | null>(null);
+  // Instagram hand-off: 1) save the slides to the device, 2) open Instagram (needs its own tap).
+  const [igStep, setIgStep] = useState<'save' | 'open'>('save');
+  // Set when "Open Instagram" didn't actually open the app.
+  const [igError, setIgError] = useState<string | null>(null);
+  const [opening, setOpening] = useState(false);
+  useEffect(() => {
+    // If Instagram opens late (e.g. after the "Open in Instagram?" prompt), drop the error.
+    const onVis = () => { if (document.visibilityState === 'hidden') setIgError(null); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
-  // Rendered slides are reused across exports until the recap changes.
-  const rawCache = useRef<string[] | null>(null);
-  const framedCache = useRef<{ format: ExportFormat; images: string[] } | null>(null);
-  useEffect(() => { rawCache.current = null; framedCache.current = null; }, [data, theme]);
-
-  const getRaw = async () => {
-    if (rawCache.current) return rawCache.current;
-    if (!printRef.current) throw new Error('Preview is not ready yet');
-    let images: string[];
-    if (isInstagram) {
-      images = await renderSlides(printRef.current, (done, total) =>
-        setStatus({ kind: 'busy', msg: `Rendering slide ${Math.min(done + 1, total)} of ${total}…`, pct: (done / Math.max(total, 1)) * 75 }));
-    } else {
-      setStatus({ kind: 'busy', msg: 'Rendering page…', pct: 30 });
-      images = [await renderPage(printRef.current)];
+  const handleOpenInstagram = async () => {
+    setIgError(null);
+    setOpening(true);
+    const result = await openInstagram(platform);
+    setOpening(false);
+    if (result === 'failed') {
+      setIgError(platform === 'desktop'
+        ? "Your browser blocked the new tab. Allow pop-ups for this site, or open instagram.com yourself."
+        : "Instagram didn't open. Make sure the Instagram app is installed and up to date, then try again. You can also post from instagram.com in your browser.");
     }
-    if (!images.length) throw new Error('Nothing to export');
-    rawCache.current = images;
-    return images;
+  };
+  const [prepared, setPrepared] = useState(false);
+
+  // Rendered slides are reused across exports until the recap changes. In-flight
+  // work is shared too, so a tap during background preparation just waits for it.
+  const rawCache = useRef<Promise<string[]> | null>(null);
+  const framedCache = useRef<{ format: ExportFormat; images: Promise<string[]> } | null>(null);
+  useEffect(() => { rawCache.current = null; framedCache.current = null; setPrepared(false); setIgStep('save'); }, [data, theme]);
+  useEffect(() => { setIgStep('save'); }, [format]);
+
+  const progressRef = useRef<Progress | null>(null);
+  const report: Progress = (done, total) => progressRef.current?.(done, total);
+
+  const getRaw = () => {
+    if (rawCache.current) return rawCache.current;
+    const p = (async () => {
+      if (!printRef.current) throw new Error('Preview is not ready yet');
+      const images = isInstagram ? await renderSlides(printRef.current, report) : [await renderPage(printRef.current)];
+      if (!images.length) throw new Error('Nothing to export');
+      return images;
+    })();
+    rawCache.current = p;
+    p.catch(() => { if (rawCache.current === p) rawCache.current = null; });
+    return p;
   };
 
-  const getFramed = async (f: ExportFormat) => {
+  const getFramed = (f: ExportFormat) => {
     if (framedCache.current?.format === f) return framedCache.current.images;
-    const raw = await getRaw();
-    const images = await frameImages(raw, f, (done, total) => {
-      if (f !== 'original') setStatus({ kind: 'busy', msg: `Sizing slide ${Math.min(done + 1, total)} of ${total} for ${f === 'post' ? 'the feed' : 'Stories'}…`, pct: 75 + (done / Math.max(total, 1)) * 15 });
-    });
-    framedCache.current = { format: f, images };
-    return images;
+    const p = getRaw().then(raw => frameImages(raw, f));
+    framedCache.current = { format: f, images: p };
+    p.catch(() => { if (framedCache.current?.images === p) framedCache.current = null; });
+    return p;
+  };
+
+  // Prepare the slides quietly once the preview has rendered, so the Instagram
+  // button can open the share sheet instantly (browsers only allow it right after a tap).
+  useEffect(() => {
+    if (!isInstagram) return;
+    let cancelled = false;
+    const t = window.setTimeout(() => {
+      getFramed(format).then(() => { if (!cancelled) setPrepared(true); }).catch(() => {});
+    }, 1500);
+    return () => { cancelled = true; window.clearTimeout(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, theme, format, isInstagram]);
+
+  const withProgress = async (label: string, work: () => Promise<string[]>): Promise<string[]> => {
+    progressRef.current = (done, total) =>
+      setStatus({ kind: 'busy', msg: `${label} ${Math.min(done + 1, total)} of ${total}…`, pct: 5 + (done / Math.max(total, 1)) * 85 });
+    try { return await work(); } finally { progressRef.current = null; }
   };
 
   const run = async (action: Action) => {
@@ -191,31 +234,44 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     await new Promise(r => setTimeout(r, 30));
     try {
       if (action === 'png') {
-        const [img] = await getRaw();
+        const [img] = await withProgress('Rendering page', getRaw);
         saveBlob(await dataUrlToBlob(img), PNG_NAME);
         setStatus({ kind: 'success', msg: `Saved ${PNG_NAME} ✓` });
       } else if (action === 'zip') {
-        const images = await getFramed(format);
+        const images = await withProgress('Preparing slide', () => getFramed(format));
         setStatus({ kind: 'busy', msg: 'Zipping…', pct: 94 });
         saveBlob(await buildZip(images, { format }), ZIP_NAME);
         setStatus({ kind: 'success', msg: `Saved ${ZIP_NAME} ✓ Unzip it, then post the slides in order.` });
       } else if (action === 'pdf') {
-        const images = isInstagram ? await getFramed(format) : await getRaw();
+        const images = await withProgress('Preparing slide', () => (isInstagram ? getFramed(format) : getRaw()));
         setStatus({ kind: 'busy', msg: 'Building PDF…', pct: 94 });
         saveBlob(await buildPdf(images, isInstagram, isInstagram ? format : 'original'), PDF_NAME);
         setStatus({ kind: 'success', msg: `Saved ${PDF_NAME} ✓` });
-      } else if (action === 'share') {
-        const images = await getFramed(format);
-        setStatus({ kind: 'busy', msg: 'Opening share sheet…', pct: 97 });
-        try {
-          await shareImages(images, 'My year in recap', format);
-          setStatus({ kind: 'success', msg: `Shared ${images.length} slides ✓` });
-        } catch (err) {
-          const name = (err as DOMException)?.name;
-          if (name === 'AbortError') setStatus({ kind: 'info', msg: 'Share cancelled. Your slides are ready whenever you are.' });
-          // Rendering took long enough for the browser to drop the tap; the slides are cached now.
-          else if (name === 'NotAllowedError') setStatus({ kind: 'info', msg: 'Slides are ready. Tap "Share" once more to open the share sheet.' });
-          else throw err;
+      } else if (action === 'instagram') {
+        const images = await withProgress('Preparing slide', () => getFramed(format));
+        const n = images.length;
+        const tooMany = n > 20 ? ' Instagram allows 20 per post, so post slides 1–20 first and the rest as a second post.' : '';
+        if (iosShare) {
+          try {
+            await saveViaShareSheet(images);
+            setIgStep('open');
+            setStatus({ kind: 'success', msg: `Saved ${n} slides ✓ Now tap "Open Instagram".${tooMany}` });
+          } catch (err) {
+            const name = (err as DOMException)?.name;
+            if (name === 'AbortError') setStatus({ kind: 'info', msg: 'Cancelled. In the share sheet, choose "Save Images" to put the slides in Photos.' });
+            // Preparing took long enough for the browser to drop the tap; the slides are ready now.
+            else if (name === 'NotAllowedError') setStatus({ kind: 'info', msg: 'Your slides are ready. Tap "Share to Instagram" once more.' });
+            else throw err;
+          }
+        } else {
+          await downloadImages(images, (done, total) =>
+            setStatus({ kind: 'busy', msg: `Saving image ${Math.min(done + 1, total)} of ${total}…`, pct: 90 + (done / Math.max(total, 1)) * 10 }));
+          setIgStep('open');
+          setStatus({
+            kind: 'success',
+            msg: `Downloaded ${n} images (recap-01 … recap-${String(n).padStart(2, '0')}) ✓ Now tap "Open Instagram".` +
+              (platform === 'desktop' ? ' If your browser asks to allow multiple downloads, choose Allow.' : '') + tooMany,
+          });
         }
       }
     } catch (err) {
@@ -227,35 +283,59 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     }
   };
 
-  /* ---------------- share link ---------------- */
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}#share=${encodeState(data, theme)}`;
-
-  const copyLink = async () => {
-    const url = shareUrl();
-    try {
-      await navigator.clipboard.writeText(url);
-      setLinkStep('copied');
-      setStatus({ kind: 'success', msg: 'Share link copied ✓' });
-    } catch {
-      setManualUrl(url);
-      setLinkStep('manual');
-      setStatus({ kind: 'info', msg: 'Could not reach the clipboard. Copy the link from the box below.' });
-    }
-  };
-
   /* ---------------- pieces ---------------- */
   const isBusy = busy !== null;
   const fmt = FORMATS.find(f => f.id === format)!;
-  const primary: Action = isInstagram ? (shareCapable ? 'share' : 'zip') : 'png';
-  const primaryLabel = primary === 'share' ? 'Share to Instagram / Photos' : primary === 'zip' ? 'Download images (.zip)' : 'Download image (.png)';
-  const PrimaryIcon = primary === 'share' ? Share2 : primary === 'zip' ? Download : ImageIcon;
   const spinner = <Loader2 size={20} className="animate-spin" aria-hidden />;
+  const slideWord = count ? `${count} ` : '';
+  const saveLabel = iosShare ? `Save ${slideWord}slides to Photos` : `Download ${slideWord}images`;
 
-  const primaryButton = (
-    <button type="button" onClick={() => run(primary)} disabled={isBusy} className="cx-btn cx-btn-primary w-full whitespace-nowrap">
-      {busy === primary ? spinner : <PrimaryIcon size={20} aria-hidden />}
-      {busy === primary ? 'Working…' : primaryLabel}
+  const primaryButton = !isInstagram ? (
+    <button type="button" onClick={() => run('png')} disabled={isBusy} className="cx-btn cx-btn-primary w-full whitespace-nowrap">
+      {busy === 'png' ? spinner : <ImageIcon size={20} aria-hidden />}
+      {busy === 'png' ? 'Working…' : 'Download image (.png)'}
     </button>
+  ) : igStep === 'save' ? (
+    <button type="button" onClick={() => run('instagram')} disabled={isBusy} className="cx-btn cx-btn-primary w-full whitespace-nowrap">
+      {busy === 'instagram' ? spinner : iosShare ? <Share2 size={20} aria-hidden /> : <Download size={20} aria-hidden />}
+      {busy === 'instagram' ? 'Working…' : 'Share to Instagram'}
+    </button>
+  ) : (
+    <button type="button" onClick={handleOpenInstagram} disabled={opening} className="cx-btn cx-btn-yellow w-full whitespace-nowrap">
+      {opening ? spinner : <ExternalLink size={20} aria-hidden />} {opening ? 'Opening Instagram…' : 'Open Instagram'}
+    </button>
+  );
+
+  // Shown when the Instagram app didn't open.
+  const igErrorBox = igError && (
+    <div role="alert" className="border-[3px] border-[#d62828] bg-red-50 rounded-md p-3 text-sm text-[#8a1414]">
+      <p className="font-bold flex gap-2"><AlertTriangle size={18} className="shrink-0 mt-0.5" aria-hidden /><span>{igError}</span></p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {platform !== 'desktop' && (
+          <button type="button" onClick={handleOpenInstagram} className="cx-btn cx-btn-ghost !min-h-[44px] !py-1 !px-3 !text-base">Try again</button>
+        )}
+        <button
+          type="button"
+          onClick={() => { if (openInstagramWeb()) setIgError(null); }}
+          className="cx-btn cx-btn-ghost !min-h-[44px] !py-1 !px-3 !text-base"
+        >
+          Open instagram.com
+        </button>
+        <button type="button" onClick={() => setIgError(null)} className="cx-link text-sm">Dismiss</button>
+      </div>
+    </div>
+  );
+
+  // Two small steps, so people know why there are two taps.
+  const igSteps = isInstagram && (
+    <ol className="grid grid-cols-2 gap-2 text-xs font-bold" aria-label="Share to Instagram in two steps">
+      <li className={`border-2 border-[#111] rounded px-2 py-1.5 ${igStep === 'save' ? 'bg-[#ffd60a]' : 'bg-[#eafff0] text-[#14532d]'}`}>
+        {igStep === 'open' ? '✓ ' : '1. '}{saveLabel}
+      </li>
+      <li className={`border-2 border-[#111] rounded px-2 py-1.5 ${igStep === 'open' ? 'bg-[#ffd60a]' : 'bg-white opacity-70'}`}>
+        2. Open Instagram, tap +, pick them in order
+      </li>
+    </ol>
   );
 
   const statusTone =
@@ -294,33 +374,7 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
     </div>
   );
 
-  const linkPanel = (
-    <div className="space-y-3">
-      {linkStep === 'closed' || linkStep === 'copied' ? (
-        <button type="button" onClick={() => setLinkStep('confirm')} disabled={isBusy} className="cx-btn cx-btn-ghost w-full whitespace-nowrap">
-          {linkStep === 'copied' ? <Check size={20} aria-hidden /> : <LinkIcon size={20} aria-hidden />}
-          {linkStep === 'copied' ? 'Link copied' : 'Copy share link'}
-        </button>
-      ) : linkStep === 'confirm' ? (
-        <div className="border-[3px] border-[#111] rounded-md bg-[#ffd60a] p-3" role="group" aria-labelledby="rv-link-warn">
-          <p id="rv-link-warn" className="text-sm font-semibold flex gap-2">
-            <ShieldAlert size={18} className="shrink-0 mt-0.5" aria-hidden />
-            <span>Anyone with this link can see your recap. It's stored in the link itself, not on our servers.</span>
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <button type="button" onClick={copyLink} className="cx-btn cx-btn-dark whitespace-nowrap !px-3">Copy link</button>
-            <button type="button" onClick={() => setLinkStep('closed')} className="cx-btn cx-btn-ghost whitespace-nowrap !px-3">Cancel</button>
-          </div>
-        </div>
-      ) : (
-        <div className="space-y-2">
-          <label htmlFor="rv-manual-url" className="dd-label !text-[#1c3f94]">Your share link</label>
-          <input id="rv-manual-url" readOnly value={manualUrl} onFocus={e => e.currentTarget.select()} className="cx-input !p-3 !text-xs" />
-          <button type="button" onClick={() => setLinkStep('closed')} className="cx-link text-sm">Done</button>
-        </div>
-      )}
-    </div>
-  );
+  const linkPanel = <ShareLinkPanel data={data} theme={theme} disabled={isBusy} />;
 
   const formatPicker = (
     <fieldset>
@@ -364,11 +418,23 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
       {isInstagram && formatPicker}
 
       <div className="space-y-3">
+        {igSteps}
         <div className="hidden lg:block">{primaryButton}</div>
-        {shareCapable && (
-          <button type="button" onClick={() => run('zip')} disabled={isBusy} className="cx-link text-sm disabled:opacity-50">
-            {busy === 'zip' ? 'Zipping…' : 'Or download images (.zip)'}
-          </button>
+        <div className="hidden lg:block">{igErrorBox}</div>
+        {isInstagram && (
+          <div className="flex flex-wrap gap-x-4">
+            {igStep === 'open' && (
+              <button type="button" onClick={() => run('instagram')} disabled={isBusy} className="cx-link text-sm disabled:opacity-50">
+                Save the slides again
+              </button>
+            )}
+            <button type="button" onClick={() => run('zip')} disabled={isBusy} className="cx-link text-sm disabled:opacity-50">
+              {busy === 'zip' ? 'Zipping…' : 'Or download as one .zip'}
+            </button>
+          </div>
+        )}
+        {isInstagram && !prepared && !isBusy && (
+          <p className="text-xs text-gray-500 flex items-center gap-1.5"><Loader2 size={12} className="animate-spin" aria-hidden /> Getting your slides ready in the background…</p>
         )}
         <button type="button" onClick={() => run('pdf')} disabled={isBusy} className="cx-btn cx-btn-ghost w-full whitespace-nowrap">
           {busy === 'pdf' ? spinner : <FileText size={20} aria-hidden />}
@@ -385,7 +451,7 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
           <span><strong>Tip:</strong> Upload slides in order: 01, 02, 03… Instagram allows up to 20 per post.</span>
         </p>
       )}
-      <p className="text-xs text-gray-500">Images and PDFs are made on your device. Only the share link carries your recap.</p>
+      <p className="text-xs text-gray-500">Images and PDFs are made on your device. Your recap leaves this device only if you create a share link.</p>
     </section>
   );
 
@@ -485,6 +551,8 @@ const RecapView: React.FC<Props> = ({ data, theme, onReset, onBack }) => {
         {status.kind === 'busy' && <p className="text-xs font-bold mb-2 truncate" aria-hidden>{status.msg}</p>}
         {status.kind === 'success' && <p className="text-xs font-bold mb-2 truncate text-[#15803d]" aria-hidden>{status.msg}</p>}
         {status.kind === 'error' && <p className="text-xs font-bold mb-2 truncate text-[#d62828]" aria-hidden>Export failed. See details above.</p>}
+        {igErrorBox && <div className="mb-2 max-h-[45vh] overflow-y-auto">{igErrorBox}</div>}
+        {!igError && igStep === 'open' && status.kind !== 'busy' && <p className="text-xs font-bold mb-2">Saved ✓ In Instagram: tap +, then Post, then pick the slides in order (01 first).</p>}
         {primaryButton}
       </div>
     </div>

@@ -36,7 +36,7 @@ The prompt asks the AI for an **honest but modest** recap: real wins stated plai
   - Sizes: Instagram post (4:5, no cropping), Story (9:16), or the original slide size.
   - Formats: PNG images (zip) or PDF.
   - On phones, *Share to Instagram / Photos* opens the share menu.
-- 🔗 **Share links:** your recap is stored in the link itself, not on a server, with a clear privacy note before you copy it.
+- 🔗 **Short, personal share links:** e.g. `recap-links.…workers.dev/your-name-2026`, from RECAP_AI's own link shortener ([`shortener/`](shortener/README.md)). Pick your name, see whether it's available as you type, and delete the link anytime from your device. Without the shortener, the app falls back to a long link that stores the recap inside the URL.
 - 🧪 **Try with sample data:** see a finished carousel before running the prompt.
 - 💥 **Comic-book interface:** halftone paper, bold panels and a dark "Doomsday" header with a green-glow step tracker. Mobile-first and keyboard-friendly, with reduced motion when your device asks for it.
 
@@ -111,6 +111,12 @@ npm run preview   # http://localhost:4173/RECAP_AI/
 
 ---
 
+## 🔗 Link shortener (optional)
+
+Short share links need the small Cloudflare Worker in [`shortener/`](shortener/README.md). It's free, takes about 5 minutes to set up, and stores the links in your own account. After deploying it, add `VITE_SHORTENER_URL=https://recap-links.<you>.workers.dev` to `.env.production` and redeploy the app.
+
+---
+
 ## 📦 Deploy (GitHub Pages)
 
 ```bash
@@ -150,6 +156,7 @@ RECAP_AI/
 │   ├── InputStep.tsx          # Step 2: paste + live scan
 │   ├── ThemeSelector.tsx      # Step 3: recommendations, live previews, browse all
 │   ├── RecapView.tsx          # Step 4: carousel preview, sizes, share and export
+│   ├── ShareLinkPanel.tsx     # "Get my share link": name it, create, copy, delete
 │   ├── InstagramThemes.tsx    # All 19 carousel themes (slides + styles)
 │   └── RecapTemplates.tsx     # The 4 single-page layouts
 └── utils/
@@ -159,7 +166,9 @@ RECAP_AI/
     ├── paginate.ts            # Splits long sections into "(cont.)" slides
     ├── exporter.ts            # PNG/ZIP/PDF export, 4:5 & 9:16 framing, native share
     ├── sampleData.ts          # Fictional sample recap for "Try with sample data"
-    └── urlState.ts            # Share-link encoding
+    ├── shortlinks.ts          # Client for the link shortener
+    └── urlState.ts            # Long (no-server) share-link encoding
+shortener/                     # Cloudflare Worker + KV: RECAP_AI's own link shortener
 ```
 
 ---

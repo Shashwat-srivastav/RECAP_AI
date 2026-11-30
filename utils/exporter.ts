@@ -231,6 +231,102 @@ export const buildPdf = async (images: string[], carousel: boolean, format: Expo
   return pdf.output('blob');
 };
 
+/* ---------------- Instagram hand-off ---------------- */
+
+export type Platform = 'ios' | 'android' | 'desktop';
+
+export const detectPlatform = (): Platform => {
+  const ua = navigator.userAgent;
+  // iPadOS reports itself as a Mac; touch support gives it away.
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'desktop';
+};
+
+const slideFileName = (i: number) => `recap-${String(i + 1).padStart(2, '0')}.png`;
+
+/**
+ * Save every slide as its own PNG (recap-01.png, recap-02.png, …).
+ * Spaced out slightly so browsers don't drop downloads fired in a burst.
+ */
+export const downloadImages = async (images: string[], onProgress?: Progress) => {
+  for (let i = 0; i < images.length; i++) {
+    onProgress?.(i, images.length);
+    saveBlob(await dataUrlToBlob(images[i]), slideFileName(i));
+    await new Promise(r => setTimeout(r, 450));
+  }
+  onProgress?.(images.length, images.length);
+};
+
+/**
+ * iPhone/iPad: open the share sheet with all slides; "Save N Images" puts them
+ * in Photos, where Instagram can pick them. Must run inside a user tap.
+ */
+export const saveViaShareSheet = async (images: string[]) => {
+  const files = await Promise.all(images.map(async (d, i) =>
+    new File([await dataUrlToBlob(d)], slideFileName(i), { type: 'image/png' })));
+  await navigator.share({ files });
+};
+
+/**
+ * Open the Instagram app (or instagram.com on desktop / when the app isn't
+ * installed). Browsers only allow this from a direct user tap.
+ */
+export const INSTAGRAM_WEB = 'https://www.instagram.com/';
+export type OpenResult = 'opened' | 'web' | 'failed';
+
+/** Open instagram.com in a new tab. Returns false if the browser blocked the tab. */
+export const openInstagramWeb = () => {
+  const w = window.open(INSTAGRAM_WEB, '_blank');
+  if (w) { try { w.opener = null; } catch { /* ignore */ } }
+  return !!w;
+};
+
+/**
+ * Open the Instagram app (instagram.com in a new tab on desktop) and report
+ * whether it worked. When the app opens, this page goes to the background; if
+ * the page is still in front after a few seconds, the app didn't open (not
+ * installed, or the phone blocked it). Must be called from a direct user tap.
+ */
+export const openInstagram = (platform: Platform): Promise<OpenResult> => {
+  if (platform === 'desktop') return Promise.resolve(openInstagramWeb() ? 'web' : 'failed');
+
+  return new Promise(resolve => {
+    const original = window.location.href;
+    let done = false;
+    const finish = (r: OpenResult) => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onHidden);
+      window.removeEventListener('hashchange', onHash);
+      resolve(r);
+    };
+    const onVisibility = () => { if (document.visibilityState === 'hidden') finish('opened'); };
+    const onHidden = () => finish('opened');
+    // Android: if the app isn't installed, Chrome loads our fallback URL (this page + #ig-missing).
+    const onHash = () => {
+      if (window.location.hash === '#ig-missing') {
+        window.history.replaceState(window.history.state, '', original);
+        finish('failed');
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onHidden);
+    window.addEventListener('hashchange', onHash);
+    // iPhone asks "Open in Instagram?" first, so allow a few seconds.
+    const timer = window.setTimeout(() => finish(document.visibilityState === 'hidden' ? 'opened' : 'failed'), 3500);
+
+    if (platform === 'android') {
+      const fallback = encodeURIComponent(original.split('#')[0] + '#ig-missing');
+      window.location.href = `intent://instagram.com/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${fallback};end`;
+    } else {
+      window.location.href = 'instagram://app';
+    }
+  });
+};
+
 /** True when the device can share image files to apps (Instagram, Photos). */
 export const canShareFiles = () => {
   try {

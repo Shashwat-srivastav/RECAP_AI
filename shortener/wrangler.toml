@@ -1,0 +1,14 @@
+# RECAP_AI link shortener (Cloudflare Worker). See shortener/README.md to deploy.
+name = "recap-links"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[vars]
+APP_URL = "https://shashwat-srivastav.github.io/RECAP_AI/"
+# Origins allowed to create/read links from the browser (the app + local dev).
+ALLOWED_ORIGINS = "https://shashwat-srivastav.github.io,http://localhost:3000,http://localhost:4173,http://localhost:3123"
+
+[[kv_namespaces]]
+binding = "LINKS"
+# Replace with the id printed by: npx wrangler kv namespace create LINKS
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
