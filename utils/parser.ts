@@ -113,11 +113,90 @@ export const parseRecap = (rawText: string): RecapData => {
   return sanitized;
 };
 
-export const validateRecap = (data: RecapData): string[] => {
-  const errors = [];
-  // Loose validation because we backfill heavily now
-  if (!data.oneLineSummary && data.biggestWins.length === 0) {
-      errors.push("Could not extract meaningful data. Please ensure the AI output contains JSON.");
+export interface RecapCheck {
+  ok: boolean;
+  data: RecapData | null;
+  found: string[];
+  missing: string[];
+  error?: string;
+}
+
+const NOT_FOUND_ERROR =
+  "We couldn't find the recap data in that text. Copy the AI's whole reply. It should start with { and end with }.";
+
+/** Pull the JSON object out of an AI reply: fences, prose, smart quotes, trailing commas. */
+const extractJson = (raw: string): { obj: any; json: string } | null => {
+  const text = raw
+    .replace(/```[a-zA-Z]*\s*/g, '')
+    .replace(/[“”„‟″]/g, '"')
+    .replace(/[‘’‚‛′]/g, "'");
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start === -1 || end <= start) return null;
+  const slice = text.slice(start, end + 1);
+  const candidates = [slice, slice.replace(/,(\s*[}\]])/g, '$1')];
+  for (const json of candidates) {
+    try {
+      const obj = JSON.parse(json);
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) return { obj, json };
+    } catch {
+      /* try next */
+    }
   }
-  return errors;
+  return null;
+};
+
+const str = (v: any) => (typeof v === 'string' ? v.trim() : '');
+const list = (v: any) => (Array.isArray(v) ? v : []);
+const strList = (v: any) => list(v).filter((x) => str(x)).length;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** Checks an AI reply for real recap content. Never invents data. */
+export const analyzeRecap = (raw: string): RecapCheck => {
+  const fail = (error: string, found: string[] = [], missing: string[] = []): RecapCheck => ({
+    ok: false, data: null, found, missing, error,
+  });
+
+  if (!raw || !raw.trim()) return fail(NOT_FOUND_ERROR);
+  const parsed = extractJson(raw);
+  if (!parsed) return fail(NOT_FOUND_ERROR);
+  const d = parsed.obj;
+
+  const wins = strList(d.biggestWins);
+  const periods = list(d.timeline).filter((t: any) => t && strList(t.points) > 0).length;
+  const stats = list(d.stats).filter((s: any) => s && str(s.name) && typeof s.value === 'number').length;
+  const themes = strList(d.coreThemes);
+  const skills = strList(d.skillsGained);
+  const struggles = strList(d.biggestStruggles);
+  const swot = strList(d.swot?.strengths) + strList(d.swot?.weaknesses);
+
+  const fields: { has: boolean; label: string; name: string }[] = [
+    { has: !!str(d.oneLineSummary), label: 'Summary', name: 'Summary' },
+    { has: !!str(d.yearOverview), label: 'Year overview', name: 'Year overview' },
+    { has: !!(str(d.evolution?.from) && str(d.evolution?.to)), label: 'Before & after', name: 'Before & after' },
+    { has: wins > 0, label: plural(wins, 'win', 'wins'), name: 'Wins' },
+    { has: periods > 0, label: plural(periods, 'timeline period', 'timeline periods'), name: 'Timeline' },
+    { has: stats > 0, label: plural(stats, 'stat', 'stats'), name: 'Stats' },
+    { has: swot > 0, label: 'Strengths & weaknesses', name: 'Strengths & weaknesses' },
+    { has: themes > 0, label: plural(themes, 'theme', 'themes'), name: 'Themes' },
+    { has: skills > 0, label: plural(skills, 'skill', 'skills'), name: 'Skills' },
+    { has: struggles > 0, label: plural(struggles, 'struggle', 'struggles'), name: 'Struggles' },
+    { has: !!str(d.quote), label: 'Quote', name: 'Quote' },
+  ];
+
+  const found = fields.filter((f) => f.has).map((f) => f.label);
+  const missing = fields.filter((f) => !f.has).map((f) => f.name);
+
+  if (found.length < 3) {
+    const top = missing.slice(0, 4).join(', ');
+    return fail(
+      found.length === 0
+        ? `That looks like data, but none of the recap parts are in it. We need things like ${top}. Ask the AI to answer again using the prompt from step 1.`
+        : `That's only part of the recap. It's missing ${top}${missing.length > 4 ? ' and more' : ''}. Ask the AI to answer again using the full prompt from step 1.`,
+      found,
+      missing,
+    );
+  }
+
+  return { ok: true, data: parseRecap(parsed.json), found, missing };
 };

@@ -110,7 +110,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'sololeveling',
-    name: 'System Leveling',
+    name: 'Level-Up System',
     description: 'Gamified system interface with blue holographic aesthetics.',
     colors: { bg: 'bg-black', text: 'text-blue-400', accent: 'text-blue-500', secondary: 'text-gray-500' },
     icon: Shield,
@@ -118,7 +118,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'friends',
-    name: 'Central Perk',
+    name: 'Coffee House Sitcom',
     description: 'The 90s sitcom vibe with eclectic colors and handwritten fonts.',
     colors: { bg: 'bg-[#4a2c2a]', text: 'text-yellow-400', accent: 'text-red-500', secondary: 'text-purple-500' },
     icon: Coffee,
@@ -142,7 +142,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'pokemon',
-    name: 'Pocket Monster',
+    name: 'Retro Pixel',
     description: 'Retro gameboy style with pixel art aesthetics.',
     colors: { bg: 'bg-red-600', text: 'text-white', accent: 'text-yellow-400', secondary: 'text-blue-500' },
     icon: Zap,
@@ -151,14 +151,14 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   {
     id: 'bollywood',
     name: 'Cinema Poster',
-    description: 'Hand-painted vintage Bollywood poster style.',
+    description: 'Hand-painted vintage Indian film-poster style.',
     colors: { bg: 'bg-yellow-500', text: 'text-red-800', accent: 'text-yellow-300', secondary: 'text-black' },
     icon: Film,
     isInstagramStyle: true
   },
   {
     id: 'demonslayer',
-    name: 'Slayer Corps',
+    name: 'Moonlit Blade',
     description: 'Traditional Japanese patterns with elemental effects.',
     colors: { bg: 'bg-black', text: 'text-white', accent: 'text-green-500', secondary: 'text-red-500' },
     icon: Flame,
@@ -182,7 +182,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'naruto',
-    name: 'Ninja Scroll',
+    name: 'Shinobi Scroll',
     description: 'Scroll textures, vibrant orange, and ninja ranks.',
     colors: { bg: 'bg-orange-500', text: 'text-black', accent: 'text-yellow-400', secondary: 'text-blue-500' },
     icon: Zap,
@@ -198,7 +198,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'onepiece',
-    name: 'Grand Line',
+    name: 'Pirate Voyage',
     description: 'Wanted posters, parchment, and adventure.',
     colors: { bg: 'bg-[#f4e4bc]', text: 'text-[#2c1810]', accent: 'text-[#8b0000]', secondary: 'text-[#5d4037]' },
     icon: Anchor,
@@ -222,16 +222,16 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   },
   {
     id: 'spotify',
-    name: 'Spotify Wrapped',
-    description: 'Dark mode, green accents, and playlist vibes.',
+    name: 'On Repeat',
+    description: 'Music-app year-in-review: dark mode, green accents, playlist vibes.',
     colors: { bg: 'bg-[#121212]', text: 'text-white', accent: 'text-[#1DB954]', secondary: 'text-[#B3B3B3]' },
     icon: Music,
     isInstagramStyle: true
   },
   {
     id: 'harrypotter',
-    name: 'Wizarding World',
-    description: 'Magical parchment, spells, and Hogwarts aesthetics.',
+    name: 'Arcane Academy',
+    description: 'Magical parchment, spells, and old-library academia.',
     colors: { bg: 'bg-[#f8e7be]', text: 'text-[#2c1810]', accent: 'text-[#740001]', secondary: 'text-[#d3a625]' },
     icon: Scroll,
     isInstagramStyle: true
@@ -239,7 +239,7 @@ export const THEMES: (ThemeConfig & { icon: any })[] = [
   {
     id: 'shinchan',
     name: 'Naughty Kid',
-    description: 'Playful, colorful style inspired by the mischievous kindergartener.',
+    description: 'Playful, colorful cartoon chaos.',
     colors: { bg: 'bg-yellow-400', text: 'text-red-600', accent: 'text-blue-500', secondary: 'text-green-500' },
     icon: Box,
     isInstagramStyle: true

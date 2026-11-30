@@ -41,7 +41,7 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   friends: { category: 'pop', vibe: 'Cozy · Sitcom', bestFor: 'Friends, family and the people who made the year', keywords: ['friend', 'family', 'roommate', 'coffee', 'relationship', 'wedding', 'social', 'together', 'people'], stats: { Social: true } },
   suits: { category: 'pop', vibe: 'Sharp · Professional', bestFor: 'Career moves, offers, clients and promotions', keywords: ['career', 'job', 'offer', 'promotion', 'client', 'interview', 'salary', 'corporate', 'consult', 'finance', 'negotiat', 'law', 'engineer'], stats: { Ambition: true } },
   bollywood: { category: 'pop', vibe: 'Dramatic · Colourful', bestFor: 'Big emotions, celebrations and family drama', keywords: ['celebrat', 'festival', 'wedding', 'drama', 'dance', 'film', 'india', 'family', 'music'], stats: { Social: true, Energy: true } },
-  spotify: { category: 'pop', vibe: 'Wrapped · Music', bestFor: 'Anyone; the familiar year-in-review look', keywords: ['music', 'playlist', 'song', 'podcast', 'listen', 'concert', 'creator', 'content'], stats: { Creativity: true } },
+  spotify: { category: 'pop', vibe: 'Playlist · Music', bestFor: 'Anyone; the familiar year-in-review look', keywords: ['music', 'playlist', 'song', 'podcast', 'listen', 'concert', 'creator', 'content'], stats: { Creativity: true } },
   aesthetic: { category: 'design', vibe: 'Soft · Pastel', bestFor: 'Self-care, art, writing and gentle growth', keywords: ['self-care', 'wellness', 'mindful', 'poetry', 'poem', 'art', 'journal', 'calm', 'heal', 'creative', 'writing'], stats: { Creativity: true } },
   glassmorphism: { category: 'design', vibe: 'Modern · Sleek', bestFor: 'Designers, product and tech folks', keywords: ['design', 'ui', 'ux', 'product', 'figma', 'app', 'frontend', 'react'], stats: { Creativity: true } },
   neobrutalism: { category: 'design', vibe: 'Bold · Loud', bestFor: 'Founders, makers and indie hackers', keywords: ['startup', 'founder', 'indie', 'hack', 'maker', 'launch', 'saas', 'revenue', 'build'], stats: { Ambition: true, Energy: true } },
@@ -72,6 +72,13 @@ const hasWord = (text: string, kw: string) =>
   // Short keywords (ai, ui, ux) must match whole words; longer ones may be stems.
   kw.length <= 3 ? new RegExp(`\\b${kw}\\b`).test(text) : text.includes(kw);
 
+/** Show the real word from the recap ("resilience"), not the stem we matched ("resilien"). */
+const wordFor = (text: string, kw: string) => {
+  if (kw.length <= 3 || kw.includes(' ')) return kw;
+  const m = text.match(new RegExp(`\\b[a-z-]*${kw}[a-z-]*`));
+  return m ? m[0] : kw;
+};
+
 export const recommendThemes = (data: RecapData | null, count = 3): Recommendation[] => {
   if (!data) return [];
   const text = textOf(data);
@@ -86,7 +93,7 @@ export const recommendThemes = (data: RecapData | null, count = 3): Recommendati
       const statHits = Object.keys(meta.stats || {}).filter(s => topStats.includes(s));
       const score = hits.length * 2 + statHits.length * 1.5;
       const reasons: string[] = [];
-      if (hits.length) reasons.push(`Mentions ${hits.slice(0, 3).map(h => h.replace(/[^a-z ]/g, '')).join(', ')}`);
+      if (hits.length) reasons.push(`Mentions “${hits.slice(0, 3).map(h => wordFor(text, h)).join('”, “')}”`);
       statHits.forEach(s => reasons.push(`High ${s} (${stats[s]})`));
       return { id, score, reasons };
     })

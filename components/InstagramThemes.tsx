@@ -37,7 +37,7 @@ const THEME_STYLES = `
 
 /* === THEME: HARRY POTTER === */
 .theme-harrypotter .slide { 
-    background: #f8e7be url("https://www.transparenttextures.com/patterns/aged-paper.png");
+    background: radial-gradient(rgba(120,80,20,0.10) 1px, transparent 1.3px) 0 0 / 7px 7px, radial-gradient(rgba(120,80,20,0.07) 1px, transparent 1.3px) 3px 4px / 11px 11px, #f8e7be;
     color: #2c1810; 
     font-family: 'Cinzel', serif; 
     border: 4px double #740001; 
@@ -171,7 +171,7 @@ const THEME_STYLES = `
 }
 
 .theme-friends .slide.cover { 
-    background: #9370DB; /* Monica's Door Purple */
+    background: #9370DB; /* sitcom door purple */
     text-align: center; 
     color: #fff; 
     display: flex;
@@ -322,9 +322,8 @@ const THEME_STYLES = `
 
 /* === THEME: NARUTO === */
 .theme-naruto .slide { 
-    background: #f4e4bc url("https://www.transparenttextures.com/patterns/rice-paper-2.png");
-    border: 8px solid #1a1a1a;
-    border-image: repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 10px, #ff6600 10px, #ff6600 20px) 10;
+    background: radial-gradient(rgba(120,80,20,0.10) 1px, transparent 1.3px) 0 0 / 7px 7px, radial-gradient(rgba(120,80,20,0.07) 1px, transparent 1.3px) 3px 4px / 11px 11px padding-box, linear-gradient(#f4e4bc, #f4e4bc) padding-box, repeating-linear-gradient(45deg, #1a1a1a 0 10px, #ff6600 10px 20px) border-box;
+    border: 8px solid transparent;
     font-family: 'Kosugi Maru', sans-serif; 
     position: relative; 
     overflow: hidden; 
@@ -491,7 +490,7 @@ const THEME_STYLES = `
 
 /* === THEME: JJK === */
 .theme-jjk .slide { 
-    background: #121212 url("https://www.transparenttextures.com/patterns/dark-matter.png"); 
+    background: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1.3px) 0 0 / 6px 6px, radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1.3px) 2px 3px / 9px 9px, #121212; 
     border: 4px solid #333; 
     color: #e0e0e0; 
     font-family: 'JetBrains Mono', monospace; 
@@ -716,7 +715,7 @@ const THEME_STYLES = `
 .theme-bollywood .stat-bar-bg { background: rgba(255,255,255,0.1); border: 1px solid #ffd700; }
 .theme-bollywood .stat-bar-fill { background: linear-gradient(90deg, #d32f2f, #ffd700); }
 .theme-bollywood .slide.cover { 
-    background: url("https://www.transparenttextures.com/patterns/stardust.png"), linear-gradient(135deg, #d32f2f 0%, #4a004a 100%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff' fill-opacity='0.35'%3E%3Ccircle cx='12' cy='18' r='0.9'/%3E%3Ccircle cx='64' cy='9' r='0.6'/%3E%3Ccircle cx='98' cy='40' r='1'/%3E%3Ccircle cx='30' cy='70' r='0.7'/%3E%3Ccircle cx='82' cy='88' r='0.8'/%3E%3Ccircle cx='50' cy='110' r='0.6'/%3E%3Ccircle cx='110' cy='104' r='0.7'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(135deg, #d32f2f 0%, #4a004a 100%);
 }
 .theme-bollywood .curtain {
     position: absolute;
@@ -1400,9 +1399,9 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                </div>
                
                <div className="flex flex-col gap-1">
-                   <h1 className="text-4xl font-black text-white leading-tight">Your {CURRENT_YEAR}<br/>Wrapped</h1>
+                   <h1 className="text-4xl font-black text-white leading-tight">Your {CURRENT_YEAR}<br/>On Repeat</h1>
                    <div className="text-[#b3b3b3] font-bold text-sm uppercase tracking-widest mt-2">
-                       Top Listener • {data.username || "User"}
+                       Top Listener • {data.username || "You"}
                    </div>
                </div>
                
@@ -1447,7 +1446,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                        <div className="border-t-4 border-white pt-4">
                            <div className="text-sm font-bold uppercase tracking-widest mb-1">Subject</div>
                            <div className="text-3xl font-black uppercase leading-none">
-                               {data.username || "User"}
+                               {data.username || "You"}
                            </div>
                        </div>
                    </div>
@@ -1501,7 +1500,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                        )}
                    </div>
                    
-                   <div className="text-xl font-medium tracking-wide">{data.username || "User"}</div>
+                   <div className="text-xl font-medium tracking-wide">{data.username || "You"}</div>
                </div>
                
                <div className="mt-8 glass-card px-6 py-2 rounded-full text-xs font-bold tracking-widest uppercase text-white/70">
@@ -1553,10 +1552,10 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                    )}
                </div>
                <div className="font-[Rye] text-3xl uppercase tracking-widest mb-2 text-[#2c1810] text-center leading-none">
-                   {data.username || "PIRATE KING"}
+                   {data.username || "THE CAPTAIN"}
                </div>
                <div className="bounty-val text-2xl">฿ {CURRENT_YEAR},000,000</div>
-               <div className="absolute bottom-8 text-[#2c1810] font-bold opacity-60 text-xs">MARINE HQ</div>
+               <div className="absolute bottom-8 text-[#2c1810] font-bold opacity-60 text-xs">HARBOR HQ</div>
            </div>
        ) : themeId === 'bollywood' ? (
            /* BOLLYWOOD COVER */
@@ -1564,7 +1563,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                <div className="curtain left"></div>
                <div className="curtain right"></div>
                <div className="border-4 border-double border-[#ffd700] p-6 bg-black/30 backdrop-blur-sm text-center transform rotate-[-2deg]">
-                   <div className="text-[#ffd700] text-xs uppercase tracking-widest mb-2">YASH RAJ FILMS PRESENTS</div>
+                   <div className="text-[#ffd700] text-xs uppercase tracking-widest mb-2">STUDIO 26 PRESENTS</div>
                    <h1 className="text-5xl text-white mb-2" style={{ textShadow: '3px 3px 0 #d32f2f' }}>
                        BLOCKBUSTER
                    </h1>
@@ -1625,7 +1624,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
            <div className="flex flex-col items-center justify-center h-full relative z-10">
                <div className="cursed-energy-bg"></div>
                <div className="w-full max-w-[320px] bg-[#1a1a1a] border-2 border-[#8a2be2] p-6 relative shadow-[0_0_20px_rgba(138,43,226,0.3)]">
-                   <div className="absolute top-0 left-0 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold">TOKYO JUJUTSU HIGH</div>
+                   <div className="absolute top-0 left-0 bg-[#8a2be2] text-white text-xs px-2 py-1 font-bold">SORCERY ACADEMY</div>
                    <div className="flex justify-between items-start mt-6 mb-4">
                        <div className="w-24 h-32 bg-gray-800 border border-gray-600 flex items-center justify-center overflow-hidden">
                            {data.userImage ? <img src={data.userImage} alt="User" className="w-full h-full object-cover grayscale contrast-125" /> : <span className="text-4xl">👤</span>}
@@ -1647,7 +1646,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                    </div>
                    <div className="border-t border-gray-600 pt-2 mt-2">
                        <div className="text-[10px] text-gray-400 uppercase mb-1">Cursed Technique</div>
-                       <div className="text-sm font-bold">UNLIMITED VOID</div>
+                       <div className="text-sm font-bold">INFINITE FOCUS</div>
                    </div>
                    <div className="absolute bottom-2 right-2 w-16 h-16 border-4 border-red-600 rounded-full opacity-50 flex items-center justify-center rotate-[-15deg]">
                        <span className="text-red-600 text-[10px] font-bold uppercase">Approved</span>
@@ -1655,7 +1654,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                </div>
                <div className="mt-8 text-center">
                    <h1 className="text-4xl font-black text-white mb-2 tracking-tighter" style={{ textShadow: '2px 2px 0 #8a2be2' }}>
-                       JUJUTSU KAISEN
+                       CURSED ENERGY
                    </h1>
                    <div className="text-[#8a2be2] text-sm uppercase tracking-[0.5em]">Recap Protocol</div>
                </div>
@@ -1674,7 +1673,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                </div>
                <div className="w-full bg-[#00a8ff]/20 border border-[#00a8ff] p-6 rounded-lg backdrop-blur-sm">
                    <div className="text-[#00a8ff] text-xs uppercase tracking-widest mb-2">Player Name</div>
-                   <div className="text-xl font-bold mb-4">{data.username || "Shadow Monarch"}</div>
+                   <div className="text-xl font-bold mb-4">{data.username || "The Player"}</div>
                    <div className="text-[#00a8ff] text-xs uppercase tracking-widest mb-2">Status</div>
                    <div className="text-xl font-bold text-[#00a8ff]">AWAKENED</div>
                </div>
@@ -1687,8 +1686,8 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
                    </div>
                    <div className="font-['Cinzel'] text-center mb-6">
-                       <div className="text-xl tracking-widest mb-2">HOGWARTS SCHOOL</div>
-                       <div className="text-xs tracking-[0.2em]">of WITCHCRAFT and WIZARDRY</div>
+                       <div className="text-xl tracking-widest mb-2">ACADEMY OF MAGIC</div>
+                       <div className="text-xs tracking-[0.2em]">and Arcane Studies</div>
                    </div>
                    
                    <div className="w-full h-px bg-[#740001] mb-8 relative">
@@ -1707,12 +1706,12 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                            Wizard Name
                        </div>
                        <div className="font-['Cinzel'] text-2xl font-bold">
-                           {data.username || "The Chosen One"}
+                           {data.username || "The Apprentice"}
                        </div>
                    </div>
                    
                    <div className="mt-12 text-xs font-bold uppercase tracking-widest opacity-60">
-                       Mischief Managed
+                       Spell Complete
                    </div>
                </div>
            </div>
@@ -1723,7 +1722,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                    <div className="absolute top-4 right-4 border-4 border-red-800 text-red-800 font-black text-xl p-2 rotate-[-15deg] opacity-80">
                        CONFIDENTIAL
                    </div>
-                   <div className="suits-title text-center mb-4">PEARSON<br/>SPECTER<br/>LITT</div>
+                   <div className="suits-title text-center mb-4">CLOSER<br/>&amp;<br/>PARTNERS</div>
                    <div className="h-px w-20 bg-[#c9a227] my-6"></div>
                    <div className="text-center uppercase tracking-[0.3em] text-sm mb-2">Case File: {CURRENT_YEAR}</div>
                    <div className="text-3xl font-serif italic text-[#c9a227]">{data.username || "Managing Partner"}</div>
@@ -1747,7 +1746,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                        {data.username || "You"}
                    </div>
                    <div className="friends-title text-xl">
-                       Wrapped {CURRENT_YEAR}
+                       Recap {CURRENT_YEAR}
                    </div>
                    <div className="flex justify-center gap-2 mt-4">
                        <span className="friends-dot dot-red"></span>
@@ -1793,7 +1792,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                </div>
                <div className="bg-white border-4 border-[#333] p-4 transform rotate(-2deg) shadow-[8px_8px_0_#ff6b6b] mb-6 text-center">
                    <h1 className="text-4xl text-[#ff6b6b] mb-2" style={{textShadow: '2px 2px 0 #333'}}>
-                       OI, {data.username || "SHINCHAN"}!
+                       OI, {data.username || "KIDDO"}!
                    </h1>
                    <div className="text-xl font-bold text-[#333]">
                        {CURRENT_YEAR} RECAP
@@ -1833,10 +1832,10 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
        ) : (
            /* DEFAULT COVER */
            <div className="flex flex-col items-center justify-center h-full">
-               <div className="year-tag mb-4">{themeId === 'suits' ? 'PEARSON SPECTER LITT' : `${CURRENT_YEAR} RECAP`}</div>
+               <div className="year-tag mb-4">{themeId === 'suits' ? 'CLOSER & PARTNERS' : `${CURRENT_YEAR} RECAP`}</div>
                <h1 className="big-title mb-4 text-center">
-                   {themeId === 'friends' ? `The One Where ${data.username || 'You'} Wrapped ${CURRENT_YEAR}` : `${CURRENT_YEAR} WRAPPED`}
-                   {themeId === 'demonslayer' && <span className="highlight block mt-2">SLAYER</span>}
+                   {themeId === 'friends' ? `The One Where ${data.username || 'You'} Looked Back on ${CURRENT_YEAR}` : `${CURRENT_YEAR} RECAPPED`}
+                   {themeId === 'demonslayer' && <span className="highlight block mt-2">WARRIOR</span>}
                </h1>
                <div className="sub mt-8 px-4 py-2 border rounded-full text-xs uppercase tracking-widest text-center">
                    {data.oneLineSummary || "The Journey Continues"}
@@ -1949,7 +1948,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                     </div>
                     
                     <div className="text-center text-xs font-bold animate-pulse">
-                        What? {data.username || "User"} is evolving!
+                        What? {data.username || "You"} is evolving!
                     </div>
                     
                     <div className="bg-[#8bac0f] border-2 border-[#0f380f] p-2 shadow-[2px_2px_0_rgba(0,0,0,0.2)] flex-1 flex flex-col">
@@ -2053,7 +2052,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                     <div className="text-4xl text-[#ff6600] animate-bounce">⬇</div>
                     
                     <div className="w-full bg-white/80 border-2 border-black p-4 relative shadow-md">
-                        <div className="absolute -top-3 -right-2 bg-[#ff6600] text-white text-xs px-2 py-1 font-bold uppercase clip-path-slant">Hokage Level</div>
+                        <div className="absolute -top-3 -right-2 bg-[#ff6600] text-white text-xs px-2 py-1 font-bold uppercase clip-path-slant">Leader Level</div>
                         <p className="font-bold text-sm mt-2">"{data.evolution?.to}"</p>
                     </div>
                 </div>
@@ -2684,7 +2683,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                                 </div>
                                 <div className="font-['Cinzel'] font-bold text-lg text-center pl-4 text-[#2c1810]">{s}</div>
                                 <div className="absolute bottom-1 right-2 text-[#740001] font-bold text-[10px] uppercase">
-                                    MISCHIEF MANAGED
+                                    SPELL COMPLETE
                                 </div>
                             </div>
                         ))}
@@ -2923,7 +2922,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
         ) : themeId === 'harrypotter' ? (
             <div className="flex flex-col h-full relative z-10 pt-2">
                 <div className="text-center mb-4 shrink-0">
-                    <h2 className="font-['Cinzel_Decorative'] text-xl text-[#740001]">O.W.L.s Results</h2>
+                    <h2 className="font-['Cinzel_Decorative'] text-xl text-[#740001]">Exam Results</h2>
                     <div className="text-[#d3a625] uppercase tracking-widest text-[10px] font-bold">Performance</div>
                 </div>
                 <div className="flex-1 flex flex-col gap-2 min-h-0 overflow-y-auto custom-scrollbar pr-1">
@@ -3132,7 +3131,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                     <div className="mt-8 text-center">
                         <div className="text-4xl mb-2">🛋️</div>
                         <div className="text-sm font-bold uppercase tracking-widest text-gray-600">
-                            Central Perk Vibes
+                            Coffee House Vibes
                         </div>
                     </div>
                 </div>
@@ -3177,7 +3176,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                         "{data.quote}"
                     </p>
                     <div className="text-lg font-bold text-[#ff6b6b] text-right">
-                        — {data.username || "Action Kamen"}
+                        — {data.username || "Action Hero"}
                     </div>
                     <div className="absolute -bottom-4 -left-4 text-4xl transform rotate-12">✨</div>
                 </div>
@@ -3199,7 +3198,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                     
                     <div className="text-right shrink-0">
                         <div className="text-[#ff3b30] font-black text-xl uppercase">
-                            — {data.username || "User"}
+                            — {data.username || "You"}
                         </div>
                     </div>
                 </div>
@@ -3232,7 +3231,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                     </p>
                     <div className="mt-6 pt-4 border-t border-[#740001] w-full">
                         <div className="text-[#740001] text-xs uppercase tracking-widest mb-1">Head Boy/Girl</div>
-                        <div className="font-bold text-lg text-[#2c1810]">{data.username || "The Chosen One"}</div>
+                        <div className="font-bold text-lg text-[#2c1810]">{data.username || "The Apprentice"}</div>
                     </div>
                 </div>
             </div>
@@ -3261,7 +3260,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                         "{data.quote}"
                     </p>
                     <div className="mt-4 text-sm font-bold uppercase tracking-widest text-[#ff6600]">
-                        — {data.username || "Future Hokage"}
+                        — {data.username || "Future Leader"}
                     </div>
                 </div>
                 <div className="mt-8 text-6xl opacity-20">🍥</div>
@@ -3270,7 +3269,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
             <div className="flex flex-col h-full relative z-10 justify-center items-center text-center p-4">
                 <div className="w-full bg-[#1a1a1a] border-2 border-[#8a2be2] p-8 relative shadow-[0_0_20px_rgba(138,43,226,0.2)]">
                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#8a2be2] text-white px-4 py-1 font-black uppercase tracking-widest border border-white">
-                        Domain Expansion
+                        Inner Domain
                     </div>
                     <div className="text-4xl mb-4">🤞</div>
                     <p className="text-xl font-bold italic leading-relaxed text-white">
@@ -3685,7 +3684,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                 </div>
                 <div className="mt-8 text-center">
                     <div className="text-2xl font-['Gloria_Hallelujah'] mb-4">
-                        See you at Central Perk!
+                        See you at the coffee house!
                     </div>
                     <div className="flex justify-center gap-2">
                        <span className="friends-dot dot-red"></span>
@@ -3756,7 +3755,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                 <div className="w-32 h-32 bg-[#ff6600] rounded-full flex items-center justify-center border-4 border-black shadow-[0_0_0_10px_rgba(255,102,0,0.3)]">
                     <span className="text-6xl text-white font-black">火</span>
                 </div>
-                <div className="mt-12 font-bold uppercase tracking-widest text-xs">Will of Fire</div>
+                <div className="mt-12 font-bold uppercase tracking-widest text-xs">Never Give Up</div>
             </div>
         ) : themeId === 'jjk' ? (
             <div className="flex flex-col items-center justify-center h-full relative z-10 w-full bg-black">
@@ -3764,7 +3763,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
                 <div className="border-4 border-[#8a2be2] p-8 text-center relative z-10 bg-[#1a1a1a]/80 backdrop-blur-sm">
                     <div className="text-6xl mb-4 animate-pulse">⬛</div>
                     <h1 className="text-4xl font-black text-white mb-2 tracking-tighter">SEALED</h1>
-                    <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold mb-8">Prison Realm Activated</div>
+                    <div className="text-[#8a2be2] uppercase tracking-widest text-xs font-bold mb-8">Sealed Until Next Year</div>
                     
                     <div className="text-white text-lg font-bold">
                         Releasing in {CURRENT_YEAR + 1}
@@ -3775,7 +3774,7 @@ const InstagramThemeRenderer: React.FC<Props> = ({ data: rawData, themeId, maxSl
             <div className="flex flex-col items-center justify-center h-full relative z-10 bg-black/80 w-full">
                 <div className="border-4 border-double border-white p-8 text-center">
                     <h1 className="text-6xl font-serif text-white mb-4 tracking-widest">THE END</h1>
-                    <div className="text-[#ffd700] italic text-xl mb-8">Picture Abhi Baaki Hai...</div>
+                    <div className="text-[#ffd700] italic text-xl mb-8">The Sequel Is Coming...</div>
                     <div className="text-white uppercase tracking-[0.5em] text-xs">See you in {CURRENT_YEAR + 1}</div>
                 </div>
             </div>
